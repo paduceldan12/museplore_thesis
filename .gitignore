@@ -1,0 +1,24 @@
+# Φάκελοι που ξαναφτιάχνει το Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+
+# Αρχεία του Visual Studio / VS Code
+*.csproj
+*.sln
+*.slnx
+/.vs/
+/.vscode/
+/.utmp/
+
+# Πληροφορίες debug από builds
+*_BurstDebugInformation_DoNotShip/
+
+# Δεδομένα που παράγει η εφαρμογή όταν τρέχει
+/MuseumData/
+/EyeTrackerData/
+/Session_id/
