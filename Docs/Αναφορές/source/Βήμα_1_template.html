@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 1</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #d9dee7;
+    --accent: #1f5fa8;
+    --accent-soft: #eaf1fa;
+    --ok: #1e7a46;
+    --ok-soft: #e7f4ec;
+    --warn: #9a5b00;
+    --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    margin: 0;
+  }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 {
+    font-size: 13.5pt; color: var(--accent);
+    border-bottom: 1.5px solid var(--line);
+    padding-bottom: 3pt; margin: 20pt 0 8pt;
+    break-after: avoid;
+  }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 9pt; background: var(--code-bg);
+    padding: 0.5pt 3pt; border-radius: 3px;
+  }
+  pre {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 8pt; line-height: 1.35;
+    background: var(--code-bg); border: 1px solid var(--line);
+    border-radius: 5px; padding: 8pt 10pt;
+    white-space: pre-wrap; word-break: break-word;
+    margin: 4pt 0 10pt;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.5pt; }
+  th, td { border: 1px solid var(--line); padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover {
+    border-left: 5px solid var(--accent);
+    padding: 4pt 0 4pt 12pt; margin-bottom: 14pt;
+  }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box {
+    border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt;
+    break-inside: avoid;
+  }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .flow { font-family: Consolas, monospace; font-size: 9pt; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 1</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Εξοικείωση με το υπάρχον εικονικό μουσείο και κατάλογος παρεμβάσεων</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Δ. Μάργαρης &nbsp;·&nbsp; <b>Συνεπιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 10/11/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Commits:</b> <code>605cf00</code>, <code>162c335</code>
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Το Βήμα 1 της εκφώνησης ολοκληρώθηκε. Μελετήθηκε το υπάρχον μουσείο: πλοήγηση, θέση και προσανατολισμός του επισκέπτη, εκθέματα και αλληλεπιδράσεις, σημεία ενσωμάτωσης. Δημιουργήθηκε κατάλογος 5 προκαθορισμένων παρεμβάσεων και των τριών τύπων (παρατήρηση, σύγκριση, προσφορά βοήθειας), μαζί με το script <code>InterventionDatabase</code> που τον φορτώνει στο Unity. Η δοκιμή στο Play πέτυχε («Φορτώθηκαν 5 παρεμβάσεις»). Οι αλλαγές είναι στο commit <code>162c335</code>.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και τι έγινε</h2>
+<table>
+  <tr><th style="width:42%">Απαίτηση του Βήματος 1</th><th>Τι έγινε</th><th style="width:13%">Κατάσταση</th></tr>
+  <tr><td>Εκτέλεση της εφαρμογής και κατανόηση του τρόπου πλοήγησης</td><td>Η σκηνή <code>GameScene</code> εκτελέστηκε στο Unity Editor με το XR Device Simulator. Έγινε περιήγηση στο μουσείο από το PC (ενότητα 4).</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Πώς αναπαρίστανται η θέση και ο προσανατολισμός του επισκέπτη</td><td>Η θέση και ο προσανατολισμός του κεφαλιού δίνονται από το <code>Main Camera</code> μέσα στο <code>XR Origin (XR Rig)</code> (ενότητα 3.3).</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Πώς αναγνωρίζονται τα εκθέματα και οι αλληλεπιδράσεις</td><td>39 εκθέματα στο <code>exhibits.json</code>, 38 <code>InfoPoint</code> στη σκηνή, πάνελ πληροφοριών <code>ExhibitInfoPanel</code> (ενότητα 3.4).</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Σημεία του κώδικα όπου ενσωματώνεται ο μηχανισμός</td><td>Εντοπίστηκαν 4 σημεία ενσωμάτωσης (ενότητα 3.5).</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Μικρός κατάλογος προκαθορισμένων παρεμβάσεων, με μοναδικό κωδικό, τύπο, κείμενο και σύνδεση με έκθεμα ή περιοχή</td><td>Αρχείο <code>interventions.json</code> με 5 παρεμβάσεις και script <code>InterventionDatabase.cs</code> (ενότητες 5 και 6).</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χωρίς αυτόματη παραγωγή περιεχομένου, chatbot ή LLM</td><td>Όλα τα κείμενα είναι προκαθορισμένα και γραμμένα με το χέρι σε αρχείο JSON.</td><td><span class="tag ok">Τηρείται</span></td></tr>
+</table>
+
+<h2>2. Προετοιμασία του project (Φάση 0)</h2>
+<p>Πριν από οποιαδήποτε αλλαγή, στήθηκε ένα ασφαλές περιβάλλον εργασίας:</p>
+<ul>
+  <li><b>Αντίγραφο εκτός OneDrive:</b> το project αντιγράφηκε στο <code>C:\Projects\museplore_thesis</code>. Το πρωτότυπο (<code>museplore_vr_unity_6</code> στο OneDrive) δεν αλλάζει. Έτσι αποφεύγονται συγκρούσεις συγχρονισμού του OneDrive με τα αρχεία που γράφει το Unity.</li>
+  <li><b>Git:</b> δημιουργήθηκε αποθετήριο με <code>.gitignore</code> για Unity. Εξαιρούνται οι φάκελοι που ξαναφτιάχνει το Unity (<code>Library/</code>, <code>Temp/</code>, <code>Obj/</code>, <code>Logs/</code>, <code>UserSettings/</code>, <code>Build/</code>), τα αρχεία του Visual Studio και τα δεδομένα που παράγει η εφαρμογή (<code>MuseumData/</code>, <code>EyeTrackerData/</code>, <code>Session_id/</code>).</li>
+  <li><b>Φάκελοι πτυχιακής:</b> <code>Assets/Thesis/Scripts</code> για τον κώδικα και <code>Assets/Thesis/Data</code> για τα αρχεία δεδομένων και ρυθμίσεων. Όλος ο νέος κώδικας μπαίνει μόνο εκεί, ώστε να ξεχωρίζει από τον υπάρχοντα.</li>
+  <li><b>Πρώτο commit:</b> <code>605cf00</code> «Αρχική κατάσταση μουσείου (πριν την πτυχιακή)», 06/11/2026. Είναι το σημείο αναφοράς για όλες τις μετέπειτα αλλαγές.</li>
+</ul>
+
+<h2>3. Το υπάρχον σύστημα</h2>
+
+<h3>3.1 Τεχνικό περιβάλλον</h3>
+<table>
+  <tr><th style="width:30%">Στοιχείο</th><th>Τιμή</th></tr>
+  <tr><td>Μηχανή</td><td>Unity 6.6 (<code>6000.6.7f1</code>)</td></tr>
+  <tr><td>Πλατφόρμα-στόχος</td><td>Meta Quest (VR)</td></tr>
+  <tr><td>Πακέτα XR</td><td>XR Interaction Toolkit 3.6.1, OpenXR 1.18, Oculus 4.5.5, Meta XR Simulator 62, samples του XRI (μαζί με το XR Device Simulator)</td></tr>
+  <tr><td>Ενεργή σκηνή</td><td><code>Assets/Scenes/GameScene.unity</code>, η μόνη ενεργή στο build. Οι <code>MenuScene</code> και <code>ExitScene</code> είναι απενεργοποιημένες.</td></tr>
+</table>
+
+<h3>3.2 Οργάνωση της σκηνής</h3>
+<ul>
+  <li><code>XR Origin (XR Rig)</code> → <code>Camera Offset</code> → <code>Main Camera</code>: ο επισκέπτης. Περιέχει επίσης τα δύο χειριστήρια και την τηλεμεταφορά (teleport).</li>
+  <li><b>Χώροι:</b> <code>Lobby</code>, <code>Room1</code>–<code>Room4</code>, <code>Room1Hall</code>, <code>Room2Hall</code>, <code>Room3Hall</code>, <code>Room1Stairs</code>, <code>Room2Stairs</code>. Είναι απλές ομαδοποιήσεις αντικειμένων (μόνο Transform), <b>χωρίς trigger colliders</b>. Άρα το σύστημα δεν «ξέρει» σήμερα σε ποιο δωμάτιο βρίσκεται ο επισκέπτης. Αυτό θα προστεθεί στο Βήμα 2.</li>
+  <li><code>InfoCanvas</code> → <code>InfoPanel</code>: το πάνελ πληροφοριών εκθέματος (world-space UI).</li>
+  <li><b>38 αντικείμενα <code>InfoPoint</code></b>, ένα ανά έκθεμα.</li>
+  <li><code>Player</code>: παλιός χαρακτήρας για PC (2023), ακόμα ενεργός παράλληλα με το XR Rig.</li>
+</ul>
+
+<h3>3.3 Θέση και προσανατολισμός του επισκέπτη</h3>
+<p>Στο VR η θέση και ο προσανατολισμός του επισκέπτη είναι η θέση και η περιστροφή του κεφαλιού, δηλαδή του <code>Main Camera</code>. Το υπάρχον script <code>VRSessionLogger.cs</code> ήδη τα διαβάζει από το πεδίο <code>headCamera</code>. Κάθε 0,1 s γράφει σε CSV (<code>Application.persistentDataPath/Data/&lt;unix_ms&gt;_&lt;random&gt;.csv</code>) τα εξής: θέση, περιστροφή και διάνυσμα forward του κεφαλιού, κατάσταση του πάνελ πληροφοριών, ενεργό έκθεμα και κουμπιά των χειριστηρίων.</p>
+<p>Η μετακίνηση γίνεται και με <b>τηλεμεταφορά</b>, κατά την οποία η θέση «πηδάει» μέσα σε ένα δείγμα. Αυτό πρέπει να ληφθεί υπόψη στον υπολογισμό ταχύτητας στα Βήματα 2–3.</p>
+
+<h3>3.4 Εκθέματα και αλληλεπιδράσεις</h3>
+<table>
+  <tr><th style="width:26%">Script</th><th>Ρόλος</th></tr>
+  <tr><td><code>ExhibitDatabase.cs</code></td><td>Διαβάζει το <code>exhibits.json</code> (39 εκθέματα: Picasso, Dalí, Van Gogh) και δίνει <code>GetExhibitById(id)</code>.</td></tr>
+  <tr><td><code>InfoPoint.cs</code></td><td>Κάθε έκθεμα έχει ένα <code>exhibitId</code>. Η <code>SelectInfoPoint()</code> καλείται από το Select event του XR Interaction Toolkit. Ανοίγει το πάνελ για το έκθεμα ή το κλείνει αν είναι ήδη ανοιχτό (διακόπτης).</td></tr>
+  <tr><td><code>ExhibitInfoPanel.cs</code></td><td><code>ShowInfo(...)</code>, <code>HideInfo()</code>, <code>IsOpen()</code>, <code>GetActiveExhibitId()</code>.</td></tr>
+  <tr><td><code>exhibits.json</code></td><td>Μορφή <code>{ "exhibits": [ {id, title, artist, dimensions, description} ] }</code></td></tr>
+</table>
+<p class="small">Παρατηρήσεις: τα εκθέματα <code>exhibit_straw_hat</code> και <code>exhibit_selfportrait_glass</code> δεν έχουν InfoPoint (39 εκθέματα, 38 InfoPoints). Η <code>exhibit_guernica</code> έχει δύο InfoPoints.</p>
+
+<h3>3.5 Σημεία ενσωμάτωσης του μηχανισμού</h3>
+<ol>
+  <li><code>VRSessionLogger.headCamera</code>: η θέση του κεφαλιού, για τη συλλογή χωρικών και κινητικών δεδομένων.</li>
+  <li><code>InfoPoint.SelectInfoPoint()</code>: το γεγονός «επιλογή εκθέματος».</li>
+  <li><code>ExhibitInfoPanel.IsOpen()</code>: για τον κανόνα «καμία παρέμβαση όσο υπάρχει ενεργή αλληλεπίδραση».</li>
+  <li>Οι θέσεις των 38 InfoPoints: για τον υπολογισμό απόστασης από τα εκθέματα.</li>
+</ol>
+
+<h3>3.6 Παλιά scripts για PC (2023)</h3>
+<p><code>PlayerMovementScript</code> (γράφει σε κάθε frame στο <code>MuseumData/&lt;n&gt;.txt</code>), <code>MouseLook</code>, <code>LabelsRead</code>, <code>PaintingReach</code> (triggers με tag <code>Reach</code>), <code>FootSteps</code>, <code>FpsLimitation</code>, <code>ToExitScene</code>, <code>MenuScript</code>, <code>ExitScript</code>, <code>StateCalc</code> (κενό). Δεν χρησιμοποιούνται από την έκδοση VR, αλλά παραμένουν στο project.</p>
+
+<h2>4. Εκτέλεση και πλοήγηση</h2>
+<p>Η εφαρμογή εκτελέστηκε στο Unity Editor (Play) χωρίς γυαλιά, με το <b>XR Device Simulator</b> των samples του XR Interaction Toolkit. Ο simulator ενεργοποιείται αυτόματα στο Play και εμφανίζει πάνελ με τους χειρισμούς πάνω αριστερά στην προβολή Game. Οι χειρισμοί, όπως εμφανίζονται στο πάνελ:</p>
+<table>
+  <tr><th style="width:32%">Ενέργεια</th><th>Πλήκτρο / συσκευή</th></tr>
+  <tr><td>Κοίταγμα (περιστροφή κεφαλιού)</td><td>Ποντίκι</td></tr>
+  <tr><td>Μετακίνηση</td><td>W, A, S, D, και Q / E για κάτω / πάνω</td></tr>
+  <tr><td>Εναλλαγή συσκευής (κεφάλι / χειριστήρια)</td><td>Tab</td></tr>
+  <tr><td>Χειρισμός αριστερού / δεξιού χειριστηρίου</td><td>T / Y (εναλλαγή), ή κράτημα Shift / Space</td></tr>
+  <tr><td>Κλείδωμα κέρσορα</td><td>\</td></tr>
+</table>
+<p class="small">Με ελληνικό πληκτρολόγιο το πάνελ δείχνει τα αντίστοιχα ελληνικά γράμματα (π.χ. ς, Σ, Α, Δ αντί για W, S, A, D). Τα πλήκτρα είναι τα ίδια.</p>
+<p>Κατά την περιήγηση επιβεβαιώθηκαν η κίνηση στους χώρους του μουσείου, η τηλεμεταφορά και το άνοιγμα και κλείσιμο του πάνελ πληροφοριών με επιλογή εκθέματος.</p>
+
+<h2>5. Κατάλογος παρεμβάσεων</h2>
+
+<h3>5.1 Δομή</h3>
+<p>Ο κατάλογος είναι το αρχείο <code>Assets/Thesis/Data/interventions.json</code>. Η μορφή του είναι <code>{ "interventions": [ ... ] }</code>, όπως και στο <code>exhibits.json</code>, γιατί το <code>JsonUtility</code> του Unity απαιτεί αντικείμενο στην κορυφή του αρχείου. Κάθε παρέμβαση έχει τα εξής πεδία:</p>
+<table>
+  <tr><th style="width:22%">Πεδίο</th><th>Περιγραφή</th></tr>
+  <tr><td><code>id</code></td><td>Μοναδικός κωδικός. Το πρόθεμα δείχνει τον τύπο: <code>OBS_</code>, <code>CMP_</code>, <code>HELP_</code>.</td></tr>
+  <tr><td><code>type</code></td><td><code>observation</code> (υπόδειξη παρατήρησης), <code>comparison</code> (υπόδειξη σύγκρισης), <code>help_offer</code> (προσφορά βοήθειας).</td></tr>
+  <tr><td><code>promptText</code></td><td>Η σύντομη ερώτηση προς τον επισκέπτη, με απάντηση «Ναι, δείξε μου» / «Όχι, ευχαριστώ» (Βήμα 6).</td></tr>
+  <tr><td><code>contentText</code></td><td>Το περιεχόμενο που εμφανίζεται μετά την αποδοχή.</td></tr>
+  <tr><td><code>exhibitId</code></td><td>Το έκθεμα όπου αναφέρεται η παρέμβαση, με τα ίδια id όπως στο <code>exhibits.json</code>. Κενό για τη γενική βοήθεια.</td></tr>
+  <tr><td><code>relatedExhibitId</code></td><td>Το δεύτερο έκθεμα. Συμπληρώνεται μόνο στις συγκρίσεις.</td></tr>
+  <tr><td><code>areaId</code></td><td>Περιοχή του μουσείου (π.χ. <code>Room1</code>). Μένει κενό μέχρι να οριστούν ζώνες στο Βήμα 2.</td></tr>
+</table>
+<p>Τα κενά πεδία έχουν τιμή <code>""</code> και όχι <code>null</code>, γιατί το <code>JsonUtility</code> δεν χειρίζεται αξιόπιστα το <code>null</code> σε strings.</p>
+
+<h3>5.2 Οι αρχικές παρεμβάσεις</h3>
+<table>
+  <tr><th style="width:20%">Κωδικός</th><th style="width:13%">Τύπος</th><th style="width:27%">Έκθεμα</th><th>Περιεχόμενο</th></tr>
+  <tr><td><code>OBS_STARRY_NIGHT</code></td><td>Παρατήρηση</td><td>Η Έναστρη Νύχτα (Βαν Γκογκ, 1889)</td><td>Το σκούρο κυπαρίσσι στα αριστερά, που ενώνει τη γη με τον ουρανό.</td></tr>
+  <tr><td><code>OBS_GUERNICA</code></td><td>Παρατήρηση</td><td>Γκερνίκα (Πικάσο, 1937)</td><td>Η λάμπα στο πάνω μέρος, που θυμίζει μάτι.</td></tr>
+  <tr><td><code>CMP_PERSISTENCE</code></td><td>Σύγκριση</td><td>Η Εμμονή της Μνήμης (Νταλί, 1931) ↔ Η Αποσύνθεση της Εμμονής της Μνήμης (1952–54)</td><td>Το ίδιο τοπίο, ξαναζωγραφισμένο σπασμένο σε κομμάτια.</td></tr>
+  <tr><td><code>CMP_OLD_GUITARIST</code></td><td>Σύγκριση</td><td>The Old Guitarist (Πικάσο, 1903–04) ↔ La Vie (1903)</td><td>Δύο έργα της Μπλε Περιόδου: ψυχροί μπλε τόνοι και μελαγχολία.</td></tr>
+  <tr><td><code>HELP_GENERAL</code></td><td>Προσφορά βοήθειας</td><td>(γενική, χωρίς έκθεμα)</td><td>Οδηγίες χρήσης: επιλογή εκθέματος με το χειριστήριο και τηλεμεταφορά.</td></tr>
+</table>
+<p>Οι κωδικοί των εκθεμάτων ελέγχθηκαν και υπάρχουν όλοι στο <code>exhibits.json</code>. Το αρχείο αποθηκεύτηκε σε κωδικοποίηση UTF-8 για τη σωστή εμφάνιση των ελληνικών και ελέγχθηκε ότι είναι έγκυρο JSON. Τα πλήρη κείμενα υπάρχουν στο Παράρτημα Α.</p>
+
+<h2>6. Το script InterventionDatabase</h2>
+<p>Αρχείο: <code>Assets/Thesis/Scripts/InterventionDatabase.cs</code>. Είναι MonoBehaviour που ακολουθεί το μοτίβο του υπάρχοντος <code>ExhibitDatabase</code>, ώστε ο κώδικας του project να είναι ομοιόμορφος.</p>
+
+<h3>6.1 Λειτουργία</h3>
+<ul>
+  <li><b>Είσοδος:</b> πεδίο <code>public TextAsset jsonFile</code> στο Inspector, όπου ορίζεται το <code>interventions.json</code>.</li>
+  <li><b>Φόρτωση στο <code>Awake()</code>:</b> μετατροπή του JSON σε αντικείμενα με <code>JsonUtility.FromJson</code>. Αν λείπει το αρχείο ή το JSON δεν διαβάζεται, γράφει σφάλμα στο Console και σταματά.</li>
+  <li><b>Ευρετήριο:</b> οι παρεμβάσεις μπαίνουν σε <code>Dictionary&lt;string, InterventionData&gt;</code> για άμεση αναζήτηση με τον κωδικό. Παρεμβάσεις χωρίς id ή με διπλό id παραλείπονται με προειδοποίηση. Μια λίστα <code>all</code> κρατά τη σειρά του αρχείου.</li>
+  <li><b><code>IsLoaded</code>:</b> δείχνει στα υπόλοιπα scripts αν ο κατάλογος φορτώθηκε. Μόνο το ίδιο το script μπορεί να το αλλάξει.</li>
+  <li><b>Μήνυμα επιτυχίας:</b> «InterventionDatabase: Φορτώθηκαν N παρεμβάσεις.»</li>
+</ul>
+
+<h3>6.2 Μέθοδοι αναζήτησης</h3>
+<table>
+  <tr><th style="width:38%">Μέθοδος</th><th>Επιστρέφει</th></tr>
+  <tr><td><code>GetById(id)</code></td><td>Την παρέμβαση με αυτόν τον κωδικό, ή <code>null</code> αν δεν υπάρχει.</td></tr>
+  <tr><td><code>GetForExhibit(exhibitId, type)</code></td><td>Τις παρεμβάσεις ενός τύπου για ένα έκθεμα.</td></tr>
+  <tr><td><code>GetByType(type)</code></td><td>Όλες τις παρεμβάσεις ενός τύπου.</td></tr>
+</table>
+
+<h3>6.3 Σχεδιαστικές επιλογές</h3>
+<ul>
+  <li><b>Άδεια λίστα αντί για σφάλμα:</b> όταν δεν υπάρχει κατάλληλη παρέμβαση, οι αναζητήσεις επιστρέφουν άδεια λίστα. Έτσι ο μηχανισμός αποφάσεων (Βήμα 5) μπορεί απλώς να αποφασίσει «καμία παρέμβαση» με λόγο «απουσία κατάλληλης παρέμβασης», όπως ζητά η εκφώνηση, χωρίς να «σπάσει» η εφαρμογή.</li>
+  <li><b>Περιεχόμενο εκτός κώδικα:</b> τα κείμενα βρίσκονται σε αρχείο δεδομένων. Αλλάζουν ή προστίθενται χωρίς αλλαγή στον πηγαίο κώδικα.</li>
+  <li><b>Ανεξαρτησία:</b> το script δεν αλλάζει κανένα υπάρχον script του μουσείου.</li>
+</ul>
+
+<h2>7. Αλλαγές στη σκηνή</h2>
+<ul>
+  <li>Νέο κενό GameObject <code>ThesisSystems</code> στο πρώτο επίπεδο της <code>GameScene</code>, με Layer <code>Default</code>. Σε αυτό θα μπαίνουν όλα τα components της πτυχιακής.</li>
+  <li>Προστέθηκε το component <code>InterventionDatabase</code>, με το <code>interventions.json</code> στο πεδίο Json File.</li>
+  <li>Κατά την πρώτη αποθήκευση, το Unity 6.6 ξανάγραψε το αρχείο της σκηνής στη νέα του μορφή. Πρόσθεσε σε όλα τα αντικείμενα νέα πεδία, όπως <code>m_MeshLodSelectionBias</code> και <code>m_ForceMeshLod</code>. Γι' αυτό το diff της σκηνής είναι μεγάλο (περίπου 29.000 γραμμές), αν και το περιεχόμενο του μουσείου δεν άλλαξε.</li>
+</ul>
+
+<h2>8. Δοκιμή</h2>
+<table>
+  <tr><th style="width:30%">Έλεγχος</th><th style="width:35%">Αναμενόμενο</th><th>Πραγματικό</th></tr>
+  <tr><td>Εγκυρότητα JSON</td><td>Έγκυρο JSON με 5 εγγραφές</td><td><span class="tag ok">OK</span> 5 εγγραφές, UTF-8</td></tr>
+  <tr><td>Κωδικοί εκθεμάτων</td><td>Όλοι υπάρχουν στο <code>exhibits.json</code></td><td><span class="tag ok">OK</span> και οι 6 βρέθηκαν</td></tr>
+  <tr><td>Μεταγλώττιση script</td><td>Χωρίς σφάλματα, χωρίς συγκρούσεις ονομάτων κλάσεων</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Φόρτωση στο Play</td><td>«InterventionDatabase: Φορτώθηκαν 5 παρεμβάσεις.»</td><td><span class="tag ok">OK</span> το μήνυμα εμφανίστηκε στο Console</td></tr>
+  <tr><td>Νέα σφάλματα</td><td>Κανένα εκτός από τα γνωστά του Tobii</td><td><span class="tag ok">OK</span> δεν εμφανίστηκε <code>NullReferenceException</code></td></tr>
+</table>
+
+<h2>9. Αρχεία που δημιουργήθηκαν ή άλλαξαν</h2>
+<p><b>Commit <code>162c335</code></b>, 10/11/2026: «Φάση 1: κατάλογος παρεμβάσεων και InterventionDatabase»</p>
+<table>
+  <tr><th style="width:52%">Αρχείο</th><th style="width:14%">Αλλαγή</th><th>Περιγραφή</th></tr>
+  <tr><td><code>Assets/Thesis/Data/interventions.json</code></td><td>Νέο</td><td>Ο κατάλογος παρεμβάσεων (49 γραμμές)</td></tr>
+  <tr><td><code>Assets/Thesis/Scripts/InterventionDatabase.cs</code></td><td>Νέο</td><td>Φόρτωση και αναζήτηση παρεμβάσεων (104 γραμμές)</td></tr>
+  <tr><td><code>Assets/Scenes/GameScene.unity</code></td><td>Τροποποίηση</td><td>Νέο <code>ThesisSystems</code> και αναδιαμόρφωση από το Unity 6.6</td></tr>
+  <tr><td><code>Assets/Thesis.meta</code>, <code>Data.meta</code>, <code>Scripts.meta</code>, <code>interventions.json.meta</code>, <code>InterventionDatabase.cs.meta</code></td><td>Νέα</td><td>Αρχεία που φτιάχνει το Unity. Κρατούν τη σύνδεση των αρχείων με τη σκηνή.</td></tr>
+</table>
+<p><b>Εκτός commit:</b> το <code>CLAUDE.md</code> (σημειώσεις πλάνου και κατάστασης) αντιγράφηκε στη ρίζα του project. Δεν άλλαξε κανένα υπάρχον script του μουσείου.</p>
+
+<h2>10. Γνωστά θέματα και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Tobii:</b> 5 χαμένα prefabs (<code>[EyeTracker]</code>, <code>[Calibration]</code>, <code>[SaveData]</code>, <code>[TrackBoxGuide]</code>, <code>[GazeTrail]</code>) δίνουν κόκκινα σφάλματα όταν ανοίγει η σκηνή. Δεν επηρεάζουν τη λειτουργία. Μένουν ως έχουν μέχρι να εγκρίνει τη διαγραφή ο συνεπιβλέπων.</li>
+  <li><b>Περιοχές:</b> οι χώροι δεν έχουν trigger colliders. Το πεδίο <code>areaId</code> θα συμπληρωθεί στο Βήμα 2.</li>
+  <li><b>Τηλεμεταφορά:</b> τα άλματα θέσης πρέπει να εξαιρούνται από τον υπολογισμό ταχύτητας ή να μετρώνται ξεχωριστά.</li>
+  <li><b>Απόδοση καταγραφής:</b> ο υπάρχων logger ανοίγει το αρχείο σε κάθε γραμμή (<code>File.AppendAllText</code>). Ο νέος logger του Βήματος 2 θα χρησιμοποιεί buffer.</li>
+  <li><b>Python:</b> δεν είναι εγκατεστημένη. Θα χρειαστεί στο Βήμα 4 (scikit-learn).</li>
+  <li>Μία προειδοποίηση (κίτρινη) στο Console κατά το Play δεν έχει ελεγχθεί ακόμα.</li>
+  <li>Φάση 1γ: σημειώσεις για το κεφάλαιο «Περιγραφή υπάρχοντος συστήματος». Προαιρετική, για αργότερα.</li>
+</ul>
+</div>
+
+<h2>11. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 2: Καταγραφή της συμπεριφοράς του επισκέπτη.</b></p>
+<ul>
+  <li>Ζώνες δωματίων με trigger colliders, για είσοδο, έξοδο και χρόνο παραμονής σε περιοχές.</li>
+  <li>Υπολογισμός απόστασης από το πλησιέστερο έκθεμα, με βάση τις θέσεις των InfoPoints.</li>
+  <li>Καταγραφή γεγονότων: επιλογή εκθέματος, άνοιγμα και κλείσιμο πληροφοριών.</li>
+  <li>Νέος logger με buffer και ανώνυμο κωδικό συνεδρίας, που γράφει σε σταθερά διαστήματα και σε γεγονότα.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα Α: interventions.json</h2>
+<pre><code>{{JSON}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: InterventionDatabase.cs</h2>
+<pre><code>{{CS}}</code></pre>
+
+</body>
+</html>
