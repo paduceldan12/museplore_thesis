@@ -1,0 +1,49 @@
+{
+  "interventions": [
+    {
+      "id": "OBS_STARRY_NIGHT",
+      "type": "observation",
+      "promptText": "Θέλεις να σου δείξω μια λεπτομέρεια σε αυτόν τον πίνακα;",
+      "contentText": "Δες το σκούρο κυπαρίσσι στα αριστερά. Υψώνεται σαν φλόγα και ενώνει τη γη με τον ουρανό.",
+      "exhibitId": "exhibit_starry_night",
+      "relatedExhibitId": "",
+      "areaId": ""
+    },
+    {
+      "id": "OBS_GUERNICA",
+      "type": "observation",
+      "promptText": "Θέλεις να σου δείξω κάτι στο πάνω μέρος του πίνακα;",
+      "contentText": "Κοίτα τη λάμπα στο πάνω μέρος. Θυμίζει μάτι και φωτίζει σκληρά το χάος από κάτω.",
+      "exhibitId": "exhibit_guernica",
+      "relatedExhibitId": "",
+      "areaId": ""
+    },
+    {
+      "id": "CMP_PERSISTENCE",
+      "type": "comparison",
+      "promptText": "Θέλεις να συγκρίνεις αυτόν τον πίνακα με ένα άλλο έργο του Νταλί;",
+      "contentText": "Στην «Αποσύνθεση της εμμονής της μνήμης» ο Νταλί ξαναζωγράφισε το ίδιο τοπίο, αυτή τη φορά σπασμένο σε κομμάτια.",
+      "exhibitId": "exhibit_persistence_memory",
+      "relatedExhibitId": "exhibit_disintegration_memory",
+      "areaId": ""
+    },
+    {
+      "id": "CMP_OLD_GUITARIST",
+      "type": "comparison",
+      "promptText": "Θέλεις να το συγκρίνεις με ένα άλλο έργο της ίδιας περιόδου;",
+      "contentText": "Το «La Vie» είναι κι αυτό από τη Μπλε Περίοδο του Πικάσο. Πρόσεξε τους ίδιους ψυχρούς μπλε τόνους και τη μελαγχολία.",
+      "exhibitId": "exhibit_old_guitarist",
+      "relatedExhibitId": "exhibit_la_vie",
+      "areaId": ""
+    },
+    {
+      "id": "HELP_GENERAL",
+      "type": "help_offer",
+      "promptText": "Χρειάζεσαι βοήθεια με την περιήγηση;",
+      "contentText": "Στόχευσε ένα έκθεμα με το χειριστήριο και πάτα τη σκανδάλη για να δεις πληροφορίες. Για να μετακινηθείς, χρησιμοποίησε την τηλεμεταφορά.",
+      "exhibitId": "",
+      "relatedExhibitId": "",
+      "areaId": ""
+    }
+  ]
+}
