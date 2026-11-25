@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 3</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 3</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Εξαγωγή χαρακτηριστικών πρόσφατης συμπεριφοράς</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Δ. Μάργαρης &nbsp;·&nbsp; <b>Συνεπιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 25/11/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>2d9858c</code> (Βήμα 2) &nbsp;·&nbsp; <b>Commit Βήματος 3:</b> εκκρεμεί
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Υλοποιήθηκε μηχανισμός που μετατρέπει τα δεδομένα του Βήματος 2 σε <b>αριθμητικά χαρακτηριστικά πρόσφατης συμπεριφοράς</b>. Ο υπολογισμός γίνεται σε <b>κυλιόμενο χρονικό παράθυρο 30 s</b> (ρυθμιζόμενο), κάθε 1 s, από το νέο component <code>FeatureExtractor</code>. Υπολογίζονται τα 7 χαρακτηριστικά της εκφώνησης, ένα επιπλέον (<code>viewing_time</code>) και δείκτες επάρκειας δεδομένων (<code>coverage</code>, <code>valid</code>). Τα αποτελέσματα γράφονται στο <code>features.csv</code>, που θα αποτελέσει την είσοδο της εκπαίδευσης στο Βήμα 4. Έτσι εξασφαλίζεται ότι το μοντέλο εκπαιδεύεται με <b>ακριβώς τον ίδιο υπολογισμό</b> που θα το τροφοδοτεί μέσα στο Unity. Δοκιμή με τέσσερα σενάρια συμπεριφοράς έδειξε ότι τα χαρακτηριστικά τα διακρίνουν.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<table>
+  <tr><th style="width:36%">Ζητούμενο</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Μετατροπή των καταγεγραμμένων πληροφοριών σε αριθμητικά χαρακτηριστικά για μοντέλο ML</td><td><code>FeatureExtractor</code> → <code>FeatureVector</code> και <code>features.csv</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Πρόσφατο χρονικό διάστημα (χρονικό παράθυρο), όχι όλο το ιστορικό</td><td>Κυλιόμενο παράθυρο: σε κάθε υπολογισμό απορρίπτονται δείγματα και γεγονότα παλαιότερα από <code>windowSeconds</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Παραμετροποίηση βασικών ρυθμίσεων, όπως το μέγεθος του παραθύρου</td><td>Όλες οι παράμετροι (παράθυρο, συχνότητα, όρια) ρυθμίζονται από τον Inspector (ενότητα 3)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Μέση ταχύτητα μετακίνησης</td><td><code>avg_speed</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χρόνος χωρίς μετακίνηση</td><td><code>still_time</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Πλήθος σημαντικών αλλαγών κατεύθυνσης</td><td><code>dir_changes</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χρόνος παραμονής κοντά σε έκθεμα</td><td><code>near_exhibit_time</code> (και επιπλέον <code>viewing_time</code>)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Πλήθος αλληλεπιδράσεων με εκθέματα</td><td><code>interactions</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Πλήθος επιστροφών σε ήδη επισκεφθείσες περιοχές</td><td><code>returns</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χρόνος από την προηγούμενη υποστηρικτική παρέμβαση</td><td><code>time_since_intervention</code>. Θα τροφοδοτείται από το γεγονός <code>intervention_shown</code> του Βήματος 6. Μέχρι τότε μετρά από την αρχή της συνεδρίας</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Η απουσία επαρκών δεδομένων αντιμετωπίζεται χωρίς σφάλματα (Βήμα 9)</td><td><code>coverage</code> και <code>valid</code>. Ο υπολογισμός γίνεται πάντα, χωρίς σφάλμα, αλλά σημαίνεται ως μη έγκυρος</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Ίδια μορφή εισόδου σε εκπαίδευση και Unity (Βήμα 9)</td><td>Ο υπολογισμός γίνεται μόνο σε C#. Η εκπαίδευση θα γίνει από το <code>features.csv</code> (ενότητα 5.1)</td><td><span class="tag ok">Σχεδιάστηκε</span></td></tr>
+</table>
+
+<h2>2. Αρχιτεκτονική</h2>
+<div class="flow">BehaviorLogger ── SampleTaken(BehaviorSample) ──┐   κάθε 0,2 s
+                                                ├──► FeatureExtractor ──► features.csv   (κάθε 1 s)
+EventLogger ──── EventLogged(LoggedEvent) ──────┘         │
+                                                          ├──► Current (FeatureVector)  → Βήμα 4 (μοντέλο), Βήμα 5 (αποφάσεις)
+                                                          └──► FeaturesComputed(FeatureVector)</div>
+<p>Το <code>FeatureExtractor</code> δεν ξαναδιαβάζει τα αρχεία από τον δίσκο και δεν ξαναϋπολογίζει θέσεις ή αποστάσεις. Εγγράφεται σε δύο C# <code>event</code> που προστέθηκαν στη φάση 3α:</p>
+<ul>
+  <li><b><code>BehaviorLogger.SampleTaken</code></b>: σε κάθε δείγμα ανακοινώνεται ένα <code>BehaviorSample</code> (χρόνος, θέση, yaw, πλησιέστερο έκθεμα και απόσταση, γωνία, έκθεμα στο οπτικό πεδίο, περιοχή, τηλεμεταφορά). Η γραμμή του <code>samples.csv</code> γράφεται από το ίδιο πακέτο, άρα αρχείο και ακροατές λαμβάνουν ταυτόσημες τιμές.</li>
+  <li><b><code>EventLogger.EventLogged</code></b>: σε κάθε γεγονός ανακοινώνεται ένα <code>LoggedEvent</code> (χρόνος, τύπος, έκθεμα, περιοχή, τιμή).</li>
+</ul>
+<p>Στη φάση 3α διορθώθηκε επίσης η θέση στα γεγονότα <code>session_end</code> και <code>tracking_lost</code>. Ο <code>EventLogger</code> κρατά την τελευταία έγκυρη θέση του κεφαλιού (όταν υπάρχει tracking) και τη χρησιμοποιεί όταν η κάμερα έχει καταστραφεί ή έχει επαναφερθεί. Πριν γραφόταν (0, 0, 0).</p>
+
+<h2>3. Ορισμός των χαρακτηριστικών</h2>
+<p>Σε κάθε υπολογισμό (χρονική στιγμή <i>now</i>) εξετάζονται τα διαδοχικά ζεύγη δειγμάτων (a → b) με <i>t</i> ≥ <i>now</i> − <code>windowSeconds</code>. Ζεύγη με διάστημα <i>dt</i> > <code>maxGap</code> (κενό tracking) αγνοούνται. Ζεύγη με τηλεμεταφορά μετρούν στην κάλυψη αλλά όχι στην κίνηση. Όλες οι αποστάσεις είναι οριζόντιες (επίπεδο x–z).</p>
+<table>
+  <tr><th style="width:21%">Στήλη</th><th>Ορισμός</th><th style="width:24%">Παράμετροι</th></tr>
+  <tr><td><code>coverage</code></td><td>Άθροισμα <i>dt</i> των έγκυρων ζευγών: πόσα δευτερόλεπτα πραγματικών δεδομένων περιέχει το παράθυρο</td><td><code>maxGap</code> = 1 s</td></tr>
+  <tr><td><code>valid</code></td><td>1 αν <code>coverage</code> ≥ <code>minCoverage</code> × <code>windowSeconds</code>, αλλιώς 0</td><td><code>minCoverage</code> = 0,5</td></tr>
+  <tr><td><code>avg_speed</code></td><td>Συνολικό μήκος διαδρομής ÷ συνολικός χρόνος κίνησης (m/s)</td><td>—</td></tr>
+  <tr><td><code>still_time</code></td><td>Άθροισμα <i>dt</i> όπου η ταχύτητα του ζεύγους είναι κάτω από το όριο ακινησίας</td><td><code>stillSpeed</code> = 0,15 m/s</td></tr>
+  <tr><td><code>dir_changes</code></td><td>Η διαδρομή χωρίζεται σε τμήματα μήκους ≥ <code>segmentLength</code>. Μετράται κάθε τμήμα του οποίου η κατεύθυνση διαφέρει από την κατεύθυνση αναφοράς κατά ≥ <code>directionChangeAngle</code>, οπότε η νέα κατεύθυνση γίνεται αναφορά. Τα κενά και οι τηλεμεταφορές ξεκινούν νέο τμήμα</td><td><code>segmentLength</code> = 1 m<br><code>directionChangeAngle</code> = 45°</td></tr>
+  <tr><td><code>near_exhibit_time</code></td><td>Άθροισμα <i>dt</i> όπου η απόσταση από το πλησιέστερο έκθεμα (ταμπέλα) είναι ≤ όριο</td><td><code>nearDistance</code> = 4 m</td></tr>
+  <tr><td><code>viewing_time</code></td><td>Άθροισμα <i>dt</i> όπου υπάρχει έκθεμα μέσα στο οπτικό πεδίο (<code>gaze_exhibit</code> του Βήματος 2: ≤30°, ≤10 m, χωρίς εμπόδιο). Χαρακτηριστικό επιπλέον της εκφώνησης</td><td>από το <code>ExhibitProximity</code></td></tr>
+  <tr><td><code>interactions</code></td><td>Πλήθος γεγονότων <code>info_open</code> στο παράθυρο</td><td>—</td></tr>
+  <tr><td><code>returns</code></td><td>Πλήθος γεγονότων <code>area_enter</code> με αριθμό επίσκεψης ≥ 2 στο παράθυρο</td><td>—</td></tr>
+  <tr><td><code>time_since_intervention</code></td><td><i>now</i> − χρόνος του τελευταίου <code>intervention_shown</code> (ή της αρχής της συνεδρίας)</td><td>—</td></tr>
+</table>
+<p class="small">Λοιπές ρυθμίσεις: <code>windowSeconds</code> = 30 s, <code>computeInterval</code> = 1 s, <code>flushInterval</code> = 5 s, <code>consoleEvery</code> = 5 s (εκτύπωση ελέγχου στο Console).</p>
+
+<h3>3.1 features.csv: μία γραμμή ανά δευτερόλεπτο (15 στήλες)</h3>
+<p><code>session_id, t, window, coverage, valid, avg_speed, still_time, dir_changes, near_exhibit_time, viewing_time, interactions, returns, time_since_intervention, area_id, nearest_exhibit</code>. Οι δύο τελευταίες στήλες είναι πλαίσιο για τον μηχανισμό αποφάσεων του Βήματος 5 (πού βρίσκεται ο επισκέπτης, ποιο έκθεμα είναι κοντά). Δεν αποτελούν είσοδο του μοντέλου.</p>
+<pre><code>{{FEATURES_EXCERPT}}</code></pre>
+<p class="small">Πραγματικό απόσπασμα (συνεδρία 20261125_133949_9720, στάση μπροστά σε ταμπέλα): το <code>valid</code> γίνεται 1 μετά τα 15 s, ενώ οι χρόνοι «κοντά» και «κοιτάει» αυξάνονται ως ~30 s.</p>
+
+<h2>4. Υλοποίηση</h2>
+<ul>
+  <li><b><code>FeatureVector</code></b> (struct): το αποτέλεσμα ενός υπολογισμού, διαθέσιμο ως <code>FeatureExtractor.Current</code> και μέσω του event <code>FeaturesComputed</code>.</li>
+  <li><b>Λίστες παραθύρου:</b> τα δείγματα και τα γεγονότα προστίθενται στο τέλος λιστών και αφαιρούνται από την αρχή όταν βγουν από το παράθυρο. Με 5 δείγματα/s και παράθυρο 30 s, η λίστα έχει ~150 στοιχεία, οπότε το κόστος είναι αμελητέο.</li>
+  <li><b>Έξοδος:</b> buffer και εγγραφή στον δίσκο κάθε 5 s, όπως στους loggers του Βήματος 2 (<code>InvariantCulture</code>, UTF-8).</li>
+  <li><b>Καθαρισμός:</b> στο <code>OnDestroy</code> γίνεται απεγγραφή από τα events (<code>-=</code>) και κλείσιμο αρχείου.</li>
+</ul>
+
+<h2>5. Σχεδιαστικές αποφάσεις</h2>
+<h3>5.1 Ένας υπολογισμός, σε C#</h3>
+<p>Η εκφώνηση ζητά «τα δεδομένα εισόδου να έχουν την ίδια μορφή με αυτά που χρησιμοποιήθηκαν στην εκπαίδευση» και «συμφωνία των προβλέψεων Unity και αρχικού μοντέλου». Αν τα χαρακτηριστικά υπολογίζονταν σε Python για την εκπαίδευση και ξανά σε C# για την πρόβλεψη, κάθε μικρή διαφορά (π.χ. χειρισμός κενών, στρογγυλοποιήσεις) θα άλλαζε την είσοδο του μοντέλου. Γι' αυτό τα χαρακτηριστικά υπολογίζονται <b>μόνο</b> στο <code>FeatureExtractor</code> και καταγράφονται στο <code>features.csv</code>. Η Python (Βήμα 4) θα εκπαιδεύει από αυτό το αρχείο.</p>
+
+<h3>5.2 Αλλαγές κατεύθυνσης ανά τμήμα 1 m</h3>
+<p>Η αρχική υλοποίηση σύγκρινε την κατεύθυνση κίνησης δείγμα-προς-δείγμα (κάθε 0,2 s) με όριο 45°. Σε δοκιμή με σχεδόν ευθεία πορεία μέτρησε 12 αλλαγές σε 30 s. Η ανάλυση έδειξε ότι η κατεύθυνση άλλαζε απότομα κατά ακριβώς 45° σε κάθε στιγμιαίο πάτημα πλευρικού πλήκτρου (διαγώνια κίνηση), και ανάλογο φαινόμενο αναμένεται με τις μικρές διορθώσεις του joystick. Η κατεύθυνση μετράται πλέον ανά <b>τμήμα διαδρομής 1 m</b>. Σύγκριση στις ίδιες καταγραφές:</p>
+<table>
+  <tr><th>Μέθοδος</th><th>Σχεδόν ευθεία πορεία (34 s)</th><th>Διαδρομή με στροφές, σκάλες, καμπύλο διάδρομο και επιστροφή (102 s)</th></tr>
+  <tr><td>Ανά δείγμα, 45°</td><td>16</td><td>19</td></tr>
+  <tr><td>Τμήματα 0,5 m, 45°</td><td>6</td><td>15</td></tr>
+  <tr><td><b>Τμήματα 1 m, 45° (επιλέχθηκε)</b></td><td><b>0</b></td><td><b>8</b></td></tr>
+  <tr><td>Τμήματα 1 m, 60°</td><td>0</td><td>3</td></tr>
+</table>
+
+<h3>5.3 Όριο «κοντά» 4 m και χαρακτηριστικό viewing_time</h3>
+<p>Στο σενάριο παρατήρησης, ο επισκέπτης κοιτούσε τις ταμπέλες από 2,7–2,9 m (γωνία ≈0°), ενώ το αρχικό όριο ήταν 2,5 m. Ο χρόνος κοντά σε έκθεμα βγήκε 0, και η παρατήρηση δεν διέφερε από την ακινησία. Στο VR η παρατήρηση γίνεται συνήθως από 2–4 m και η επιλογή εκθέματος με ακτίνα από απόσταση. Το όριο έγινε 4 m και προστέθηκε το <code>viewing_time</code>, που διακρίνει την παρατήρηση από την απλή στάση κοντά σε έκθεμα. Επανυπολογισμός στις καταγραφές των σεναρίων (μέσος όρος έγκυρων παραθύρων, s):</p>
+<table>
+  <tr><th>Σενάριο</th><th>Κοντά ≤ 2,5 m</th><th>Κοντά ≤ 4 m</th><th>viewing_time</th></tr>
+  <tr><td>1. Συνεχής μετακίνηση</td><td>1,7</td><td>19,4</td><td>18,3</td></tr>
+  <tr><td>2. Παρατεταμένη παρατήρηση</td><td>0,0</td><td><b>25,2</b></td><td><b>26,2</b></td></tr>
+  <tr><td>3. Επαναλαμβανόμενες μετακινήσεις</td><td>1,1</td><td>6,8</td><td>4,7</td></tr>
+  <tr><td>4. Περιορισμένη δραστηριότητα</td><td>0,0</td><td>0,0</td><td>0,0</td></tr>
+</table>
+<p class="small">Οι υψηλές τιμές του σεναρίου 1 οφείλονται στο ότι ο επισκέπτης σταμάτησε μπροστά σε έκθεμα για ~35 s στο δεύτερο μισό της καταγραφής (ενότητα 6.2).</p>
+
+<h3>5.4 Χρόνος από την τελευταία παρέμβαση</h3>
+<p>Το χαρακτηριστικό περιγράφει την κατάσταση του <i>συστήματος</i> και όχι τη συμπεριφορά του επισκέπτη. Προτείνεται να χρησιμοποιείται από τον μηχανισμό αποφάσεων (Βήμα 5, κανόνας ελάχιστου διαστήματος) και όχι ως είσοδος του ταξινομητή συμπεριφοράς. Η τελική επιλογή θα γίνει στο Βήμα 4.</p>
+
+<h2>6. Δοκιμές</h2>
+<h3>6.1 Έλεγχος υπολογισμού</h3>
+<table>
+  <tr><th style="width:24%">Έλεγχος</th><th style="width:30%">Αναμενόμενο</th><th>Πραγματικό</th><th style="width:8%"></th></tr>
+  <tr><td>Επανεκτέλεση αλγορίθμου στην καταγραφή του Βήματος 2 (περιήγηση σε δωμάτια)</td><td>Λογικές τιμές, valid = 0 στην αρχή</td><td>Ταχύτητα ~1 m/s στο περπάτημα, ακινησία στην αρχή, 2 επιστροφές στο τέλος, valid = 0 στα πρώτα 15 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Ζωντανή εκτέλεση στο Unity (20261125_130151_7275)</td><td>Μία γραμμή/s, μετάβαση valid 0→1→0</td><td>77 γραμμές. valid = 1 από τα 15 s. Μετά την απώλεια tracking (34,7 s) η κάλυψη μειώθηκε, το valid έγινε 0 και ο υπολογισμός συνέχισε χωρίς σφάλμα</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>viewing_time και όριο 4 m (20261125_133949_9720)</td><td>Κοντά και κοιτάει αυξάνονται στη στάση μπροστά σε έκθεμα</td><td>Και τα δύο έφτασαν ~30 s. 1 αλληλεπίδραση (άνοιγμα πληροφοριών για 17,4 s)</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+
+<h3>6.2 Τέσσερα σενάρια συμπεριφοράς</h3>
+<p>Πραγματοποιήθηκαν τέσσερις σύντομες καταγραφές που αντιστοιχούν στις κατηγορίες του Βήματος 4. Οι τιμές είναι μέσοι όροι των έγκυρων παραθύρων 30 s.</p>
+<table>
+  <tr><th>Σενάριο (συνεδρία)</th><th>Ταχύτ. m/s</th><th>Ακινησία s</th><th>Αλλαγές κατεύθ.</th><th>Αλληλεπ.</th><th>Επιστροφές</th></tr>
+  <tr><td>1. Συνεχής μετακίνηση (131858_5580)</td><td>0,39</td><td>16,3</td><td>0,75</td><td>0</td><td>0</td></tr>
+  <tr><td>2. Παρατεταμένη παρατήρηση (132100_3640)</td><td>0,16</td><td>24,0</td><td>0,29</td><td><b>0,71</b></td><td>0</td></tr>
+  <tr><td>3. Επαναλαμβανόμενες μετακινήσεις (132341_9969)</td><td><b>1,02</b></td><td>0,2</td><td><b>2,60</b> (έως 6)</td><td>0</td><td><b>1,28</b> (έως 3)</td></tr>
+  <tr><td>4. Περιορισμένη δραστηριότητα (132656_9774)</td><td><b>0,00</b></td><td><b>25,7</b></td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<figure>
+{{SVG}}
+<figcaption>Εικόνα 1. Μέσες τιμές χαρακτηριστικών ανά σενάριο. * Επανυπολογισμός με όριο 4 m και viewing_time στις ίδιες καταγραφές.</figcaption>
+</figure>
+<ul>
+  <li><b>Επαναλαμβανόμενες μετακινήσεις:</b> υψηλή ταχύτητα, οι περισσότερες αλλαγές κατεύθυνσης και οι μόνες επιστροφές σε περιοχές.</li>
+  <li><b>Περιορισμένη δραστηριότητα:</b> μηδενική ταχύτητα και ακινησία σχεδόν σε όλο το παράθυρο, χωρίς χρόνο κοντά σε έκθεμα ή αλληλεπιδράσεις.</li>
+  <li><b>Παρατεταμένη παρατήρηση:</b> υψηλή ακινησία όπως η περιορισμένη δραστηριότητα, αλλά με υψηλό χρόνο κοντά/κοιτάζοντας έκθεμα και αλληλεπιδράσεις (άνοιγμα πληροφοριών για 49 s).</li>
+  <li><b>Συνεχής μετακίνηση:</b> στα παράθυρα όπου ο επισκέπτης περπατούσε, ταχύτητα 0,9–1,0 m/s, ακινησία ~0 και λίγες αλλαγές κατεύθυνσης. Η καταγραφή όμως περιείχε και στάση ~35 s στο τέλος, γι' αυτό οι μέσοι όροι είναι μικτοί.</li>
+</ul>
+<div class="box info"><p><b>Συμπέρασμα για το Βήμα 4.</b> Τα χαρακτηριστικά διακρίνουν τις τέσσερις κατηγορίες. Για την εκπαίδευση χρειάζονται καταγραφές όπου κάθε τμήμα αντιστοιχεί καθαρά σε μία συμπεριφορά, και ετικέτες ανά χρονικό τμήμα.</p></div>
+
+<h2>7. Αλλαγές στο project</h2>
+<table>
+  <tr><th style="width:36%">Αρχείο</th><th style="width:14%">Αλλαγή</th><th>Περιγραφή</th></tr>
+  <tr><td><code>Scripts/BehaviorSample.cs</code></td><td>Νέο (14 γρ.)</td><td>Πακέτο δείγματος για το event <code>SampleTaken</code></td></tr>
+  <tr><td><code>Scripts/FeatureVector.cs</code></td><td>Νέο (19 γρ.)</td><td>Πακέτο χαρακτηριστικών</td></tr>
+  <tr><td><code>Scripts/FeatureExtractor.cs</code></td><td>Νέο (258 γρ.)</td><td>Παράθυρο, χαρακτηριστικά, <code>features.csv</code></td></tr>
+  <tr><td><code>Scripts/BehaviorLogger.cs</code></td><td>Τροποποίηση</td><td>Δημιουργία <code>BehaviorSample</code> και event <code>SampleTaken</code>. Η μορφή του <code>samples.csv</code> δεν άλλαξε</td></tr>
+  <tr><td><code>Scripts/EventLogger.cs</code></td><td>Τροποποίηση</td><td>Struct <code>LoggedEvent</code>, event <code>EventLogged</code>, πεδίο <code>Tracking</code>, τελευταία έγκυρη θέση</td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td>Νέο component <code>FeatureExtractor</code> στο <code>ThesisSystems</code> (Near Distance = 4). Σύνδεση Tracking στον <code>EventLogger</code></td></tr>
+</table>
+<p>Δεν τροποποιήθηκε κανένα script ή αντικείμενο του υπάρχοντος μουσείου.</p>
+
+<h2>8. Γνωστά θέματα και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>viewing_time σε μεγάλους πίνακες:</b> βασίζεται στο <code>gaze_exhibit</code>, που μετρά προς την ταμπέλα. Για πίνακες με ταμπέλα μακριά από το κέντρο τους (έως 5,5 m) μπορεί να υποεκτιμάται. Πιθανή βελτίωση: μέτρηση προς το κέντρο του πίνακα.</li>
+  <li><b>time_since_intervention:</b> μετρά από την αρχή της συνεδρίας μέχρι να υπάρξουν παρεμβάσεις (Βήμα 6).</li>
+  <li><b>Δεδομένα εκπαίδευσης:</b> απαιτούνται «καθαρά» σενάρια και ετικέτες ανά χρονικό τμήμα (Βήμα 4).</li>
+  <li><b>Python:</b> δεν είναι εγκατεστημένη. Απαιτείται για το Βήμα 4 (scikit-learn).</li>
+  <li><b>Ρυθμίσεις:</b> στον Inspector. Μεταφορά σε αρχείο ρυθμίσεων στα Βήματα 5/8.</li>
+  <li>Από το Βήμα 2: κείμενο <code>HELP_GENERAL</code> (grip αντί σκανδάλης), έλεγχος τηλεμεταφοράς στα γυαλιά.</li>
+</ul>
+</div>
+
+<h2>9. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 4: Ανάπτυξη και ενσωμάτωση μοντέλου μηχανικής μάθησης.</b></p>
+<ul>
+  <li>Μηχανισμός ετικετών κατά την καταγραφή δοκιμαστικών διαδρομών (κατηγορία ανά χρονικό τμήμα).</li>
+  <li>Καταγραφή σεναρίων για τις τέσσερις κατηγορίες. Ξεχωριστές συνεδρίες για έλεγχο.</li>
+  <li>Εγκατάσταση Python και scikit-learn, εκπαίδευση δέντρου αποφάσεων από τα <code>features.csv</code>, δείκτες ταξινόμησης.</li>
+  <li>Εξαγωγή κανόνων του δέντρου σε αρχείο και πρόβλεψη σε C# μέσα στο Unity.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα: κώδικας</h2>
+<h4>FeatureExtractor.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/FeatureExtractor.cs}}</code></pre>
+<h4>FeatureVector.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/FeatureVector.cs}}</code></pre>
+<h4>BehaviorSample.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/BehaviorSample.cs}}</code></pre>
+<h4>BehaviorLogger.cs (τροποποιημένο)</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/BehaviorLogger.cs}}</code></pre>
+<h4>EventLogger.cs (τροποποιημένο)</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/EventLogger.cs}}</code></pre>
+
+</body>
+</html>

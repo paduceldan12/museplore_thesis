@@ -8,6 +8,7 @@ public class EventLogger : MonoBehaviour
     [Header("Συνδέσεις")]
     public SessionManager session;
     public Transform head;
+    public TrackingGuard tracking;
 
     [Header("Ρυθμίσεις")]
     public float flushInterval = 2f;
@@ -15,10 +16,15 @@ public class EventLogger : MonoBehaviour
 
     public string CurrentAreaId { get; set; } = "";
 
+    public event System.Action<LoggedEvent> EventLogged;
+
     private StreamWriter writer;
     private StringBuilder buffer = new StringBuilder();
     private float flushTimer;
     private int eventCount;
+
+    private Vector3 lastHeadPosition;
+    private bool hasLastPosition;
 
     private static readonly CultureInfo inv = CultureInfo.InvariantCulture;
 
@@ -44,10 +50,11 @@ public class EventLogger : MonoBehaviour
         if (session == null)
             return;
 
-        Vector3 p = head != null ? head.position : Vector3.zero;
+        float now = session.Elapsed;
+        Vector3 p = CurrentPosition();
 
         buffer.Append(session.SessionId).Append(',')
-              .Append(session.Elapsed.ToString("F3", inv)).Append(',')
+              .Append(now.ToString("F3", inv)).Append(',')
               .Append(eventType).Append(',')
               .Append(exhibitId).Append(',')
               .Append(CurrentAreaId).Append(',')
@@ -60,10 +67,33 @@ public class EventLogger : MonoBehaviour
 
         if (logToConsole)
             Debug.Log("EventLogger: " + eventType + (exhibitId != "" ? " " + exhibitId : ""));
+
+        if (EventLogged != null)
+            EventLogged(new LoggedEvent { t = now, type = eventType, exhibitId = exhibitId, areaId = CurrentAreaId, value = value });
+    }
+
+    private bool HeadIsValid()
+    {
+        return head != null && (tracking == null || tracking.IsTracking);
+    }
+
+    private Vector3 CurrentPosition()
+    {
+        if (HeadIsValid())
+            return head.position;
+        if (hasLastPosition)
+            return lastHeadPosition;
+        return head != null ? head.position : Vector3.zero;
     }
 
     private void Update()
     {
+        if (HeadIsValid())
+        {
+            lastHeadPosition = head.position;
+            hasLastPosition = true;
+        }
+
         flushTimer += Time.deltaTime;
         if (flushTimer >= flushInterval)
         {
@@ -100,4 +130,13 @@ public class EventLogger : MonoBehaviour
 
         Debug.Log("EventLogger: Το αρχείο γεγονότων έκλεισε με " + eventCount + " γεγονότα.");
     }
+}
+
+public struct LoggedEvent
+{
+    public float t;
+    public string type;
+    public string exhibitId;
+    public string areaId;
+    public float value;
 }

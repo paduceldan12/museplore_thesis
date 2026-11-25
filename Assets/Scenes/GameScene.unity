@@ -351240,6 +351240,7 @@ GameObject:
   - component: {fileID: 2099510465}
   - component: {fileID: 2099510467}
   - component: {fileID: 2099510466}
+  - component: {fileID: 2099510468}
   m_Layer: 0
   m_Name: ThesisSystems
   m_TagString: Untagged
@@ -351336,6 +351337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EventLogger
   session: {fileID: 2099510461}
   head: {fileID: 1105351973}
+  tracking: {fileID: 2099510467}
   flushInterval: 2
   logToConsole: 1
 --- !u!114 &2099510464
@@ -351395,6 +351397,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrackingGuard
   events: {fileID: 2099510463}
+--- !u!114 &2099510468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099510457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8243dc75953814ba6cd9e5f890673d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FeatureExtractor
+  session: {fileID: 2099510461}
+  behavior: {fileID: 2099510460}
+  events: {fileID: 2099510463}
+  windowSeconds: 30
+  computeInterval: 1
+  minCoverage: 0.5
+  stillSpeed: 0.15
+  segmentLength: 1
+  directionChangeAngle: 45
+  nearDistance: 4
+  maxGap: 1
+  writeCsv: 1
+  flushInterval: 5
+  consoleEvery: 5
 --- !u!1 &2101339625
 GameObject:
   m_ObjectHideFlags: 0

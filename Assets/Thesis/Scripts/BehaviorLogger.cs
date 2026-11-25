@@ -19,6 +19,8 @@ public class BehaviorLogger : MonoBehaviour
     public float sampleInterval = 0.2f;
     public float flushInterval = 2f;
 
+    public event System.Action<BehaviorSample> SampleTaken;
+
     private StreamWriter writer;
     private StringBuilder buffer = new StringBuilder();
     private float sampleTimer;
@@ -89,22 +91,39 @@ public class BehaviorLogger : MonoBehaviour
             lastTeleportCount = locomotion.TeleportCount;
         }
 
+        BehaviorSample s = new BehaviorSample
+        {
+            t = session.Elapsed,
+            position = p,
+            yaw = yaw,
+            nearestExhibitId = proximity != null ? proximity.NearestExhibitId : "",
+            exhibitDistance = proximity != null ? proximity.NearestDistance : -1f,
+            facingAngle = proximity != null ? proximity.FacingAngle : -1f,
+            gazeExhibitId = proximity != null ? proximity.GazeExhibitId : "",
+            areaId = areas != null ? areas.CurrentAreaId : "",
+            teleported = teleported == 1
+        };
+        float gazeDistance = proximity != null ? proximity.GazeDistance : -1f;
+
         buffer.Append(session.SessionId).Append(',')
-              .Append(session.Elapsed.ToString("F3", inv)).Append(',')
-              .Append(p.x.ToString("F3", inv)).Append(',')
-              .Append(p.y.ToString("F3", inv)).Append(',')
-              .Append(p.z.ToString("F3", inv)).Append(',')
-              .Append(yaw.ToString("F1", inv)).Append(',')
+              .Append(s.t.ToString("F3", inv)).Append(',')
+              .Append(s.position.x.ToString("F3", inv)).Append(',')
+              .Append(s.position.y.ToString("F3", inv)).Append(',')
+              .Append(s.position.z.ToString("F3", inv)).Append(',')
+              .Append(s.yaw.ToString("F1", inv)).Append(',')
               .Append(pitch.ToString("F1", inv)).Append(',')
-              .Append(proximity != null ? proximity.NearestExhibitId : "").Append(',')
-              .Append((proximity != null ? proximity.NearestDistance : -1f).ToString("F2", inv)).Append(',')
-              .Append((proximity != null ? proximity.FacingAngle : -1f).ToString("F1", inv)).Append(',')
-              .Append(proximity != null ? proximity.GazeExhibitId : "").Append(',')
-              .Append((proximity != null ? proximity.GazeDistance : -1f).ToString("F2", inv)).Append(',')
-              .Append(areas != null ? areas.CurrentAreaId : "").Append(',')
+              .Append(s.nearestExhibitId).Append(',')
+              .Append(s.exhibitDistance.ToString("F2", inv)).Append(',')
+              .Append(s.facingAngle.ToString("F1", inv)).Append(',')
+              .Append(s.gazeExhibitId).Append(',')
+              .Append(gazeDistance.ToString("F2", inv)).Append(',')
+              .Append(s.areaId).Append(',')
               .Append(teleported).Append('\n');
 
         rowCount++;
+
+        if (SampleTaken != null)
+            SampleTaken(s);
     }
 
     private void Flush()
