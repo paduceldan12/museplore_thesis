@@ -66,11 +66,12 @@
 
 ### Ιεραρχία (τα σημαντικά)
 
-- `XR Origin (XR Rig)` → `Camera Offset` → `Main Camera`: το «κεφάλι» του επισκέπτη. Περιέχει επίσης τα δύο χειριστήρια και την τηλεμεταφορά (teleport).
-- **Χώροι:** `Lobby`, `Room1`–`Room4`, `Room1Hall`, `Room2Hall`, `Room3Hall`, `Room1Stairs`, `Room2Stairs`. Έχουν **μόνο Transform**: είναι ομαδοποιήσεις αντικειμένων, **χωρίς trigger colliders**.
+- `Player` → `XR Origin (XR Rig)` → `Camera Offset` → `Main Camera`: το «κεφάλι» του επισκέπτη. Το XR Rig είναι **μέσα** στο `Player`. Περιέχει τα δύο χειριστήρια, συνεχή κίνηση (DynamicMoveProvider), snap/continuous turn και TeleportationProvider.
+- **Χώροι:** `Lobby`, `Room1`–`Room4`, `Room1Hall`, `Room2Hall`, `Room3Hall`, `Room1Stairs`, `Room2Stairs`, καθώς και `Center` (κεντρική ροτόντα) και `Curve` (καμπύλος διάδρομος). Όλα στο πρώτο επίπεδο, με **μόνο Transform**, χωρίς colliders. Οι ζώνες τους είναι στο δικό μας `ThesisZones` (Φάση 2).
 - `InfoCanvas` → `InfoPanel`: το πάνελ πληροφοριών (world-space UI).
-- **38 InfoPoints** (αναζήτηση `t:InfoPoint`), ένα ανά έκθεμα.
-- `Player`: ο παλιός χαρακτήρας για PC, **ακόμα ενεργός** παράλληλα με το XR Rig.
+- **38 InfoPoints** = ταμπέλες `label-…` δίπλα σε κάθε πίνακα, με `XRSimpleInteractable`. **37 ενεργά**: η διπλή `Label-Guernica` είναι ανενεργή από την αρχή. Τα `exhibit_001` («Mona Lisa») και `exhibit_002` στο Lobby είναι δοκιμαστικά.
+- **Πίνακες:** αντικείμενα `MyPainting (<τίτλος>)` / `Painting (<τίτλος>)`, με αγγλικό τίτλο που ταιριάζει με το `exhibits.json` (36 πραγματικά εκθέματα). Οι ταμπέλες απέχουν έως 5,5 m από το κέντρο των μεγάλων πινάκων.
+- **Επιλογή εκθέματος = grip** (πλαϊνό κουμπί), όχι σκανδάλη. Simulator: `Space`/`Y` για δεξί χειριστήριο, ποντίκι για στόχευση, `G` για grip, `1` για να ελέγχουν τα WASD το joystick, `Esc` για επιστροφή.
 
 ### Scripts του VR (`Assets/ScriptsVR/`)
 
@@ -89,22 +90,24 @@
 ### Γνωστά θέματα
 
 - **5 χαμένα prefabs του Tobii** (`[EyeTracker]`, `[Calibration]`, `[SaveData]`, `[TrackBoxGuide]`, `[GazeTrail]`): κόκκινα σφάλματα όταν ανοίγει η σκηνή. Δεν επηρεάζουν τίποτα. Το `EyeTrackerData/` είναι άδειο. Η πτυχιακή δεν χρησιμοποιεί eye tracking. Μένουν ως έχουν μέχρι να εγκρίνει ο Ράπτης τη διαγραφή.
-- Το `MouseLook` δεν βρέθηκε στη σκηνή, ενώ το `Player`/`PaintingReach` το χρειάζονται. Πιθανό `NullReferenceException` στο Play. **Στο Play της 10/11/2026 δεν εμφανίστηκε κατά την εκκίνηση.** Μένει να ελεγχθεί κατά την περιήγηση (Φάση 1β).
-- Τα `exhibit_straw_hat` και `exhibit_selfportrait_glass` δεν έχουν InfoPoint. Η `exhibit_guernica` έχει δύο.
-- **Teleport:** η θέση «πηδάει» σε 0,1 s, οπότε η ταχύτητα πρέπει να υπολογίζεται χωρίς τα άλματα (ή τα teleports να μετρώνται ως ξεχωριστό χαρακτηριστικό).
-- **Απόδοση:** η καταγραφή χρειάζεται buffer ή StreamWriter, όχι άνοιγμα αρχείου σε κάθε γραμμή.
-- Τα CSV στο `Assets/Data/` είναι παλιά δείγματα (30 συνεδρίες, Μάιος 2026). Τα νέα πηγαίνουν στο `persistentDataPath`.
-- Η πλοήγηση χωρίς γυαλιά γίνεται με Meta XR Simulator ή XR Device Simulator. Το **XR Device Simulator ανοίγει ήδη στο Play** (πάνελ πάνω αριστερά στο Game). Οι χειρισμοί δεν έχουν δοκιμαστεί ακόμα.
-- Στην πρώτη αποθήκευση το Unity 6.6 ξανάγραψε τη `GameScene.unity` στη νέα του μορφή (~29.000 γραμμές diff στο commit `162c335`, πρόσθεσε πεδία όπως `m_MeshLodSelectionBias`). Δεν άλλαξε τίποτα στο μουσείο.
-- **Δεν υπάρχει εγκατεστημένη Python** στον υπολογιστή. Θα χρειαστεί στη Φάση 4 (scikit-learn).
-- Το Console δείχνει 1 προειδοποίηση (🟡) στο Play που δεν έχει ελεγχθεί ακόμα.
+- Το `MouseLook` δεν βρέθηκε στη σκηνή, ενώ το `Player`/`PaintingReach` το χρειάζονται. Σε καμία δοκιμή (10–25/11/2026) δεν εμφανίστηκε `NullReferenceException`.
+- Τα `exhibit_straw_hat` και `exhibit_selfportrait_glass` δεν έχουν InfoPoint. Η `exhibit_guernica` έχει δύο (η μία ανενεργή).
+- **Teleport:** ο χρήστης αναφέρει ότι λειτουργεί (για γρήγορη μετάβαση). Στο αρχείο της σκηνής **δεν εντοπίστηκαν** `TeleportationArea`/`TeleportationAnchor`. Δεν δοκιμάστηκε στον simulator. Να επιβεβαιωθεί με τα γυαλιά. Ο `LocomotionWatcher` την καταγράφει όποτε συμβεί.
+- **Απώλεια εστίασης:** όταν το Game χάνει την εστίαση (κλικ εκτός, screenshot, Stop, αλλαγή παραθύρου), το Input System επαναφέρει τις συσκευές και η θέση «πηδάει» στην αρχή. Το `TrackingGuard` αναστέλλει την καταγραφή σε αυτά τα διαστήματα. Στις δοκιμές: κλικ μέσα στο Game και όχι κλικ αλλού όσο τρέχει.
+- Τα CSV στο `Assets/Data/` είναι παλιά δείγματα (30 συνεδρίες, Μάιος 2026). Τα νέα πηγαίνουν στο `persistentDataPath/ThesisData/<session>/`.
+- Στην πρώτη αποθήκευση το Unity 6.6 ξανάγραψε τη `GameScene.unity` στη νέα του μορφή (~29.000 γραμμές diff στο commit `162c335`). Δεν άλλαξε τίποτα στο μουσείο.
+- **Δεν υπάρχει εγκατεστημένη Python** στον υπολογιστή. Θα χρειαστεί στη Φάση 4 (scikit-learn). Υπάρχει Node.js.
+- Η κίτρινη προειδοποίηση στο Play («Failed to get haptic capabilities of XRSimulatedController») είναι του simulator και είναι ακίνδυνη.
+- Το Unity αλλάζει μόνο του το `Assets/TextMesh Pro/.../LiberationSans SDF - Fallback.asset` (ελληνικοί χαρακτήρες). **Δεν μπαίνει στα commits.**
 
 ### Σημεία ενσωμάτωσης
 
-1. `VRSessionLogger.headCamera`: η θέση του κεφαλιού για τη συλλογή δεδομένων.
-2. `InfoPoint.SelectInfoPoint()`: το γεγονός «επιλογή εκθέματος».
-3. `ExhibitInfoPanel.IsOpen()`: ο κανόνας «καμία παρέμβαση όσο υπάρχει ενεργή αλληλεπίδραση».
-4. Οι θέσεις των 38 InfoPoints: η απόσταση από τα εκθέματα.
+1. `Main Camera` (το ίδιο που έχει το `VRSessionLogger.headCamera`): η θέση του κεφαλιού για τη συλλογή δεδομένων.
+2. `XRSimpleInteractable.selectEntered` κάθε InfoPoint (το ίδιο γεγονός που καλεί το `InfoPoint.SelectInfoPoint()`): «επιλογή εκθέματος». Ο δικός μας κώδικας προσθέτει ακροατή, χωρίς αλλαγή στο script.
+3. `ExhibitInfoPanel.IsOpen()` / `GetActiveExhibitId()`: άνοιγμα και κλείσιμο πληροφοριών, και ο κανόνας «καμία παρέμβαση όσο υπάρχει ενεργή αλληλεπίδραση».
+4. Οι θέσεις των InfoPoints: η απόσταση από τα εκθέματα.
+
+Ο νέος κώδικας **δεν τροποποιεί** κανένα script του μουσείου: μόνο διαβάζει κατάσταση ή προσθέτει ακροατές.
 
 ---
 
@@ -130,11 +133,11 @@
 |---|---|---|
 | 0 | Αντίγραφο έξω από το OneDrive, Git, `.gitignore`, φάκελοι `Assets/Thesis/{Scripts,Data}` | ✅ Έγινε. Πρώτο commit `605cf00` «Αρχική κατάσταση μουσείου (πριν την πτυχιακή)» |
 | 1 | Κατάλογος παρεμβάσεων (Β1) | ✅ Έγινε (10/11/2026). Commit `162c335` «Φάση 1: κατάλογος παρεμβάσεων και InterventionDatabase». Στο Play: «Φορτώθηκαν 5 παρεμβάσεις.» |
-| 1β | Στήσιμο simulator και περιήγηση στο μουσείο από το PC (Β1, «εκτέλεση και πλοήγηση») | ⏳ **Επόμενο βήμα.** Το XR Device Simulator ανοίγει ήδη στο Play. Μένει η περιήγηση και η εκμάθηση των χειρισμών (κίνηση, teleport, άνοιγμα πληροφοριών). |
-| 1γ | Σημειώσεις για το κεφάλαιο «Περιγραφή υπάρχοντος συστήματος» | ⬜ |
-| 2 | Ζώνες δωματίων (triggers), απόσταση από εκθέματα, γεγονότα, logger με buffer | ⬜ |
-| 3 | Χαρακτηριστικά σε χρονικό παράθυρο | ⬜ |
-| 4 | Δοκιμαστικές διαδρομές, εκπαίδευση σε Python, εξαγωγή δέντρου, πρόβλεψη σε C# | ⬜ |
+| 1β | Στήσιμο simulator και περιήγηση στο μουσείο από το PC (Β1, «εκτέλεση και πλοήγηση») | ✅ Έγινε. Αναφορά: `Docs/Αναφορές/Βήμα_1_Αναφορά.pdf` (commit `c764ce6`). |
+| 1γ | Σημειώσεις για το κεφάλαιο «Περιγραφή υπάρχοντος συστήματος» | ⬜ Προαιρετικό, για αργότερα. Υλικό: ενότητα 3 εδώ και οι αναφορές PDF. |
+| 2 | Καταγραφή συμπεριφοράς: logger με buffer, απόσταση από εκθέματα, γεγονότα, ζώνες περιοχών, tracking, απόδοση | ✅ Έγινε (25/11/2026). Commit `2d9858c`. Αναφορά: `Docs/Αναφορές/Βήμα_2_Αναφορά.pdf`. |
+| 3 | Χαρακτηριστικά σε χρονικό παράθυρο | ✅ Έγινε (25/11/2026). Αναφορά: `Docs/Αναφορές/Βήμα_3_Αναφορά.pdf`. |
+| 4 | Δοκιμαστικές διαδρομές, εκπαίδευση σε Python, εξαγωγή δέντρου, πρόβλεψη σε C# | ⏳ **Επόμενο βήμα.** |
 | 5 | Μηχανισμός αποφάσεων και αρχείο ρυθμίσεων (Β5 + Β8) | ⬜ |
 | 6 | Πάνελ παρέμβασης και κουμπί βοήθειας | ⬜ |
 | 7 | Καταγραφή αποφάσεων | ⬜ |
@@ -142,6 +145,49 @@
 | 9 | Δοκιμές και μετρήσεις | ⬜ |
 
 **Ανοιχτή απόφαση (Φάση 5/8):** πού θα ζουν τα αρχεία ρυθμίσεων ώστε να αλλάζουν **και στο Quest χωρίς νέο build** (π.χ. ανάγνωση από `persistentDataPath` με προεπιλογή από το `Assets/Thesis/Data`).
+
+### Αναφορές ανά βήμα
+
+Στο τέλος κάθε βήματος φτιάχνεται αναλυτική αναφορά PDF στο `Docs/Αναφορές/Βήμα_N_Αναφορά.pdf` (HTML → PDF με Edge headless, πρότυπα και `build.js`/`map.js` στο `Docs/Αναφορές/source/`).
+
+### Φάση 2: τι υπάρχει (✅ commit `2d9858c`)
+
+Στο `ThesisSystems` (εκτός από το `InterventionDatabase`):
+
+| Component | Ρόλος | Χρήσιμο για |
+|---|---|---|
+| `SessionManager` | Ανώνυμος κωδικός `yyyyMMdd_HHmmss_NNNN`, φάκελος, `Elapsed` (δεν «γυρίζει πίσω» στο Stop) | όλα |
+| `BehaviorLogger` | `samples.csv` κάθε 0,2 s, buffer και flush κάθε 2 s, μέτρηση χρόνου (0,16 ms/δείγμα) | Β3 |
+| `ExhibitProximity` | `NearestExhibitId/Distance`, `FacingAngle`, `GazeExhibitId/Distance` (≤30°, ≤10 m, raycast) | Β3, Β5 |
+| `EventLogger` | `events.csv`, `Log(event, exhibitId, value)`, `CurrentAreaId` | Β3, Β7 |
+| `InteractionWatcher` | `exhibit_select`, `info_open`, `info_close` (+διάρκεια). `IsInteracting`, `ActiveExhibitId`, `SelectCount`, `OpenCount` | Β3, **Β5 (αναστολή κατά την αλληλεπίδραση)** |
+| `AreaTracker` | `area_enter` (value = αριθμός επίσκεψης), `area_exit` (value = διάρκεια). `CurrentAreaId`, `TimeInArea`, `ReturnCount`, `VisitCount()` | Β3, Β5 |
+| `TrackingGuard` | `IsTracking` (εστίαση + `XRHMD.isTracked`), `tracking_lost/on` | όλα |
+| `LocomotionWatcher` | `teleport` (+απόσταση), `snap_turn`. `TeleportCount`, `SnapTurnCount` | Β3 |
+
+- **`samples.csv`** (14 στήλες): `session_id,t,pos_x,pos_y,pos_z,yaw,pitch,nearest_exhibit,exhibit_dist,facing_angle,gaze_exhibit,gaze_dist,area_id,teleport`
+- **`events.csv`** (9 στήλες): `session_id,t,event,exhibit_id,area_id,value,pos_x,pos_y,pos_z`
+- Αριθμοί με `CultureInfo.InvariantCulture` (τελεία). UTF-8 χωρίς BOM.
+- **Ζώνες:** `ThesisZones` με 12 `Zone_*` (BoxCollider-trigger, layer 2 «Ignore Raycast», `AreaZone.areaId`). Ξαναφτιάχνονται από το μενού **Thesis → Δημιουργία ζωνών δωματίων** (`Editor/AreaZoneBuilder.cs`). Κανόνας: μένεις στην τρέχουσα περιοχή όσο είσαι μέσα της, σε επικάλυψη κερδίζει η μικρότερη, σε κενό μετρά η τελευταία.
+
+### Φάση 3: τι υπάρχει (✅)
+
+- **3α:** `BehaviorSample.cs` (struct) + event `BehaviorLogger.SampleTaken`. Struct `LoggedEvent` + event `EventLogger.EventLogged`. Ο `EventLogger` έχει πεδίο `Tracking` και γράφει την τελευταία έγκυρη θέση (διορθώθηκε το (0,0,0) στο `session_end`).
+- **`FeatureExtractor`** (στο `ThesisSystems`, συνδέσεις Session/Behavior/Events): κυλιόμενο παράθυρο, υπολογισμός κάθε 1 s, `Current` (`FeatureVector`), event `FeaturesComputed`, `features.csv`, γραμμή στο Console κάθε 5 s.
+- **Παράμετροι (Inspector):** `windowSeconds` 30, `computeInterval` 1, `minCoverage` 0,5, `stillSpeed` 0,15 m/s, `segmentLength` 1 m, `directionChangeAngle` 45°, `nearDistance` **4 m** (στη σκηνή), `maxGap` 1 s.
+- **`features.csv`** (15 στήλες): `session_id,t,window,coverage,valid,avg_speed,still_time,dir_changes,near_exhibit_time,viewing_time,interactions,returns,time_since_intervention,area_id,nearest_exhibit`. Τα `area_id`, `nearest_exhibit` είναι πλαίσιο για το Β5, όχι είσοδος ML.
+- **Αποφάσεις:** ο υπολογισμός γίνεται μόνο σε C# και η Python θα εκπαιδεύει από το `features.csv`. Οι αλλαγές κατεύθυνσης μετριούνται ανά τμήμα 1 m (όχι ανά δείγμα, λόγω των «τσιμπημάτων» A/D). Το `viewing_time` = χρόνος με `gaze_exhibit`. Το `time_since_intervention` προτείνεται για το Β5 και όχι για το ML (απόφαση στο Β4).
+- **Σενάρια δοκιμής** (25/11, συνεδρίες 131858 / 132100 / 132341 / 132656): οι 4 κατηγορίες ξεχωρίζουν. Το σενάριο 1 είχε στάση ~35 s στο τέλος (μικτό).
+
+### Εκκρεμότητες
+
+- **HELP_GENERAL** (`interventions.json`): λέει «σκανδάλη», πρέπει «πλαϊνό κουμπί (grip)». Ο χρήστης είπε «αργότερα».
+- **Βλέμμα σε μεγάλους πίνακες:** το `gaze_exhibit`/`viewing_time` μετρά προς την ταμπέλα. Βελτίωση: μέτρηση προς το κέντρο του πίνακα με αντιστοίχιση ονόματος `(My)Painting (<τίτλος>)` ↔ αγγλικός τίτλος του `exhibits.json` (ελέγχθηκε ότι ταιριάζουν και οι 36).
+- Το πρώτο δείγμα μπορεί να έχει κενό `area_id`.
+- Teleport/snap turn: έλεγχος στα γυαλιά Quest.
+- Ρυθμίσεις στον Inspector: μεταφορά σε αρχείο ρυθμίσεων στα Β5/Β8.
+- **Β4:** εγκατάσταση Python + scikit-learn. Μηχανισμός ετικετών ανά χρονικό τμήμα. «Καθαρά» σενάρια ανά κατηγορία και ξεχωριστές συνεδρίες ελέγχου.
+- `time_since_intervention`: μετρά από την αρχή της συνεδρίας μέχρι να υπάρξει `intervention_shown` (Β6).
 
 ### Φάση 1: προδιαγραφές (✅ ολοκληρώθηκε, κρατιούνται για αναφορά)
 
