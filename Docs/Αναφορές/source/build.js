@@ -1,10 +1,19 @@
-// Builds the report HTML by inserting the committed files (escaped) into the template.
+// Builds a report: replaces {{FILE:path}} (relative to the project root), {{SVG}} and
+// {{NAME}} placeholders with escaped file contents / raw SVG / named text files.
+// Usage: node build.js <template> <projectRoot> <out.html> [NAME=path ...]
 const fs = require('fs');
 const path = require('path');
-const [tpl, jsonFile, csFile, out] = process.argv.slice(2);
+const [tpl, root, out, ...extra] = process.argv.slice(2);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 let html = fs.readFileSync(tpl, 'utf8');
-html = html.replace('{{JSON}}', esc(fs.readFileSync(jsonFile, 'utf8').trimEnd()));
-html = html.replace('{{CS}}', esc(fs.readFileSync(csFile, 'utf8').trimEnd()));
+html = html.replace(/\{\{FILE:([^}]+)\}\}/g, (m, p) => esc(fs.readFileSync(path.join(root, p), 'utf8').trimEnd()));
+for (const kv of extra) {
+  const i = kv.indexOf('=');
+  const name = kv.slice(0, i), file = kv.slice(i + 1);
+  const text = fs.readFileSync(file, 'utf8').trimEnd();
+  html = html.split('{{' + name + '}}').join(name === 'SVG' ? text : esc(text));
+}
+const left = html.match(/\{\{[^}]+\}\}/g);
+if (left) console.log('WARNING: unreplaced placeholders:', left);
 fs.writeFileSync(out, html, 'utf8');
 console.log('written', out);

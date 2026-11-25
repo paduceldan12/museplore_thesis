@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 2</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 2</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Καταγραφή της συμπεριφοράς του επισκέπτη</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Δ. Μάργαρης &nbsp;·&nbsp; <b>Συνεπιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος εργασιών:</b> 16/11/2026 – 25/11/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 25/11/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Commit:</b> εκκρεμεί (οι αλλαγές του Βήματος 2 δεν έχουν ακόμα καταχωριστεί)
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Υλοποιήθηκε μηχανισμός καταγραφής που συλλέγει χωρικά, χρονικά, κινητικά δεδομένα και δεδομένα αλληλεπίδρασης κατά την περιήγηση στο εικονικό μουσείο. Η καταγραφή γίνεται <b>σε σταθερά διαστήματα</b> (δείγμα κάθε 0,2 s στο <code>samples.csv</code>) και <b>σε γεγονότα</b> (επιλογή εκθέματος, άνοιγμα και κλείσιμο πληροφοριών, είσοδος και έξοδος από περιοχές στο <code>events.csv</code>), με <b>ανώνυμο κωδικό συνεδρίας</b>. Προστέθηκαν 10 νέα scripts και 12 ζώνες περιοχών, χωρίς καμία αλλαγή στα scripts ή στα αντικείμενα του υπάρχοντος μουσείου. Η μέτρηση απόδοσης έδειξε <b>0,16 ms ανά δείγμα</b>, περίπου 1% ενός frame του Quest, 5 φορές το δευτερόλεπτο.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<table>
+  <tr><th style="width:18%">Κατηγορία</th><th style="width:27%">Ζητούμενο</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td rowspan="3">Χωρικά</td><td>Θέση</td><td>Στήλες <code>pos_x</code>, <code>pos_y</code>, <code>pos_z</code> του κεφαλιού (Main Camera του XR Rig)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Προσανατολισμός</td><td>Στήλες <code>yaw</code> (οριζόντια κατεύθυνση βλέμματος, 0–360°) και <code>pitch</code> (πάνω/κάτω, −180…180°)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Απόσταση από εκθέματα</td><td>Πλησιέστερο έκθεμα (<code>nearest_exhibit</code>), οριζόντια απόσταση (<code>exhibit_dist</code>), γωνία βλέμματος προς αυτό (<code>facing_angle</code>). Επιπλέον: έκθεμα που κοιτάει (<code>gaze_exhibit</code>, <code>gaze_dist</code>)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td rowspan="2">Χρονικά</td><td>Χρόνος παραμονής σε περιοχές</td><td>Γεγονός <code>area_exit</code> με τη διάρκεια παραμονής στη στήλη <code>value</code>, στήλη <code>area_id</code> σε κάθε δείγμα</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χρόνος ακινησίας</td><td>Προκύπτει από τα διαδοχικά δείγματα θέσης (5 Hz) με ακριβή χρόνο <code>t</code>. Ο υπολογισμός γίνεται στο Βήμα 3 (χρονικό παράθυρο)</td><td><span class="tag ok">Δεδομένα έτοιμα</span></td></tr>
+  <tr><td rowspan="3">Κίνησης</td><td>Μετακίνηση</td><td>Διαδοχικές θέσεις. Τηλεμεταφορές ως γεγονός <code>teleport</code> και σημαία <code>teleport</code> στα δείγματα</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Αλλαγές κατεύθυνσης</td><td>Χρονοσειρά <code>yaw</code> και θέσης. Οι απότομες στροφές με το χειριστήριο σημειώνονται ως <code>snap_turn</code>, ώστε να ξεχωρίζουν</td><td><span class="tag ok">Δεδομένα έτοιμα</span></td></tr>
+  <tr><td>Επιστροφές σε περιοχές</td><td>Γεγονός <code>area_enter</code> με τον αριθμό επίσκεψης στη στήλη <code>value</code> (1 = πρώτη, ≥2 = επιστροφή)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td rowspan="3">Αλληλεπίδρασης</td><td>Επιλογή εκθέματος</td><td>Γεγονός <code>exhibit_select</code> (πάτημα ταμπέλας με το χειριστήριο)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Άνοιγμα πληροφοριών</td><td>Γεγονός <code>info_open</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Ολοκλήρωση αλληλεπίδρασης</td><td>Γεγονός <code>info_close</code> με τη διάρκεια στη στήλη <code>value</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td colspan="2">Σταθερά διαστήματα και σημαντικά γεγονότα</td><td><code>samples.csv</code> κάθε 0,2 s (ρυθμιζόμενο) και <code>events.csv</code> σε κάθε γεγονός</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td colspan="2">Ανώνυμος κωδικός συνεδρίας, χωρίς λογαριασμούς</td><td>Κωδικός της μορφής <code>20261125_115223_4803</code> (ημερομηνία, ώρα, τυχαίος αριθμός), χωρίς προσωπικά στοιχεία</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td colspan="2">Χωρίς αισθητή επίδραση στην απόδοση</td><td>Ανοιχτό αρχείο, buffer στη μνήμη και εγγραφή στον δίσκο κάθε 2 s. Μετρημένο: 0,16 ms ανά δείγμα, 0,13 ms ανά εγγραφή</td><td><span class="tag ok">Έγινε</span></td></tr>
+</table>
+
+<h2>2. Αρχιτεκτονική</h2>
+<p>Όλα τα νέα components βρίσκονται στο αντικείμενο <code>ThesisSystems</code> της σκηνής. Οι ζώνες περιοχών βρίσκονται στο νέο αντικείμενο <code>ThesisZones</code>. Τα υπάρχοντα scripts του μουσείου δεν τροποποιήθηκαν: ο νέος κώδικας <b>διαβάζει</b> την κατάστασή τους ή <b>προσθέτει ακροατές</b> στα γεγονότα τους.</p>
+<div class="flow">Μουσείο (υπάρχει)                         Βήμα 2 (νέο, στο ThesisSystems)
+─────────────────                         ─────────────────────────────────────────────
+Main Camera (κεφάλι)  ────────────────►  BehaviorLogger ──► samples.csv  (κάθε 0,2 s)
+38 InfoPoints (ταμπέλες) ─────────────►    ├─ ExhibitProximity  (πλησιέστερο έκθεμα, βλέμμα)
+                                           ├─ AreaTracker ◄── ThesisZones (12 ζώνες)
+                                           ├─ TrackingGuard ◄── Input System (XRHMD.isTracked)
+                                           └─ LocomotionWatcher
+XRSimpleInteractable.selectEntered ─────►  InteractionWatcher ─┐
+ExhibitInfoPanel.IsOpen()  ─────────────►                      ├─► EventLogger ──► events.csv
+TeleportationProvider / SnapTurnProvider ► LocomotionWatcher ──┤
+                                           AreaTracker ────────┤
+                                           TrackingGuard ──────┘
+                                           SessionManager: κωδικός συνεδρίας, φάκελος, χρόνος</div>
+
+<h3>2.1 Τα components</h3>
+<table>
+  <tr><th style="width:21%">Component</th><th>Ρόλος</th><th style="width:30%">Συνδέσεις στο Inspector</th></tr>
+  <tr><td><code>SessionManager</code></td><td>Δημιουργεί ανώνυμο κωδικό συνεδρίας και φάκελο δεδομένων. Δίνει σε όλα τα scripts τον κοινό χρόνο <code>Elapsed</code></td><td>(κανένα πεδίο)</td></tr>
+  <tr><td><code>BehaviorLogger</code></td><td>Γράφει δείγμα κάθε 0,2 s στο <code>samples.csv</code>, με buffer και μέτρηση χρόνου</td><td>Session, Head, Proximity, Areas, Tracking, Locomotion</td></tr>
+  <tr><td><code>ExhibitProximity</code></td><td>Βρίσκει το πλησιέστερο έκθεμα, την απόσταση, τη γωνία βλέμματος και το έκθεμα μέσα στο οπτικό πεδίο</td><td>Gaze Max Angle 30°, Gaze Max Distance 10 m, Check Line Of Sight</td></tr>
+  <tr><td><code>EventLogger</code></td><td>Γράφει γεγονότα στο <code>events.csv</code>. Η μέθοδος <code>Log(...)</code> καλείται από τα άλλα components</td><td>Session, Head</td></tr>
+  <tr><td><code>InteractionWatcher</code></td><td>Επιλογή εκθέματος, άνοιγμα και κλείσιμο πληροφοριών με διάρκεια. Δίνει <code>IsInteracting</code> για το Βήμα 5</td><td>Events (Info Panel: αυτόματα)</td></tr>
+  <tr><td><code>AreaTracker</code></td><td>Τρέχουσα περιοχή, είσοδος και έξοδος, χρόνος παραμονής, επιστροφές</td><td>Head, Events, Tracking</td></tr>
+  <tr><td><code>TrackingGuard</code></td><td>Αναστέλλει την καταγραφή όταν τα γυαλιά δεν παρακολουθούνται ή η εφαρμογή χάνει την εστίαση</td><td>Events</td></tr>
+  <tr><td><code>LocomotionWatcher</code></td><td>Γεγονότα <code>teleport</code> (με απόσταση) και <code>snap_turn</code></td><td>Head, Events</td></tr>
+  <tr><td><code>AreaZone</code></td><td>Μία ζώνη περιοχής (BoxCollider-trigger με <code>areaId</code>), στα παιδιά του <code>ThesisZones</code></td><td>Area Id</td></tr>
+  <tr><td><code>AreaZoneBuilder</code> (Editor)</td><td>Μενού <i>Thesis → Δημιουργία ζωνών δωματίων</i>: φτιάχνει αυτόματα τις ζώνες από τα όρια των δωματίων</td><td>—</td></tr>
+</table>
+
+<h2>3. Τα αρχεία δεδομένων</h2>
+<p>Κάθε συνεδρία γράφει σε δικό της φάκελο: <code>Application.persistentDataPath/ThesisData/&lt;κωδικός&gt;/</code>. Στο PC αυτός είναι ο <code>C:\Users\paduc\AppData\LocalLow\HO\VR MusePlore\ThesisData\</code>. Στο Quest είναι ο αντίστοιχος φάκελος της εφαρμογής. Τα αρχεία είναι UTF-8, με τελεία για υποδιαστολή σε όλους τους αριθμούς (<code>CultureInfo.InvariantCulture</code>), ώστε να διαβάζονται σωστά ανεξάρτητα από τη γλώσσα των Windows και από την Python στο Βήμα 4.</p>
+
+<h3>3.1 samples.csv: δείγμα κάθε 0,2 s (14 στήλες)</h3>
+<table>
+  <tr><th style="width:20%">Στήλη</th><th>Περιεχόμενο</th></tr>
+  <tr><td><code>session_id</code></td><td>Ανώνυμος κωδικός συνεδρίας</td></tr>
+  <tr><td><code>t</code></td><td>Δευτερόλεπτα από την αρχή της συνεδρίας (3 δεκαδικά)</td></tr>
+  <tr><td><code>pos_x, pos_y, pos_z</code></td><td>Θέση κεφαλιού σε μέτρα (το <code>y</code> είναι το ύψος)</td></tr>
+  <tr><td><code>yaw, pitch</code></td><td>Οριζόντια κατεύθυνση (0–360°) και κλίση πάνω/κάτω (−180…180°)</td></tr>
+  <tr><td><code>nearest_exhibit, exhibit_dist</code></td><td>Πλησιέστερη ταμπέλα εκθέματος και οριζόντια απόσταση (m)</td></tr>
+  <tr><td><code>facing_angle</code></td><td>Γωνία βλέμματος προς το πλησιέστερο έκθεμα (0° = το κοιτάει ίσια, 180° = πλάτη)</td></tr>
+  <tr><td><code>gaze_exhibit, gaze_dist</code></td><td>Έκθεμα μέσα στο οπτικό πεδίο (≤30°, ≤10 m, χωρίς τοίχο ανάμεσα) και απόστασή του. Κενό / −1 αν δεν υπάρχει</td></tr>
+  <tr><td><code>area_id</code></td><td>Τρέχουσα περιοχή (π.χ. <code>Room1</code>, <code>Center</code>)</td></tr>
+  <tr><td><code>teleport</code></td><td>1 αν έγινε τηλεμεταφορά από το προηγούμενο δείγμα, αλλιώς 0</td></tr>
+</table>
+<pre><code>{{SAMPLES_EXCERPT}}</code></pre>
+
+<h3>3.2 events.csv: μία γραμμή ανά γεγονός (9 στήλες)</h3>
+<p>Στήλες: <code>session_id, t, event, exhibit_id, area_id, value, pos_x, pos_y, pos_z</code>. Το <code>area_id</code> είναι η περιοχή τη στιγμή του γεγονότος. Το <code>value</code> έχει διαφορετική σημασία ανά γεγονός:</p>
+<table>
+  <tr><th style="width:20%">Γεγονός</th><th>Πότε</th><th style="width:30%">value</th></tr>
+  <tr><td><code>session_start / session_end</code></td><td>Αρχή και τέλος συνεδρίας</td><td>—</td></tr>
+  <tr><td><code>exhibit_select</code></td><td>Πάτημα ταμπέλας εκθέματος (select του XR Interaction Toolkit)</td><td>—</td></tr>
+  <tr><td><code>info_open</code></td><td>Άνοιγμα πάνελ πληροφοριών</td><td>—</td></tr>
+  <tr><td><code>info_close</code></td><td>Κλείσιμο πάνελ (ολοκλήρωση αλληλεπίδρασης)</td><td>Διάρκεια ανοίγματος (s)</td></tr>
+  <tr><td><code>area_enter</code></td><td>Είσοδος σε περιοχή</td><td>Αριθμός επίσκεψης (≥2 = επιστροφή)</td></tr>
+  <tr><td><code>area_exit</code></td><td>Έξοδος από περιοχή</td><td>Χρόνος παραμονής (s)</td></tr>
+  <tr><td><code>teleport</code></td><td>Ολοκλήρωση τηλεμεταφοράς</td><td>Οριζόντια απόσταση (m)</td></tr>
+  <tr><td><code>snap_turn</code></td><td>Απότομη στροφή με το χειριστήριο</td><td>—</td></tr>
+  <tr><td><code>tracking_lost / tracking_on</code></td><td>Απώλεια ή επαναφορά tracking ή εστίασης</td><td>—</td></tr>
+</table>
+<pre><code>{{EVENTS_EXCERPT}}</code></pre>
+
+<h2>4. Υλοποίηση ανά φάση</h2>
+
+<h3>2α. Κωδικός συνεδρίας και καταγραφή σε σταθερά διαστήματα</h3>
+<ul>
+  <li><b>SessionManager:</b> στο <code>Awake()</code> φτιάχνει κωδικό από ημερομηνία, ώρα και τυχαίο τετραψήφιο αριθμό, και δημιουργεί τον φάκελο της συνεδρίας. Ο κοινός χρόνος <code>Elapsed</code> επιστρέφει τον τελευταίο έγκυρο χρόνο αν το ρολόι του Unity «γυρίσει πίσω». Αυτό συμβαίνει στο κλείσιμο του Play mode, όπου το <code>Time.time</code> μηδενίζεται.</li>
+  <li><b>BehaviorLogger:</b> το αρχείο μένει ανοιχτό (<code>StreamWriter</code>) σε όλη τη συνεδρία. Οι γραμμές μαζεύονται σε <code>StringBuilder</code> και γράφονται στον δίσκο κάθε 2 s, στο <code>OnApplicationPause</code> και στο κλείσιμο. Ο υπάρχων logger του μουσείου ανοίγει και κλείνει το αρχείο σε κάθε γραμμή (<code>File.AppendAllText</code>, 10 φορές το δευτερόλεπτο). Ο νέος logger τον αντικαθιστά λειτουργικά, χωρίς να τον τροποποιεί.</li>
+  <li>Ο χρονοδιακόπτης κρατά το «ρέστο» του χρόνου (<code>timer -= interval</code>), ώστε η μέση συχνότητα να είναι ακριβώς 5 Hz. Οι ρυθμίσεις (0,2 s, 2 s) αλλάζουν από τον Inspector.</li>
+</ul>
+
+<h3>2β. Απόσταση από εκθέματα</h3>
+<ul>
+  <li>Το <b>ExhibitProximity</b> βρίσκει μία φορά τα ενεργά InfoPoints της σκηνής (37) και σε κάθε δείγμα υπολογίζει την <b>οριζόντια</b> απόσταση (χωρίς ύψος) από την ταμπέλα κάθε εκθέματος.</li>
+  <li><b>Γωνία βλέμματος:</b> <code>Vector3.Angle</code> ανάμεσα στην οριζόντια κατεύθυνση του κεφαλιού και στο διάνυσμα προς το έκθεμα.</li>
+  <li><b>Έκθεμα στο οπτικό πεδίο</b> (προσθήκη πέρα από την εκφώνηση): το έκθεμα με τη μικρότερη γωνία εντός 30° και 10 m, εφόσον μια ακτίνα (<code>Physics.Raycast</code>) από το κεφάλι προς την ταμπέλα δεν συναντά εμπόδιο. Η ακτίνα σταματά 0,3 m πριν από την ταμπέλα, για να μη χτυπήσει τον τοίχο πάνω στον οποίο κρέμεται.</li>
+  <li><b>Περιορισμός που εντοπίστηκε:</b> οι ταμπέλες βρίσκονται <i>δίπλα</i> στους πίνακες, σε απόσταση έως 5,5 m από το κέντρο τους στους μεγάλους πίνακες (π.χ. Γκερνίκα 5,5 m, Ακροβάτες 3,4 m). Έτσι το «έκθεμα στο οπτικό πεδίο» δεν πιάνει πάντα την παρατήρηση μεγάλων πινάκων από απόσταση. Ελέγχθηκε ότι οι 36 πραγματικοί πίνακες της σκηνής (<code>Painting (…)</code> / <code>MyPainting (…)</code>) αντιστοιχίζονται αυτόματα με τους τίτλους του <code>exhibits.json</code>. Η βελτίωση θα κριθεί στο Βήμα 3, ανάλογα με τα χαρακτηριστικά που θα χρειαστούν.</li>
+</ul>
+
+<h3>2γ. Γεγονότα αλληλεπίδρασης</h3>
+<ul>
+  <li><b>Επιλογή εκθέματος:</b> το <b>InteractionWatcher</b> προσθέτει ακροατή (<code>selectEntered.AddListener</code>) στο <code>XRSimpleInteractable</code> κάθε ταμπέλας. Είναι το ίδιο γεγονός που καλεί το υπάρχον <code>InfoPoint.SelectInfoPoint()</code>, το οποίο δεν αλλάζει.</li>
+  <li><b>Άνοιγμα και κλείσιμο πληροφοριών:</b> σε κάθε frame διαβάζονται τα υπάρχοντα <code>ExhibitInfoPanel.IsOpen()</code> και <code>GetActiveExhibitId()</code>, και καταγράφονται οι μεταβάσεις. Στο κλείσιμο γράφεται η διάρκεια. Αν η συνεδρία τελειώσει με ανοιχτό πάνελ, το <code>info_close</code> γράφεται στο <code>OnApplicationQuit</code>.</li>
+  <li>Στο μουσείο το δεύτερο πάτημα σε ταμπέλα <b>κλείνει</b> το πάνελ. Γι' αυτό η επιλογή (<code>exhibit_select</code>) καταγράφεται χωριστά από το άνοιγμα (<code>info_open</code>).</li>
+  <li><b>EventLogger:</b> κοινό αρχείο γεγονότων. Δέχεται γεγονότα ακόμα και πριν ανοίξει το αρχείο (μπαίνουν στον buffer), ώστε να μη χάνονται γεγονότα από τη σειρά εκκίνησης των scripts.</li>
+</ul>
+
+<h3>2δ. Ζώνες περιοχών</h3>
+<ul>
+  <li>Τα δωμάτια του μουσείου είναι ομάδες αντικειμένων χωρίς colliders. Το εργαλείο <b>AreaZoneBuilder</b> (μενού του Editor) υπολογίζει για κάθε δωμάτιο τα συνολικά όρια των ορατών του αντικειμένων (<code>Renderer.bounds</code>) και δημιουργεί ένα κουτί-trigger με <code>AreaZone</code> στο νέο αντικείμενο <code>ThesisZones</code>. Τα κουτιά μπαίνουν στο layer «Ignore Raycast», ώστε να μην επηρεάζουν τις ακτίνες των χειριστηρίων. Υποστηρίζεται αναίρεση (Ctrl+Z).</li>
+  <li>Εκτός από τα 10 γνωστά δωμάτια, εντοπίστηκαν δύο ακόμα χώροι κίνησης, η κεντρική ροτόντα (<code>Center</code>) και ο καμπύλος διάδρομος (<code>Curve</code>). Έτσι οι ζώνες έγιναν <b>12</b>.</li>
+  <li><b>Κανόνας στις πόρτες:</b> ο επισκέπτης μένει στην τρέχουσα περιοχή όσο είναι μέσα στη ζώνη της. Αλλάζει μόνο όταν μπει σε άλλη ζώνη. Σε επικάλυψη κερδίζει η μικρότερη ζώνη. Σε κενό ανάμεσα σε ζώνες μετρά η τελευταία περιοχή. Έτσι η περιοχή δεν «αναβοσβήνει» στα όρια.</li>
+  <li>Το <b>AreaTracker</b> ελέγχει κάθε 0,2 s, μετρά επισκέψεις ανά περιοχή και ενημερώνει τον <code>EventLogger</code>, ώστε κάθε γεγονός να γράφει και την περιοχή του.</li>
+</ul>
+<table>
+  <tr><th>Ζώνη</th><th>Μέγεθος x × y × z (m)</th><th>Ζώνη</th><th>Μέγεθος x × y × z (m)</th></tr>
+  <tr><td>Lobby</td><td>13 × 9 × 18</td><td>Room1Hall</td><td>17,5 × 7 × 14</td></tr>
+  <tr><td>Room1</td><td>20 × 9 × 30</td><td>Room2Hall</td><td>11 × 9,5 × 8</td></tr>
+  <tr><td>Room2</td><td>30,3 × 9 × 30,3</td><td>Room3Hall</td><td>10 × 8,5 × 11</td></tr>
+  <tr><td>Room3</td><td>20,9 × 9 × 30,8</td><td>Room1Stairs</td><td>11 × 10 × 5,5</td></tr>
+  <tr><td>Room4</td><td>53 × 10,5 × 25,2</td><td>Room2Stairs</td><td>7 × 11 × 11</td></tr>
+  <tr><td>Center (ροτόντα)</td><td>22 × 15,3 × 21,4</td><td>Curve (καμπύλος διάδρομος)</td><td>20,5 × 10,3 × 20,5</td></tr>
+</table>
+<p class="small">Επικαλύψεις μόνο στα όρια (0,2–1,5 m, πάχος τοίχου ή άνοιγμα πόρτας).</p>
+
+<figure>
+{{SVG}}
+<figcaption>Εικόνα 1. Κάτοψη των 12 ζωνών, των ταμπελών εκθεμάτων και της διαδρομής της δοκιμής 2δ (συνεδρία 20261125_115223_4803).</figcaption>
+</figure>
+
+<h3>2ε. Tracking, τρόποι μετακίνησης και απόδοση</h3>
+<ul>
+  <li><b>Πρόβλημα που εντοπίστηκε:</b> όταν η εφαρμογή χάνει την εστίαση (στον Editor με κλικ εκτός του Game ή με το Stop, στο Quest με το μενού του συστήματος), το Input System επαναφέρει τις συσκευές. Η θέση του κεφαλιού «πηδούσε» στο σημείο εκκίνησης και καταγραφόταν ψεύτικη επιστροφή στο Lobby.</li>
+  <li><b>TrackingGuard:</b> σε κάθε frame (πριν από τα άλλα scripts, <code>[DefaultExecutionOrder(-100)]</code>) ελέγχει ότι η εφαρμογή έχει εστίαση <i>και</i> ότι κάποια συσκευή γυαλιών του Input System (<code>XRHMD</code>) έχει <code>isTracked = true</code>. Όσο δεν ισχύει, δεν γράφονται δείγματα και δεν αλλάζει περιοχή. Οι μεταβάσεις γράφονται ως <code>tracking_lost</code> / <code>tracking_on</code>.</li>
+  <li><b>LocomotionWatcher:</b> εγγράφεται στα γεγονότα <code>locomotionStarted</code> / <code>locomotionEnded</code> των <code>TeleportationProvider</code> και <code>SnapTurnProvider</code> του XR Rig. Καταγράφει τηλεμεταφορές (με απόσταση) και απότομες στροφές, ώστε στο Βήμα 3 να μην υπολογίζονται ως ταχύτητα ή ως αλλαγή κατεύθυνσης.</li>
+  <li><b>Μέτρηση απόδοσης:</b> ο <code>BehaviorLogger</code> χρονομετρά (<code>System.Diagnostics.Stopwatch</code>) τη δημιουργία κάθε δείγματος και κάθε εγγραφή στον δίσκο, και γράφει τον μέσο όρο στο Console στο τέλος.</li>
+</ul>
+
+<h2>5. Δοκιμές</h2>
+<p>Οι δοκιμές έγιναν στον Unity Editor με το XR Device Simulator. Οι κωδικοί αφορούν τους φακέλους των συνεδριών.</p>
+<table>
+  <tr><th style="width:15%">Φάση / συνεδρία</th><th style="width:30%">Αναμενόμενο</th><th>Πραγματικό</th><th style="width:9%"></th></tr>
+  <tr><td>2α<br><span class="small">141222_4411</span></td><td>Δείγματα ανά 0,2 s, σωστές στήλες, τελεία στους δεκαδικούς</td><td>820 δείγματα σε 164 s, μέσο διάστημα 0,200 s. Όλες οι γραμμές με σωστό αριθμό στηλών. Κίνηση 29 m καταγράφηκε</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>2β<br><span class="small">144318_4712, 145118_2380</span></td><td>Η απόσταση μικραίνει κοντά σε έκθεμα. Γωνία ≈0° όταν κοιτάει, ≈180° με την πλάτη</td><td>Οι τιμές συμφώνησαν με ανεξάρτητο υπολογισμό από τις θέσεις των ταμπελών στη σκηνή (π.χ. Γκερνίκα 2,83 m και 157° με την πλάτη). Το έκθεμα στο οπτικό πεδίο εντοπίστηκε μόνο εν μέρει για μεγάλο πίνακα από απόσταση (ενότητα 4, 2β)</td><td><span class="tag ok">OK</span><br><span class="tag warn">Περιορ.</span></td></tr>
+  <tr><td>2γ<br><span class="small">151743_7482</span></td><td>Επιλογή, άνοιγμα, κλείσιμο με διάρκεια</td><td>4 ζεύγη άνοιγμα/κλείσιμο σε 3 εκθέματα, με διάρκειες 7,3 / 3,8 / 0,7 / 10,3 s. Η επιλογή προηγείται του ανοίγματος στην ίδια χρονική στιγμή</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>2δ<br><span class="small">115223_4803</span></td><td>Είσοδος/έξοδος, χρόνος παραμονής, επιστροφές</td><td>Διαδρομή Lobby → Room1 → Room1Stairs → Curve → Room2Stairs → Room2 → Room2Stairs (2η) → Curve (2η), με σωστές διάρκειες. Η στήλη <code>area_id</code> συμφωνεί σε όλα τα 511 δείγματα</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>2ε<br><span class="small">120746_2416</span></td><td>Η καταγραφή δεν επηρεάζει την απόδοση</td><td>Μέσος χρόνος 0,162 ms ανά δείγμα και 0,131 ms ανά εγγραφή στον δίσκο (292 δείγματα, 39 εγγραφές). Για σύγκριση, ένα frame στα 72 Hz διαρκεί 13,9 ms</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>2ε<br><span class="small">121303_5027</span></td><td>Καμία ψεύτικη μετακίνηση. Παύση καταγραφής όταν χάνεται η εστίαση</td><td>18,2 m συνεχούς κίνησης, μέγιστο βήμα 0,36 m ανά δείγμα. 7 διαστήματα απώλειας εστίασης χωρίς «άλμα» θέσης. Καμία ψεύτικη επιστροφή στο Stop</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>2ε</td><td>Γεγονότα τηλεμεταφοράς και snap turn</td><td>Ο <code>LocomotionWatcher</code> συνδέθηκε σε 2 τρόπους μετακίνησης. Η τηλεμεταφορά δεν δοκιμάστηκε στον simulator (ενότητα 7)</td><td><span class="tag warn">Εκκρεμεί</span></td></tr>
+</table>
+
+<h2>6. Αλλαγές στο project</h2>
+<h3>6.1 Νέα αρχεία (Assets/Thesis/Scripts)</h3>
+<table>
+  <tr><th style="width:34%">Αρχείο</th><th style="width:10%">Γραμμές</th><th>Φάση</th></tr>
+  <tr><td><code>SessionManager.cs</code></td><td>38</td><td>2α (διόρθωση χρόνου στο 2γ)</td></tr>
+  <tr><td><code>BehaviorLogger.cs</code></td><td>145</td><td>2α, επεκτάσεις στα 2β, 2δ, 2ε</td></tr>
+  <tr><td><code>ExhibitProximity.cs</code></td><td>104</td><td>2β</td></tr>
+  <tr><td><code>EventLogger.cs</code></td><td>103</td><td>2γ</td></tr>
+  <tr><td><code>InteractionWatcher.cs</code></td><td>92</td><td>2γ</td></tr>
+  <tr><td><code>AreaZone.cs</code></td><td>43</td><td>2δ</td></tr>
+  <tr><td><code>AreaTracker.cs</code></td><td>120</td><td>2δ (έλεγχος tracking στο 2ε)</td></tr>
+  <tr><td><code>Editor/AreaZoneBuilder.cs</code></td><td>64</td><td>2δ</td></tr>
+  <tr><td><code>TrackingGuard.cs</code></td><td>41</td><td>2ε</td></tr>
+  <tr><td><code>LocomotionWatcher.cs</code></td><td>54</td><td>2ε</td></tr>
+</table>
+<h3>6.2 Αλλαγές στη σκηνή (GameScene)</h3>
+<ul>
+  <li><code>ThesisSystems</code>: προστέθηκαν 8 components (SessionManager, BehaviorLogger, ExhibitProximity, EventLogger, InteractionWatcher, AreaTracker, TrackingGuard, LocomotionWatcher), δίπλα στο <code>InterventionDatabase</code> του Βήματος 1.</li>
+  <li>Νέο αντικείμενο <code>ThesisZones</code> με 12 ζώνες (<code>Zone_Lobby</code> … <code>Zone_Curve</code>).</li>
+  <li><b>Καμία</b> αλλαγή σε υπάρχοντα αντικείμενα ή scripts του μουσείου. Με αφαίρεση των <code>ThesisSystems</code> και <code>ThesisZones</code>, η σκηνή επιστρέφει στην αρχική λειτουργία.</li>
+  <li>Το Unity τροποποίησε αυτόματα το <code>LiberationSans SDF - Fallback.asset</code> του TextMesh Pro (δυναμική γραμματοσειρά για ελληνικούς χαρακτήρες). Δεν είναι αλλαγή της πτυχιακής και δεν θα συμπεριληφθεί στο commit.</li>
+</ul>
+
+<h2>7. Ευρήματα για το υπάρχον μουσείο</h2>
+<ul>
+  <li><b>Δοκιμαστικές ταμπέλες:</b> <code>exhibit_001</code> («Mona Lisa») και <code>exhibit_002</code> στο Lobby είναι δοκιμαστικές εγγραφές.</li>
+  <li><b>Γκερνίκα:</b> δύο ταμπέλες στην ίδια θέση. Η <code>Label-Guernica</code> είναι απενεργοποιημένη από την αρχική έκδοση, άρα τα ενεργά InfoPoints είναι 37.</li>
+  <li><b>Επιλογή εκθέματος:</b> γίνεται με το <b>grip</b> (πλαϊνό κουμπί) του χειριστηρίου, όχι με τη σκανδάλη (Starter Assets του XR Interaction Toolkit). Στον simulator: δεξί χειριστήριο (<code>Space</code>/<code>Y</code>), στόχευση με το ποντίκι, <code>G</code>.</li>
+  <li><b>Ιεραρχία:</b> το <code>XR Origin (XR Rig)</code> βρίσκεται μέσα στο αντικείμενο <code>Player</code>.</li>
+  <li><b>Τηλεμεταφορά:</b> το XR Rig διαθέτει τηλεμεταφορά. Στο αρχείο της σκηνής δεν εντοπίστηκαν components <code>TeleportationArea</code>/<code>TeleportationAnchor</code>. Η λειτουργία θα επιβεβαιωθεί σε δοκιμή με τα γυαλιά.</li>
+  <li><b>Ταμπέλες και πίνακες:</b> οι ταμπέλες απέχουν από το κέντρο των πινάκων έως 5,5 m στους μεγάλους πίνακες.</li>
+</ul>
+
+<h2>8. Γνωστά θέματα και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Κείμενο HELP_GENERAL</b> (Βήμα 1): αναφέρει «σκανδάλη». Πρέπει να γίνει «πλαϊνό κουμπί (grip)».</li>
+  <li><b>Έκθεμα στο οπτικό πεδίο:</b> βελτίωση για μεγάλους πίνακες (μέτρηση προς το κέντρο του πίνακα) αν χρειαστεί στο Βήμα 3.</li>
+  <li><b>Θέση στο <code>session_end</code>:</b> γράφεται (0, 0, 0), επειδή η κάμερα έχει ήδη καταστραφεί στο κλείσιμο. Μικρή διόρθωση: χρήση της τελευταίας έγκυρης θέσης.</li>
+  <li><b>Πρώτο δείγμα:</b> μπορεί να έχει κενό <code>area_id</code>, πριν από τον πρώτο έλεγχο περιοχής (0,2 s).</li>
+  <li><b>Τηλεμεταφορά και snap turn:</b> τα γεγονότα δεν έχουν ελεγχθεί σε πραγματική χρήση. Θα ελεγχθούν σε δοκιμή με τα γυαλιά Quest.</li>
+  <li><b>Ρυθμίσεις:</b> οι παράμετροι (διαστήματα, γωνίες, αποστάσεις) είναι στον Inspector. Η μεταφορά σε αρχείο ρυθμίσεων που αλλάζει και στο Quest χωρίς νέο build θα γίνει στα Βήματα 5/8.</li>
+  <li><b>Commit:</b> οι αλλαγές του Βήματος 2 δεν έχουν ακόμα καταχωριστεί.</li>
+</ul>
+</div>
+
+<h2>9. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 3: Εξαγωγή χαρακτηριστικών πρόσφατης συμπεριφοράς.</b> Από τα δεδομένα του Βήματος 2 θα υπολογίζονται, σε ρυθμιζόμενο χρονικό παράθυρο (π.χ. 30 s), αριθμητικά χαρακτηριστικά:</p>
+<ul>
+  <li>μέση ταχύτητα μετακίνησης, χρόνος χωρίς μετακίνηση,</li>
+  <li>πλήθος σημαντικών αλλαγών κατεύθυνσης,</li>
+  <li>χρόνος κοντά σε έκθεμα, πλήθος αλληλεπιδράσεων,</li>
+  <li>πλήθος επιστροφών σε περιοχές, χρόνος από την τελευταία παρέμβαση.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα: πλήρης κώδικας</h2>
+<h4>SessionManager.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/SessionManager.cs}}</code></pre>
+<h4>BehaviorLogger.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/BehaviorLogger.cs}}</code></pre>
+<h4>ExhibitProximity.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/ExhibitProximity.cs}}</code></pre>
+<h4>EventLogger.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/EventLogger.cs}}</code></pre>
+<h4>InteractionWatcher.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/InteractionWatcher.cs}}</code></pre>
+<h4>AreaZone.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/AreaZone.cs}}</code></pre>
+<h4>AreaTracker.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/AreaTracker.cs}}</code></pre>
+<h4>Editor/AreaZoneBuilder.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/Editor/AreaZoneBuilder.cs}}</code></pre>
+<h4>TrackingGuard.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/TrackingGuard.cs}}</code></pre>
+<h4>LocomotionWatcher.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/LocomotionWatcher.cs}}</code></pre>
+
+</body>
+</html>
