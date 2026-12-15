@@ -10,6 +10,7 @@ public class FeatureExtractor : MonoBehaviour
     public SessionManager session;
     public BehaviorLogger behavior;
     public EventLogger events;
+    public ScenarioLabeler labeler;
 
     [Header("Παράθυρο")]
     public float windowSeconds = 30f;
@@ -59,7 +60,7 @@ public class FeatureExtractor : MonoBehaviour
             string path = Path.Combine(session.SessionFolder, "features.csv");
             writer = new StreamWriter(path, false, new UTF8Encoding(false));
             writer.WriteLine("session_id,t,window,coverage,valid,avg_speed,still_time,dir_changes," +
-                             "near_exhibit_time,viewing_time,interactions,returns,time_since_intervention,area_id,nearest_exhibit");
+                             "near_exhibit_time,viewing_time,interactions,returns,time_since_intervention,area_id,nearest_exhibit,label,label_age");
             Debug.Log("FeatureExtractor: Χαρακτηριστικά στο " + path);
         }
     }
@@ -183,7 +184,9 @@ public class FeatureExtractor : MonoBehaviour
             returns = returns,
             timeSinceIntervention = now - lastInterventionTime,
             areaId = last.areaId ?? "",
-            nearestExhibitId = last.nearestExhibitId ?? ""
+            nearestExhibitId = last.nearestExhibitId ?? "",
+            label = labeler != null ? labeler.CurrentLabel : "",
+            labelAge = labeler != null ? labeler.LabelAge : 0f
         };
 
         Current = f;
@@ -224,7 +227,9 @@ public class FeatureExtractor : MonoBehaviour
               .Append(f.returns).Append(',')
               .Append(f.timeSinceIntervention.ToString("F2", inv)).Append(',')
               .Append(f.areaId).Append(',')
-              .Append(f.nearestExhibitId).Append('\n');
+              .Append(f.nearestExhibitId).Append(',')
+              .Append(f.label).Append(',')
+              .Append(f.labelAge.ToString("F2", inv)).Append('\n');
     }
 
     private void Flush()

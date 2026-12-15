@@ -16,4 +16,7 @@ public struct FeatureVector
 
     public string areaId;
     public string nearestExhibitId;
+
+    public string label;
+    public float labelAge;
 }

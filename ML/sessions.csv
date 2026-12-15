@@ -1,0 +1,28 @@
+session_id,group,expected_label,note
+20261201_132042_1051,train,continuous_movement,Lobby-Room1-Room2 με κύκλο στο Room2
+20261202_180835_2948,train,continuous_movement,Room1Hall-Center-Room2Hall-Room2
+20261202_184840_9740,train,continuous_movement,κύκλος με 1 επιστροφή στο Room1
+20261201_132820_2502,train,prolonged_observation,La Vie - διορθωμένη ετικέτα
+20261202_181654_2835,train,prolonged_observation,Ακροβάτες χωρίς πάνελ
+20261202_191109_1837,train,prolonged_observation,Weeping Woman με πάνελ
+20261201_143342_9997,train,repeated_movement,πήγαινε-έλα με επιστροφές
+20261202_183010_5195,train,repeated_movement,πήγαινε-έλα μέσα στο Room1
+20261202_192020_3528,train,repeated_movement,Room1 και Room1Hall
+20261201_143854_8048,train,limited_activity,Lobby ακίνητος
+20261201_144433_2530,train,limited_activity,Lobby μικρές κινήσεις
+20261202_183534_7626,train,limited_activity,κοντά στο Girl before a Mirror με την πλάτη
+20261202_193958_4174,test,continuous_movement,νέα διαδρομή ως το Curve
+20261202_194418_6898,test,continuous_movement,ανάποδος κύκλος με 1 επιστροφή
+20261202_195439_3084,test,prolonged_observation,Guernica με πάνελ
+20261202_200857_3032,test,prolonged_observation,Ηλιοτρόπια - βλέμμα στον πίνακα
+20261202_202043_4924,test,repeated_movement,Lobby και Room1
+20261202_202515_1064,test,repeated_movement,πήγαινε-έλα μέσα στο Lobby
+20261202_203055_2653,test,limited_activity,Center μικρά βήματα
+20261202_203741_3534,test,limited_activity,κοντά στο Joseph Roulin με ματιά σε άλλο πίνακα
+20261201_134552_3863,stress,repeated_movement,μακριές διαδρομές - καταγράφηκε κατά λάθος ως F1
+20261202_200052_3447,stress,prolonged_observation,ανάγνωση πάνελ με ταμπέλα μακριά από τον πίνακα
+20261130_165902_1141,excluded,,παλιός υπολογισμός χαρακτηριστικών
+20261130_171008_9284,excluded,,παλιός υπολογισμός χαρακτηριστικών
+20261130_171643_8775,excluded,,παλιός υπολογισμός χαρακτηριστικών
+20261202_190446_2962,excluded,,τρεμούλιασμα simulator μετά το κλείσιμο πάνελ
+20261202_201530_7717,excluded,,επανάληψη σεναρίου εκπαίδευσης

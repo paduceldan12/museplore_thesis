@@ -1,0 +1,19 @@
+|--- still_time <= 14.50
+|   |--- avg_speed <= 1.00
+|   |   |--- dir_changes <= 1.50
+|   |   |   |--- class: continuous_movement
+|   |   |--- dir_changes >  1.50
+|   |   |   |--- class: repeated_movement
+|   |--- avg_speed >  1.00
+|   |   |--- returns <= 1.50
+|   |   |   |--- class: continuous_movement
+|   |   |--- returns >  1.50
+|   |   |   |--- class: repeated_movement
+|--- still_time >  14.50
+|   |--- viewing_time <= 14.86
+|   |   |--- class: limited_activity
+|   |--- viewing_time >  14.86
+|   |   |--- still_time <= 28.47
+|   |   |   |--- class: prolonged_observation
+|   |   |--- still_time >  28.47
+|   |   |   |--- class: prolonged_observation

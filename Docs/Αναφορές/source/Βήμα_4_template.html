@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 4</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+  img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  td.num, th.num { text-align: right; }
+  .cm td, .cm th { text-align: center; }
+  .cm td.diag { background: var(--ok-soft); font-weight: 600; }
+  .cm td.bad { background: var(--warn-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 4</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Ανάπτυξη και ενσωμάτωση μοντέλου μηχανικής μάθησης</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Δ. Μάργαρης &nbsp;·&nbsp; <b>Συνεπιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος:</b> 30/11 – 15/12/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 15/12/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>ffc78b4</code> (Βήμα 3) &nbsp;·&nbsp; <b>Commit Βήματος 4:</b> εκκρεμεί
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Εκπαιδεύτηκε ένα <b>δέντρο αποφάσεων</b> (Python, scikit-learn) που αναγνωρίζει τις τέσσερις κατηγορίες συμπεριφοράς της εκφώνησης από τα χαρακτηριστικά του Βήματος 3. Ενσωματώθηκε στο Unity ως <b>πρόβλεψη σε C#</b>, χωρίς εξωτερικό διακομιστή. Για τα δεδομένα έγιναν <b>20 ελεγχόμενες καταγραφές</b> με ετικέτες (12 για εκπαίδευση, 8 για έλεγχο). Το βάθος του δέντρου και τα χαρακτηριστικά επιλέχθηκαν <b>μόνο</b> με τα δεδομένα εκπαίδευσης (leave-one-session-out). Στις 8 άγνωστες συνεδρίες ελέγχου η ακρίβεια είναι <b>93,8%</b>. Οι κανόνες εξάγονται στο <code>behavior_tree.json</code> και εκτελούνται από το νέο component <code>BehaviorClassifier</code>. Η C# συμφωνεί με την Python σε <b>2225 / 2225</b> γραμμές και κάθε πρόβλεψη διαρκεί <b>2,58 μs</b>. Σε <b>10 / 10</b> δοκιμές με χαλασμένο μοντέλο το σύστημα επιστρέφει «unknown» χωρίς σφάλμα. Έτσι καλύπτεται το Βήμα 4 και, από το Βήμα 9, ολόκληρος ο «Έλεγχος μηχανικής μάθησης».</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<h3>1.1 Βήμα 4</h3>
+<table>
+  <tr><th style="width:38%">Ζητούμενο</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Τέσσερις κατηγορίες παρατηρήσιμης συμπεριφοράς</td><td><code>continuous_movement</code> (F1), <code>prolonged_observation</code> (F2), <code>repeated_movement</code> (F3), <code>limited_activity</code> (F4)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Δοκιμαστικές διαδρομές με σενάρια για κάθε συμπεριφορά</td><td>20 καταγραφές (5 ανά κατηγορία), ενότητα 4</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χαρακτηρισμός (ετικέτες) των δοκιμαστικών τμημάτων</td><td><code>ScenarioLabeler</code>: ετικέτα ανά χρονικό τμήμα με πλήκτρα, στήλες <code>label</code> και <code>label_age</code> στο <code>features.csv</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Εκπαίδευση απλού ταξινομητή (δέντρο αποφάσεων) με Python και scikit-learn</td><td><code>ML/train.py</code>, <code>DecisionTreeClassifier</code> βάθους 3</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Έλεγχος σε ξεχωριστές συνεδρίες, εκτός εκπαίδευσης</td><td>8 συνεδρίες ελέγχου: 93,8%, πίνακας σύγχυσης, δείκτες ανά κατηγορία και ανά συνεδρία</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Εξαγωγή κανόνων σε αρχείο, πρόβλεψη σε C# χωρίς διακομιστή</td><td><code>Assets/Thesis/Data/behavior_tree.json</code> → <code>BehaviorClassifier.cs</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Η κατηγορία δίνεται στον μηχανισμό αποφάσεων</td><td><code>BehaviorClassifier.CurrentCategory</code>, ενημέρωση κάθε 1 s</td><td><span class="tag ok">Έτοιμο για Β5</span></td></tr>
+</table>
+<h3>1.2 Βήμα 9: Έλεγχος μηχανικής μάθησης</h3>
+<table>
+  <tr><th style="width:38%">Ζητούμενο</th><th>Αποτέλεσμα</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Το μοντέλο φορτώνεται και εκτελεί προβλέψεις στο Unity</td><td>Δοκιμή στο Play, ενότητα 8.1</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Τα δεδομένα εισόδου έχουν την ίδια μορφή με την εκπαίδευση</td><td>Ίδιος υπολογισμός (C#) και ίδια στρογγυλοποίηση με το <code>features.csv</code>, ενότητα 7.2</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Οι προβλέψεις στο Unity συμφωνούν με το αρχικό μοντέλο</td><td>2225 / 2225 (100%), ενότητα 8.2</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Βασικοί δείκτες ταξινόμησης σε ξεχωριστά σενάρια</td><td>Ακρίβεια, precision, recall, F1-score, πίνακας σύγχυσης, ενότητα 6</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Χρόνοι εκτέλεσης των προβλέψεων</td><td>2,58 μs ανά πρόβλεψη (Editor), ενότητα 8.2</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Αν αποτύχει το μοντέλο, η εφαρμογή συνεχίζει χωρίς αυτόματες παρεμβάσεις που εξαρτώνται από αυτό</td><td>Fallback σε «unknown», 10 / 10 δοκιμές, ενότητα 8.3. Το «χωρίς παρεμβάσεις» θα το εφαρμόσει ο μηχανισμός αποφάσεων (Βήμα 5)</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+
+<h2>2. Αρχιτεκτονική</h2>
+<div class="flow">                 ΣΤΟ UNITY (C#)                                     ΣΤΗΝ PYTHON (εκτός εφαρμογής)
+Βήμα 3: FeatureExtractor ──► features.csv (17 στήλες, με ετικέτα) ──► ML/train.py
+          │   κάθε 1 s                                                     │  καθαρισμός, επιλογή βάθους,
+          │                                                                │  εκπαίδευση, αξιολόγηση
+          │                                                                ▼
+          │                                         Assets/Thesis/Data/behavior_tree.json
+          ▼                                                                │
+  FeaturesComputed(FeatureVector) ──► BehaviorClassifier ◄─────────────────┘  (TextAsset)
+                                          │
+                                          └──► CurrentCategory ──► Βήμα 5 (μηχανισμός αποφάσεων)</div>
+<p>Τα χαρακτηριστικά υπολογίζονται <b>μόνο</b> σε C# (απόφαση του Βήματος 3). Η Python εκπαιδεύει από τα <code>features.csv</code> που έγραψε το ίδιο το Unity, οπότε το μοντέλο βλέπει <b>τον ίδιο υπολογισμό</b> στην εκπαίδευση και στην εκτέλεση. Το μοντέλο <b>μόνο αναγνωρίζει</b> την κατηγορία. Την απόφαση για παρέμβαση θα την πάρει ο ξεχωριστός μηχανισμός του Βήματος 5, όπως ζητά η εκφώνηση.</p>
+<p>Το Βήμα 4 έγινε σε πέντε φάσεις:</p>
+<ul>
+  <li><b>4α:</b> περιβάλλον Python.</li>
+  <li><b>4β:</b> μηχανισμός ετικετών.</li>
+  <li><b>4γ:</b> διόρθωση του βλέμματος και 20 καταγραφές.</li>
+  <li><b>4δ:</b> εκπαίδευση και αξιολόγηση.</li>
+  <li><b>4ε:</b> εξαγωγή, πρόβλεψη σε C# και τεχνικοί έλεγχοι.</li>
+</ul>
+
+<h2>3. Προετοιμασία (4α–4γ)</h2>
+<h3>3.1 Περιβάλλον Python (4α)</h3>
+<p>Εγκαταστάθηκε η Python 3.12.10 με απομονωμένο περιβάλλον (<code>ML/.venv</code>, εκτός git). Τα πακέτα είναι στο <code>ML/requirements.txt</code>: scikit-learn 1.9.1, pandas 3.1.1, matplotlib 3.11.2, numpy 2.5.5. Εκτέλεση: <code>ML\.venv\Scripts\python ML\train.py</code>.</p>
+
+<h3>3.2 Ετικέτες κατά την καταγραφή (4β)</h3>
+<p>Νέο component <code>ScenarioLabeler</code>: ο ερευνητής δηλώνει με πλήκτρο ποια συμπεριφορά εκτελεί.</p>
+<ul>
+  <li><b>Fn+F1…F4:</b> οι τέσσερις κατηγορίες.</li>
+  <li><b>Fn+F5:</b> καθαρισμός της ετικέτας.</li>
+</ul>
+<p class="small">Στο laptop του φοιτητή τα F-πλήκτρα θέλουν Fn.</p>
+<p>Κάθε αλλαγή γράφεται ως γεγονός <code>label_&lt;κατηγορία&gt;</code> ή <code>label_clear</code> στο <code>events.csv</code>. Ο <code>FeatureExtractor</code> προσθέτει δύο στήλες στο <code>features.csv</code>:</p>
+<ul>
+  <li><code>label</code>: η ενεργή ετικέτα τη στιγμή του υπολογισμού.</li>
+  <li><code>label_age</code>: πόσα δευτερόλεπτα είναι ενεργή. Μια γραμμή μπαίνει στην εκπαίδευση μόνο αν <code>label_age</code> ≥ 30, δηλαδή όταν <b>ολόκληρο</b> το παράθυρο των 30 s ανήκει στη συμπεριφορά της ετικέτας. Έτσι οι μεταβατικές στιγμές δεν «λερώνουν» τα δεδομένα.</li>
+</ul>
+<pre><code>{{EVENTS_EXCERPT}}</code></pre>
+<pre><code>{{FEATURES_EXCERPT}}</code></pre>
+<p class="small">Πραγματικά αποσπάσματα από την καταγραφή 20261202_181654_2835 (παρατεταμένη παρατήρηση στην «Οικογένεια ακροβατών»). Η ετικέτα μπαίνει στο t = 447,8 s. Η πρώτη κατάλληλη γραμμή είναι στο t = 477,8 s, όταν το <code>label_age</code> ξεπερνά τα 30 s.</p>
+
+<h3>3.3 Βλέμμα προς ολόκληρο τον πίνακα (4γ)</h3>
+<p>Στο Βήμα 2 το βλέμμα μετρούσε <b>προς την ταμπέλα</b>. Οι πρώτες δοκιμαστικές καταγραφές έδειξαν ότι έτσι το <code>viewing_time</code> έχανε μεγάλο μέρος της παρατήρησης:</p>
+<ul>
+  <li>στο «La Vie» χανόταν το 38% του χρόνου,</li>
+  <li>στους μεγάλους πίνακες (π.χ. Guernica, ταμπέλα έως 5,5 m από το κέντρο) ο χρόνος ήταν σχεδόν 0.</li>
+</ul>
+<p>Το <code>ExhibitProximity</code> ξαναγράφτηκε:</p>
+<ul>
+  <li><b>Αντιστοίχιση:</b> κάθε πίνακας της σκηνής (<code>MyPainting (…)</code> / <code>Painting (…)</code>) αντιστοιχίζεται στο έκθεμα του <code>exhibits.json</code> με βάση τον τίτλο του. Η σύγκριση γίνεται μετά από κανονικοποίηση: πεζά, χωρίς «the», é→e, μόνο a–z και 0–9. Βρέθηκαν 37 πίνακες για 36 εκθέματα.</li>
+  <li><b>Στόχος:</b> το βλέμμα μετρά προς τα <b>όρια ολόκληρου του πίνακα</b> (ένωση των <code>Renderer.bounds</code>), με περιθώριο γωνίας 15° και μέγιστη απόσταση 10 m.</li>
+  <li><b>Ορατότητα:</b> ελέγχεται ότι ο πίνακας <b>φαίνεται</b>, με ακτίνα προς το κέντρο του χωρίς εμπόδιο.</li>
+</ul>
+<p><b>Αποτέλεσμα:</b> στη στάση μπροστά στο «La Vie» το βλέμμα καταγράφηκε σε <b>611 / 611</b> δείγματα.</p>
+<p><b>Σφάλμα ορατότητας:</b> το περιθώριο της ακτίνας (0,3 m) ήταν μεγαλύτερο από το πάχος του πάνελ (0,2 m). Έτσι 7 από τους 27 πίνακες «φαίνονταν» και από την πίσω πλευρά του τοίχου. Το περιθώριο έγινε 0,05 m. Μετά τη διόρθωση, στο «Girl before a Mirror»: πίσω <b>0 / 92</b>, μπροστά <b>122 / 122</b>.</p>
+<div class="box warn"><p>Η αλλαγή του βλέμματος έγινε <b>πριν</b> από τις καταγραφές του Βήματος 4. Οι τρεις καταγραφές της 30/11, με τον παλιό υπολογισμό, αποκλείστηκαν. Από εκεί και πέρα ο κώδικας και οι ρυθμίσεις των χαρακτηριστικών <b>δεν άλλαξαν</b>, γιατί κάθε αλλαγή θα απαιτούσε επανάληψη όλων των καταγραφών.</p></div>
+
+<h2>4. Δοκιμαστικές καταγραφές (4γ)</h2>
+<h3>4.1 Πρωτόκολλο</h3>
+<ol>
+  <li>Play.</li>
+  <li>Κλικ μέσα στο παράθυρο Game.</li>
+  <li>Ετικέτα (Fn+F1…F4) και έλεγχος στο Console.</li>
+  <li>~2 λεπτά της συμπεριφοράς.</li>
+  <li>Fn+F5 <b>ενώ</b> η συμπεριφορά συνεχίζεται.</li>
+  <li>Stop.</li>
+</ol>
+<p>Δύο κανόνες ισχύουν σε κάθε καταγραφή:</p>
+<ul>
+  <li>Καμία αλλαγή παραθύρου και κανένα στιγμιότυπο οθόνης όσο τρέχει. Η απώλεια εστίασης επαναφέρει τη θέση (Βήμα 2).</li>
+  <li>Αν χρησιμοποιηθεί το πλαϊνό κουμπί (grip) του προσομοιωτή, πατιέται Esc πριν από οποιοδήποτε W/A/S/D. Αλλιώς ο simulator «τρεμοπαίζει» τη θέση.</li>
+</ul>
+
+<h3>4.2 Οι 20 καταγραφές</h3>
+<p>Για κάθε κατηγορία έγιναν 3 καταγραφές εκπαίδευσης και 2 ελέγχου. Οι καταγραφές ελέγχου έγιναν <b>σε διαφορετικά σημεία ή με παραλλαγή</b> του σεναρίου, ώστε να ελέγχεται η γενίκευση και όχι η απομνημόνευση.</p>
+<table>
+  <tr><th style="width:15%">Κατηγορία</th><th>Εκπαίδευση (12)</th><th>Έλεγχος (8)</th></tr>
+  <tr><td>F1 Συνεχής μετακίνηση</td><td>132042_1051 (Lobby–Room1–Room2) · 180835_2948 (Room1Hall → Room2) · 184840_9740 (κύκλος, 1 επιστροφή)</td><td>193958_4174 (νέα διαδρομή ως το Curve) · 194418_6898 (ανάποδος κύκλος, 1 επιστροφή)</td></tr>
+  <tr><td>F2 Παρατεταμένη παρατήρηση</td><td>132820_2502 (La Vie) · 181654_2835 (Ακροβάτες) · 191109_1837 (Weeping Woman + πάνελ)</td><td>195439_3084 (Guernica + πάνελ) · 200857_3032 (Ηλιοτρόπια)</td></tr>
+  <tr><td>F3 Επαναλαμβανόμενες μετακινήσεις</td><td>143342_9997 (με επιστροφές) · 183010_5195 (μέσα στο Room1) · 192020_3528 (Room1 ⇄ Room1Hall)</td><td>202043_4924 (Lobby ⇄ Room1) · 202515_1064 (μέσα στο Lobby)</td></tr>
+  <tr><td>F4 Περιορισμένη δραστηριότητα</td><td>143854_8048 (Lobby, ακίνητος) · 144433_2530 (μικρές κινήσεις) · 183534_7626 (κοντά σε πίνακα, με την πλάτη)</td><td>203055_2653 (Center, μικρά βήματα) · 203741_3534 (Room2, ματιά ~18 s σε άλλο πίνακα)</td></tr>
+</table>
+<p class="small">Οι κωδικοί είναι συντομευμένοι. Πλήρης μορφή: 2026MMDD_HHmmss_NNNN (π.χ. 20261202_181654_2835). Ο πλήρης κατάλογος είναι στο <code>ML/sessions.csv</code> (Παράρτημα Β).</p>
+
+<h3>4.3 Συνεδρίες εκτός εκπαίδευσης και ελέγχου</h3>
+<table>
+  <tr><th style="width:16%">Ομάδα</th><th style="width:30%">Συνεδρίες</th><th>Λόγος</th></tr>
+  <tr><td><b>Αντοχή</b> (stress)</td><td>20261201_134552_3863<br>20261202_200052_3447</td><td>Πήγαινε-έλα με μακριές διαδρομές (καταγράφηκε κατά λάθος με ετικέτα F1).<br>Ανάγνωση του πάνελ με την ταμπέλα ~40° από τον πίνακα. Αξιολογούνται χωριστά, ως δύσκολες περιπτώσεις.</td></tr>
+  <tr><td><b>Αποκλεισμένες</b></td><td>3 της 30/11<br>20261202_190446_2962<br>20261202_201530_7717</td><td>Παλιός υπολογισμός βλέμματος.<br>Τρεμούλιασμα του simulator (201–206,5 s) μετά το κλείσιμο του πάνελ. Η καταγραφή επαναλήφθηκε.<br>Έγινε στο σημείο της εκπαίδευσης αντί για νέο σημείο. Επαναλήφθηκε σωστά.</td></tr>
+  <tr><td><b>Δοκιμές συστήματος</b></td><td>3 συνεδρίες</td><td>Έλεγχος βλέμματος, πλήκτρων και δοκιμαστική βόλτα. Δεν είναι δεδομένα.</td></tr>
+</table>
+<p>Καμία καταγραφή δεν σβήστηκε και κανένα αρχικό CSV δεν διορθώθηκε με το χέρι. Σε μία καταγραφή η ετικέτα ήταν λάθος: στην 132820_2502 πατήθηκε Fn+F1 αντί για Fn+F2. Η διόρθωση γράφεται στο <code>ML/label_corrections.csv</code>:</p>
+<ul>
+  <li>Το <code>train.py</code> την εφαρμόζει μόνο στις γραμμές που έχουν την ετικέτα που καταγράφηκε.</li>
+  <li>Αν δεν ταιριάξει καμία γραμμή, σταματά με σφάλμα.</li>
+</ul>
+
+<h2>5. Εκπαίδευση (4δ)</h2>
+<p>Η εκπαίδευση γίνεται από το <code>ML/train.py</code>, που το έγραψε ο φοιτητής τμήμα-τμήμα. Διαβάζει τον κατάλογο <code>ML/sessions.csv</code>: για κάθε συνεδρία, ομάδα, αναμενόμενη κατηγορία και σημείωση.</p>
+
+<h3>5.1 Φόρτωση και καθαρισμός</h3>
+<table>
+  <tr><th>Στάδιο</th><th class="num">Γραμμές</th><th>Σημείωση</th></tr>
+  <tr><td>Φόρτωση των <code>features.csv</code> (22 συνεδρίες: εκπαίδευση, έλεγχος, αντοχή)</td><td class="num">4.607</td><td>Μία γραμμή ανά δευτερόλεπτο</td></tr>
+  <tr><td>Διόρθωση ετικέτας 132820_2502</td><td class="num">120</td><td>continuous_movement → prolonged_observation</td></tr>
+  <tr><td>Κατάλληλες: <code>valid</code> = 1, ετικέτα, <code>label_age</code> ≥ 30</td><td class="num">2.369</td><td></td></tr>
+  <tr><td>Έλεγχος: ετικέτα = αναμενόμενη κατηγορία</td><td class="num">−144</td><td>Μόνο στη δοκιμή αντοχής 134552_3863. Σε εκπαίδευση ή έλεγχο θα σταματούσε με σφάλμα</td></tr>
+  <tr><td><b>Τελικά</b></td><td class="num"><b>2.225</b></td><td>Εκπαίδευση 1.273 · Έλεγχος 852 · Αντοχή 100</td></tr>
+</table>
+<table>
+  <tr><th></th><th class="num">F1</th><th class="num">F2</th><th class="num">F3</th><th class="num">F4</th><th class="num">Σύνολο</th></tr>
+  <tr><td>Εκπαίδευση</td><td class="num">349</td><td class="num">352</td><td class="num">284</td><td class="num">288</td><td class="num">1.273</td></tr>
+  <tr><td>Έλεγχος</td><td class="num">231</td><td class="num">213</td><td class="num">193</td><td class="num">215</td><td class="num">852</td></tr>
+</table>
+<p class="small">Οι κατηγορίες είναι περίπου ισορροπημένες. Χρησιμοποιείται επιπλέον <code>class_weight="balanced"</code>, ώστε καμία κατηγορία να μη «μετρά» περισσότερο λόγω πλήθους.</p>
+
+<h3>5.2 Χαρακτηριστικά εισόδου</h3>
+<p>Χρησιμοποιούνται <b>6</b> χαρακτηριστικά: <code>avg_speed</code>, <code>still_time</code>, <code>dir_changes</code>, <code>viewing_time</code>, <code>interactions</code>, <code>returns</code>. Έξω μένουν:</p>
+<ul>
+  <li><code>area_id</code>, <code>nearest_exhibit</code>: πλαίσιο για το Βήμα 5. Η κατηγορία πρέπει να περιγράφει <i>πώς</i> κινείται ο επισκέπτης, όχι <i>πού</i> βρίσκεται.</li>
+  <li><code>time_since_intervention</code>: χωρίς παρεμβάσεις ισούται με τον χρόνο της συνεδρίας. Περιγράφει το σύστημα, όχι τη συμπεριφορά, και ανήκει στους κανόνες του Βήματος 5.</li>
+  <li><code>coverage</code>: δείκτης ποιότητας δεδομένων, όχι συμπεριφοράς. Χρησιμοποιείται μέσω του <code>valid</code>.</li>
+  <li><code>near_exhibit_time</code>: αφαιρέθηκε μετά τη σύγκριση μοντέλων (ενότητα 5.4).</li>
+</ul>
+<table>
+  <tr><th>Μέσος όρος (εκπαίδευση)</th><th class="num">avg_speed</th><th class="num">still_time</th><th class="num">dir_changes</th><th class="num">viewing_time</th><th class="num">interactions</th><th class="num">returns</th></tr>
+  <tr><td>F1 Συνεχής μετακίνηση</td><td class="num">1,05</td><td class="num">0,01</td><td class="num">2,04</td><td class="num">2,12</td><td class="num">0,00</td><td class="num">0,09</td></tr>
+  <tr><td>F2 Παρατεταμένη παρατήρηση</td><td class="num">0,00</td><td class="num">29,46</td><td class="num">0,00</td><td class="num">29,82</td><td class="num">0,14</td><td class="num">0,00</td></tr>
+  <tr><td>F3 Επαναλαμβανόμενες μετακ.</td><td class="num">0,98</td><td class="num">0,31</td><td class="num">2,92</td><td class="num">10,96</td><td class="num">0,00</td><td class="num">1,66</td></tr>
+  <tr><td>F4 Περιορισμένη δραστηριότητα</td><td class="num">0,01</td><td class="num">29,48</td><td class="num">0,00</td><td class="num">0,00</td><td class="num">0,00</td><td class="num">0,00</td></tr>
+</table>
+<figure>
+  <img class="shot" src="{{ROOT}}/ML/results/features_by_class.png" style="width:100%">
+  <figcaption>Εικόνα 1. Κατανομή των 6 χαρακτηριστικών ανά κατηγορία στα δεδομένα εκπαίδευσης (<code>ML/results/features_by_class.png</code>).</figcaption>
+</figure>
+<p>Από τα διαγράμματα φαίνονται τρία πράγματα:</p>
+<ul>
+  <li>Το <code>still_time</code> χωρίζει καθαρά τις κατηγορίες «σε κίνηση» (F1, F3) από τις «σε στάση» (F2, F4).</li>
+  <li>Ανάμεσα σε F2 και F4 τη διαφορά την κάνει <b>μόνο</b> το <code>viewing_time</code>. Γι' αυτό ήταν κρίσιμη η διόρθωση του βλέμματος (3.3).</li>
+  <li>Τα F1 και F3 <b>επικαλύπτονται</b> στις αλλαγές κατεύθυνσης και στις επιστροφές: υπάρχει F3 χωρίς επιστροφές και F1 με έως 6 αλλαγές κατεύθυνσης. Η ταχύτητα διαφέρει ελάχιστα (F1 λίγο πάνω από 1 m/s, F3 λίγο κάτω), γιατί ο simulator κινεί τον επισκέπτη με σχεδόν σταθερή ταχύτητα.</li>
+</ul>
+
+<h3>5.3 Επιλογή βάθους με leave-one-session-out</h3>
+<p>Οι γραμμές μιας καταγραφής μοιάζουν πολύ μεταξύ τους: είναι διαδοχικά παράθυρα των 30 s που επικαλύπτονται κατά 29 s. Με τυχαίο χωρισμό γραμμών, το μοντέλο θα «έβλεπε» σχεδόν τις ίδιες γραμμές στην εκπαίδευση και στον έλεγχο, και η ακρίβεια θα ήταν παραπλανητικά υψηλή.</p>
+<p>Γι' αυτό χρησιμοποιείται <b>Leave-One-Group-Out ανά συνεδρία</b>:</p>
+<ul>
+  <li>Για κάθε μία από τις 12 συνεδρίες εκπαίδευσης, ένα δέντρο εκπαιδεύεται στις άλλες 11 και ελέγχεται σε αυτήν.</li>
+  <li>Αναφέρονται η μέση ακρίβεια ανά συνεδρία και οι συνεδρίες που χάνονται.</li>
+  <li>Οι συνεδρίες ελέγχου <b>δεν</b> χρησιμοποιήθηκαν στην επιλογή.</li>
+</ul>
+<table>
+  <tr><th>Βάθος δέντρου</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr>
+  <tr><td>7 χαρακτηριστικά (με <code>near_exhibit_time</code>)</td><td class="num">0,417</td><td class="num">0,660</td><td class="num">0,825</td><td class="num">0,744</td><td class="num">0,706</td><td class="num">0,706</td></tr>
+  <tr><td>&nbsp;&nbsp;συνεδρίες με ακρίβεια 0</td><td class="num">7</td><td class="num">4</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num">3</td></tr>
+  <tr><td><b>6 χαρακτηριστικά (τελικά)</b></td><td class="num">0,417</td><td class="num">0,667</td><td class="num"><b>0,909</b></td><td class="num">0,826</td><td class="num">0,830</td><td class="num">0,791</td></tr>
+  <tr><td>&nbsp;&nbsp;συνεδρίες με ακρίβεια 0</td><td class="num">7</td><td class="num">4</td><td class="num"><b>1</b></td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+</table>
+<p class="small">Μέση ακρίβεια ανά συνεδρία (LOGO) στις 12 συνεδρίες εκπαίδευσης.</p>
+<p>Επιλέχθηκε <b>βάθος 3</b>: έχει την καλύτερη μέση ακρίβεια και τις λιγότερες χαμένες συνεδρίες. Τα μεγαλύτερα δέντρα μαθαίνουν λεπτομέρειες των συγκεκριμένων καταγραφών (υπερπροσαρμογή) και γενικεύουν χειρότερα. Τα μικρότερα δεν φτάνουν για 4 κατηγορίες.</p>
+
+<h3>5.4 «Παράκαμψη» (shortcut learning) και αφαίρεση του near_exhibit_time</h3>
+<p>Με 7 χαρακτηριστικά, ο πίνακας ανά συνεδρία του LOGO έδειξε ότι στο βάθος 3 δύο συνεδρίες έβγαιναν <b>εντελώς λάθος</b> (ακρίβεια 0). Η πιο διδακτική ήταν η F4 «κοντά σε πίνακα, με την πλάτη» (183534_7626).</p>
+<p>Το δέντρο είχε μάθει τον κανόνα «κοντά σε ταμπέλα = παρατήρηση», επειδή στις άλλες καταγραφές η παρατήρηση γινόταν πάντα κοντά σε ταμπέλα. Ο κανόνας ταίριαζε στα δεδομένα, αλλά δεν περιγράφει τη συμπεριφορά: όποιος στέκεται κοντά σε έκθεμα <b>χωρίς να το κοιτάζει</b> δεν το παρατηρεί. Το σωστό κριτήριο είναι το βλέμμα (<code>viewing_time</code>).</p>
+<p>Γι' αυτό αφαιρέθηκε το <code>near_exhibit_time</code>:</p>
+<ul>
+  <li>Με 6 χαρακτηριστικά η συνεδρία αυτή έγινε 1,00.</li>
+  <li>Η μέση ακρίβεια στο βάθος 3 ανέβηκε από 0,825 σε <b>0,909</b>.</li>
+  <li>Για σύγκριση, χωρίς το <code>viewing_time</code> η ακρίβεια πέφτει στο 0,632. Αυτό επιβεβαιώνει ότι το βλέμμα είναι απαραίτητο.</li>
+</ul>
+<table>
+  <tr><th>Συνεδρία που «μένει έξω» (βάθος 3, 6 χαρακτ.)</th><th>Κατηγορία</th><th class="num">Ακρίβεια</th></tr>
+  <tr><td>132042_1051 · 143342_9997 · 143854_8048 · 144433_2530 · 132820_2502 · 181654_2835 · 183534_7626 · 191109_1837</td><td>διάφορες</td><td class="num">1,00</td></tr>
+  <tr><td>184840_9740 · 192020_3528</td><td>F1 · F3</td><td class="num">0,98</td></tr>
+  <tr><td>180835_2948</td><td>F1</td><td class="num">0,95</td></tr>
+  <tr><td>183010_5195 (πήγαινε-έλα μέσα στο Room1, χωρίς επιστροφές)</td><td>F3</td><td class="num"><b>0,00</b></td></tr>
+</table>
+<p>Η μόνη συνεδρία που μένει στο 0 είναι η μόνη F3 της εκπαίδευσης <b>χωρίς επιστροφές σε περιοχή</b>. Όταν βγαίνει έξω, το δέντρο δεν έχει άλλο παρόμοιο παράδειγμα για να μάθει. Είναι περιορισμός των δεδομένων και όχι του κώδικα.</p>
+
+<h3>5.5 Τελικό μοντέλο</h3>
+<p><code>DecisionTreeClassifier(max_depth=3, class_weight="balanced", random_state=0)</code>, εκπαιδευμένο σε <b>όλες</b> τις 1.273 γραμμές εκπαίδευσης, με 7 φύλλα.</p>
+<p>Η ακρίβειά του στα ίδια τα δεδομένα εκπαίδευσης είναι 0,995, αλλά αυτός ο αριθμός <b>δεν</b> εκτιμά την απόδοση. Τίμιες εκτιμήσεις είναι το LOGO (0,909) και ο έλεγχος (ενότητα 6).</p>
+<figure>
+  <img class="shot" src="{{ROOT}}/ML/results/tree.png" style="width:100%">
+  <figcaption>Εικόνα 2. Το τελικό δέντρο (<code>ML/results/tree.png</code>). Το <code>value</code> δίνει τις αναλογίες με τη σειρά του scikit-learn, που είναι αλφαβητική: F1, F4, F2, F3.</figcaption>
+</figure>
+<div class="flow">Ακινησία στα τελευταία 30 s > 14,5 s;
+├─ ΝΑΙ → Βλέμμα σε πίνακα > 14,86 s;
+│         ├─ ΝΑΙ → Παρατεταμένη παρατήρηση (F2)
+│         └─ ΟΧΙ → Περιορισμένη δραστηριότητα (F4)
+└─ ΟΧΙ → Μέση ταχύτητα ≤ 0,9995 m/s;
+          ├─ ΝΑΙ → Αλλαγές κατεύθυνσης ≥ 2 ;   ναι → F3 · όχι → F1
+          └─ ΟΧΙ → Επιστροφές σε περιοχή ≥ 2 ; ναι → F3 · όχι → F1</div>
+<p><b>Σημασία χαρακτηριστικών:</b></p>
+<table style="width:auto">
+  <tr><th>still_time</th><th>viewing_time</th><th>avg_speed</th><th>dir_changes</th><th>returns</th><th>interactions</th></tr>
+  <tr><td class="num">0,337</td><td class="num">0,337</td><td class="num">0,315</td><td class="num">0,007</td><td class="num">0,005</td><td class="num">0</td></tr>
+</table>
+<ul>
+  <li><b>Δεξί μισό (F2/F4):</b> καθαρό και λογικό.</li>
+  <li><b>Αριστερό μισό (F1/F3):</b> ο διαχωρισμός στηρίζεται σε όριο ταχύτητας <b>0,9995 m/s</b>. Το όριο προέρχεται από τη σχεδόν σταθερή ταχύτητα του simulator, όχι από διαφορά συμπεριφοράς.</li>
+  <li><b>Περιττή διάσπαση:</b> το «ακινησία ≤ 28,47» δίνει F2 και στις δύο πλευρές. Το scikit-learn δεν «κλαδεύει» αυτόματα τέτοιους κόμβους. Δεν επηρεάζει τις προβλέψεις.</li>
+</ul>
+
+<h2>6. Αξιολόγηση σε άγνωστες συνεδρίες</h2>
+<h3>6.1 Έλεγχος: 8 συνεδρίες, 852 γραμμές</h3>
+<div class="box ok"><p><b>Ακρίβεια: 93,8%</b> (799 / 852). Όλες οι αποφάσεις (χαρακτηριστικά, βάθος) πάρθηκαν πριν χρησιμοποιηθούν οι συνεδρίες ελέγχου. Άρα ο αριθμός είναι αμερόληπτη εκτίμηση για αυτά τα σενάρια.</p></div>
+<table class="cm" style="width:auto">
+  <tr><th>Σωστή ↓ / Πρόβλεψη →</th><th>F1</th><th>F2</th><th>F3</th><th>F4</th></tr>
+  <tr><th>F1</th><td class="diag">226</td><td>0</td><td class="bad">5</td><td>0</td></tr>
+  <tr><th>F2</th><td>0</td><td class="diag">213</td><td>0</td><td>0</td></tr>
+  <tr><th>F3</th><td class="bad">47</td><td>0</td><td class="diag">146</td><td>0</td></tr>
+  <tr><th>F4</th><td>0</td><td class="bad">1</td><td>0</td><td class="diag">214</td></tr>
+</table>
+<table>
+  <tr><th>Κατηγορία</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1-score</th><th class="num">Γραμμές</th></tr>
+  <tr><td>F1 Συνεχής μετακίνηση</td><td class="num">0,828</td><td class="num">0,978</td><td class="num">0,897</td><td class="num">231</td></tr>
+  <tr><td>F2 Παρατεταμένη παρατήρηση</td><td class="num">0,995</td><td class="num">1,000</td><td class="num">0,998</td><td class="num">213</td></tr>
+  <tr><td>F3 Επαναλαμβανόμενες μετακινήσεις</td><td class="num">0,967</td><td class="num">0,756</td><td class="num">0,849</td><td class="num">193</td></tr>
+  <tr><td>F4 Περιορισμένη δραστηριότητα</td><td class="num">1,000</td><td class="num">0,995</td><td class="num">0,998</td><td class="num">215</td></tr>
+  <tr><td><b>Μέσος όρος (macro)</b></td><td class="num">0,948</td><td class="num">0,933</td><td class="num">0,935</td><td class="num">852</td></tr>
+</table>
+<ul class="small">
+  <li><b>Precision:</b> όταν το μοντέλο λέει μια κατηγορία, πόσο συχνά έχει δίκιο.</li>
+  <li><b>Recall:</b> από τις πραγματικές γραμμές μιας κατηγορίας, πόσες βρήκε.</li>
+  <li><b>F1-score:</b> ο αρμονικός μέσος των δύο.</li>
+</ul>
+<table>
+  <tr><th>Συνεδρία ελέγχου</th><th>Σενάριο</th><th class="num">Σωστές</th><th>Λάθη</th></tr>
+  <tr><td>193958_4174</td><td>F1, νέα διαδρομή ως το Curve</td><td class="num">88 / 89</td><td>1 → F3</td></tr>
+  <tr><td>194418_6898</td><td>F1, ανάποδος κύκλος</td><td class="num">138 / 142</td><td>4 → F3</td></tr>
+  <tr><td>195439_3084</td><td>F2, Guernica + πάνελ</td><td class="num">99 / 99</td><td>—</td></tr>
+  <tr><td>200857_3032</td><td>F2, Ηλιοτρόπια</td><td class="num">114 / 114</td><td>—</td></tr>
+  <tr><td>202043_4924</td><td>F3, Lobby ⇄ Room1</td><td class="num">97 / 102</td><td>5 → F1</td></tr>
+  <tr><td><b>202515_1064</b></td><td><b>F3, μέσα στο Lobby</b></td><td class="num"><b>49 / 91</b></td><td><b>42 → F1</b></td></tr>
+  <tr><td>203055_2653</td><td>F4, Center, μικρά βήματα</td><td class="num">91 / 91</td><td>—</td></tr>
+  <tr><td>203741_3534</td><td>F4, Room2, ματιά σε άλλο πίνακα</td><td class="num">123 / 124</td><td>1 → F2</td></tr>
+</table>
+
+<h3>6.2 Ανάλυση των λαθών</h3>
+<ul>
+  <li><b>F3 μέσα στο Lobby (42 γραμμές → F1):</b> η συνεδρία είχε 6–11 αλλαγές κατεύθυνσης ανά παράθυρο, περισσότερες από οποιαδήποτε άλλη. Δεν είχε όμως καμία επιστροφή σε περιοχή, αφού έμεινε σε ένα δωμάτιο. Οι λάθος γραμμές έχουν ταχύτητα 1,000–1,003 m/s και οι σωστές 0,964–0,999 m/s. Πάνω από το όριο 0,9995 το δέντρο κοιτάζει <b>μόνο</b> τις επιστροφές, άρα βγάζει «F1». Η απόφαση κρίνεται από διαφορά λίγων χιλιοστών ανά δευτερόλεπτο.</li>
+  <li><b>F1 ⇄ F3 (5 + 5 γραμμές):</b> ίδια αιτία, ταχύτητα ακριβώς γύρω στο 1,00 m/s.</li>
+  <li><b>F4 → F2 (1 γραμμή):</b> στην 203741_3534 η σκόπιμη ματιά σε άλλο πίνακα έφτασε <code>viewing_time</code> 14,96 s, μόλις πάνω από το όριο των 14,86 s. Είναι οριακή περίπτωση, όπως αναμενόταν.</li>
+</ul>
+
+<h3>6.3 Δοκιμές αντοχής</h3>
+<p><b>20261202_200052_3447</b> (ανάγνωση του πάνελ με την ταμπέλα ~40° από τον πίνακα): 41% σωστά (41 F2, 59 F4).</p>
+<ul>
+  <li><b>Γιατί είναι αναμενόμενο:</b> ο επισκέπτης διάβαζε το πάνελ και όχι τον πίνακα. Το βλέμμα προς τον πίνακα ήταν μηδενικό, οπότε η συμπεριφορά μοιάζει με «στάση χωρίς παρατήρηση».</li>
+  <li><b>Γιατί δεν βλάπτει:</b> ο μηχανισμός αποφάσεων (Β5) θα αναστέλλει τις παρεμβάσεις όσο το πάνελ είναι ανοιχτό (<code>InteractionWatcher.IsInteracting</code>).</li>
+</ul>
+<p><b>20261201_134552_3863:</b> δεν αξιολογείται μέχρι να αποφασιστεί η διόρθωση της ετικέτας της.</p>
+
+<h3>6.4 Σταθερότητα και εναλλακτική δοκιμή</h3>
+<ul>
+  <li><b>Αστάθεια:</b> με τις ίδιες ρυθμίσεις και άλλο <code>random_state</code> (3 ή 4), ο έλεγχος πέφτει στο 77,6%. Όταν δύο διασπάσεις είναι εξίσου καλές στα δεδομένα εκπαίδευσης, η τυχαία επιλογή ανάμεσά τους αλλάζει σημαντικά τη γενίκευση. Με τόσο λίγες συνεδρίες αυτό είναι αναμενόμενο. Το <code>random_state=0</code> ορίστηκε από την αρχή για αναπαραγωγιμότητα και <b>δεν</b> επιλέχθηκε με βάση τον έλεγχο.</li>
+  <li><b>Χωρίς <code>avg_speed</code></b> (μόνο για κατανόηση, δεν υιοθετήθηκε): LOGO 0,753, έλεγχος 85%. Το δέντρο βρίσκει άλλη παράκαμψη («περπατά και κοιτάει πίνακες = F3») και η F3 στο Lobby χάνεται ολόκληρη. Άρα η απλή αφαίρεση του ύποπτου χαρακτηριστικού δεν λύνει το πρόβλημα.</li>
+</ul>
+<div class="box info">
+  <p><b>Συμπέρασμα.</b></p>
+  <ul>
+    <li>Τα F2 και F4 αναγνωρίζονται σχεδόν τέλεια.</li>
+    <li>Η αδυναμία είναι στη διάκριση F1/F3, όταν το πήγαινε-έλα γίνεται <b>μέσα σε ένα δωμάτιο</b>.</li>
+    <li>Η αιτία είναι στα δεδομένα: υπάρχει μία μόνο τέτοια καταγραφή στην εκπαίδευση, και η σταθερή ταχύτητα του simulator γίνεται ψεύτικο κριτήριο.</li>
+  </ul>
+  <p><b>Προτεινόμενη μελλοντική βελτίωση:</b> χαρακτηριστικό <b>ευθύτητας</b> της διαδρομής (καθαρή μετατόπιση ÷ διανυθείσα απόσταση στο παράθυρο). Ξεχωρίζει το πήγαινε-έλα από τη συνεχή κίνηση ανεξάρτητα από την ταχύτητα. Θέλει αλλαγή στον <code>FeatureExtractor</code> και νέες καταγραφές, οπότε δεν μπήκε στην τρέχουσα έκδοση.</p>
+</div>
+
+<h2>7. Ενσωμάτωση στο Unity (4ε.1–4ε.2)</h2>
+<h3>7.1 Εξαγωγή σε JSON</h3>
+<p>Το <code>train.py</code> γράφει το δέντρο στο <code>Assets/Thesis/Data/behavior_tree.json</code>, δίπλα στον κατάλογο παρεμβάσεων. Το δέντρο αποθηκεύεται ως <b>επίπεδη λίστα 13 κόμβων</b>, όπως το κρατά εσωτερικά το scikit-learn:</p>
+<ul>
+  <li><b>Ερώτηση:</b> <code>feature</code> (θέση στη λίστα <code>features</code>), <code>threshold</code>, <code>left</code> (αν τιμή ≤ όριο), <code>right</code>.</li>
+  <li><b>Φύλλο:</b> <code>feature</code> = −1 και <code>label</code> = το <b>όνομα</b> της κατηγορίας. Έτσι η C# δεν χρειάζεται να ξέρει την εσωτερική (αλφαβητική) σειρά κατηγοριών του scikit-learn.</li>
+  <li><b>Προέλευση:</b> ημερομηνία, έκδοση scikit-learn, βάθος, πλήθος συνεδριών εκπαίδευσης, ακρίβεια ελέγχου.</li>
+</ul>
+<p>Τα όρια γράφονται με <b>όλα τα δεκαδικά</b> (π.χ. 14,504999995231628 αντί για 14,505):</p>
+<ul>
+  <li>Το scikit-learn συγκρίνει σε float32, και τα όρια είναι μέσοι όροι δύο τέτοιων τιμών.</li>
+  <li>Μια στρογγυλοποίηση θα μπορούσε να στείλει μια γραμμή που πέφτει ακριβώς πάνω στο όριο σε άλλο κλαδί.</li>
+</ul>
+<p>Το JSON είναι <b>προϊόν</b> του <code>train.py</code> και δεν διορθώνεται ποτέ με το χέρι.</p>
+
+<h3>7.2 BehaviorClassifier</h3>
+<p>Νέο component στο <code>ThesisSystems</code>, με δύο πεδία: <b>Features</b> (ο <code>FeatureExtractor</code>) και <b>Model File</b> (το JSON).</p>
+<ul>
+  <li><b>Λειτουργία:</b> ακούει το <code>FeaturesComputed</code> (κάθε 1 s) και «κατεβαίνει» το δέντρο από τη ρίζα ως ένα φύλλο, με το πολύ 3 ερωτήσεις. Το αποτέλεσμα μένει στο <code>CurrentCategory</code>. Στο Console γράφει μόνο όταν αλλάζει η κατηγορία.</li>
+  <li><b>Ίδια είσοδος με την εκπαίδευση:</b> η Python εκπαιδεύτηκε με τις τιμές <b>όπως γράφτηκαν</b> στο <code>features.csv</code>, δηλαδή ταχύτητα με 3 δεκαδικά και χρόνους με 2. Στο Unity οι τιμές έχουν πλήρη ακρίβεια. Με όριο στο 0,9995, μια ταχύτητα 0,99949 θα πήγαινε στο Unity σε άλλο κλαδί από ό,τι στην εκπαίδευση, όπου γράφτηκε 0,999. Γι' αυτό ο classifier κάνει <b>την ίδια</b> μετατροπή: κείμενο με τον ίδιο μορφότυπο → <code>double</code> (όπως το pandas) → <code>float</code> (όπως το scikit-learn).</li>
+  <li><b>Έλεγχοι στη φόρτωση:</b>
+    <ul>
+      <li>υπάρχουν χαρακτηριστικά και κόμβοι,</li>
+      <li>όλα τα ονόματα χαρακτηριστικών είναι γνωστά,</li>
+      <li>κάθε φύλλο έχει μία από τις 4 κατηγορίες,</li>
+      <li>κάθε ερώτηση δείχνει σε υπαρκτό χαρακτηριστικό και σε παιδιά με <b>μεγαλύτερο</b> αριθμό από τον ίδιο τον κόμβο. Αυτό εγγυάται ότι η κατάβαση προχωρά μόνο προς τα εμπρός και <b>τερματίζει πάντα</b>.</li>
+    </ul>
+  </li>
+  <li><b>Fallback:</b> επιστρέφει <code>unknown</code> με κίτρινη προειδοποίηση όταν λείπει ή είναι χαλασμένο το μοντέλο, ή όταν το παράθυρο δεν έχει αρκετά δεδομένα (<code>valid</code> = 0). Δεν πετά σφάλμα και το μουσείο συνεχίζει κανονικά.</li>
+  <li><b>Δημόσια διεπαφή:</b> <code>CurrentCategory</code>, <code>IsLoaded</code>, <code>Predict(FeatureVector)</code>, <code>LoadModel(TextAsset)</code> (το χρησιμοποιούν και τα εργαλεία ελέγχου) και η σταθερά <code>Unknown</code>.</li>
+</ul>
+
+<h2>8. Τεχνικοί έλεγχοι (4ε.2–4ε.4)</h2>
+<h3>8.1 Εκτέλεση στο Play</h3>
+<table>
+  <tr><th style="width:26%">Έλεγχος</th><th style="width:30%">Αναμενόμενο</th><th>Πραγματικό</th><th style="width:7%"></th></tr>
+  <tr><td>Φόρτωση μοντέλου</td><td>Μήνυμα με 13 κόμβους, 6 χαρακτηριστικά</td><td>«Δέντρο με 13 κόμβους, 6 χαρακτηριστικά»</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Πρώτα ~15 s (ανεπαρκή δεδομένα)</td><td><code>unknown</code></td><td><code>unknown</code> ως t = 15,6 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Ακινησία χωρίς βλέμμα σε πίνακα</td><td>F4</td><td>t = 15,6: <code>unknown → limited_activity</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Περπάτημα</td><td>F1</td><td>t = 40,3: <code>limited_activity → continuous_movement</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Ίδιο αποτέλεσμα με την Python</td><td>Ίδιες αλλαγές από το <code>features.csv</code> της συνεδρίας</td><td>Αλλαγές στα 15,560 και 40,254 s, ταυτόσημες</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Επιβάρυνση της καταγραφής</td><td>Αμετάβλητη</td><td><code>BehaviorLogger</code>: 0,17 ms/δείγμα, όπως πριν</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step4/console_play.webp" style="width:100%">
+  <figcaption>Εικόνα 3. Console κατά τη δοκιμή στο Play (συνεδρία 20261215_185738_4096).</figcaption>
+</figure>
+
+<h3>8.2 Συμφωνία C# και Python, χρόνος πρόβλεψης</h3>
+<p>Το <code>train.py</code> γράφει το <code>ML/results/parity_python.csv</code>: και τις 2.225 γραμμές εκπαίδευσης, ελέγχου και αντοχής, με τα 6 χαρακτηριστικά και την πρόβλεψη της Python.</p>
+<p>Το εργαλείο <b>Thesis → Έλεγχος συμφωνίας μοντέλου (C# - Python)</b> (<code>Editor/ModelParityCheck.cs</code>) εκτελείται χωρίς Play:</p>
+<ol>
+  <li>Δημιουργεί προσωρινό, κρυφό αντικείμενο με τον <b>πραγματικό</b> <code>BehaviorClassifier</code>.</li>
+  <li>Φορτώνει το ίδιο JSON.</li>
+  <li>Περνά κάθε γραμμή από το <code>Predict</code> και συγκρίνει με την Python.</li>
+  <li>Για τον χρόνο εκτελεί 100 × 2.225 = 222.500 προβλέψεις με <code>Stopwatch</code>.</li>
+</ol>
+<table>
+  <tr><th style="width:26%">Έλεγχος</th><th style="width:30%">Αναμενόμενο</th><th>Πραγματικό</th><th style="width:7%"></th></tr>
+  <tr><td>Συμφωνία προβλέψεων</td><td>2225 / 2225</td><td><b>2225 / 2225 (100,00%)</b>, καμία διαφορά</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Χρόνος πρόβλεψης</td><td>Αμελητέος σε σχέση με το 1 s ανάμεσα στις προβλέψεις</td><td><b>2,58 μs</b> (Unity Editor). Ένα καρέ του Quest στα 72 Hz διαρκεί ~13.900 μs</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Ανίχνευση διαφοράς (έλεγχος του ίδιου του εργαλείου)</td><td>Μια τεχνητή διαφορά εντοπίζεται</td><td>Σε δοκιμή εκτός Unity: «2224 / 2225» και εμφάνιση της σωστής γραμμής</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step4/console_parity.png" style="width:100%">
+  <figcaption>Εικόνα 4. Αποτέλεσμα του ελέγχου συμφωνίας στο Console του Unity.</figcaption>
+</figure>
+<ul class="small">
+  <li>Η μέτρηση έγινε στον Editor, που εκτελεί τον κώδικα σε λειτουργία αποσφαλμάτωσης. Σε .NET Release (εκτός Unity) ο ίδιος κώδικας χρειάστηκε ~0,45 μs.</li>
+  <li>Στο build του Quest ο κώδικας μεταγλωττίζεται σε C++ (IL2CPP). Μέτρηση πάνω στη συσκευή θα γίνει στο Βήμα 9.</li>
+  <li>Ο έλεγχος επιβεβαίωσε επίσης ότι το <code>JsonUtility</code> του Unity διαβάζει τα όρια με πλήρη ακρίβεια.</li>
+</ul>
+
+<h3>8.3 Fallback</h3>
+<p>Το εργαλείο <b>Thesis → Έλεγχος fallback μοντέλου</b> (<code>Editor/ModelFallbackCheck.cs</code>) δίνει στον <code>BehaviorClassifier</code> επίτηδες χαλασμένα μοντέλα:</p>
+<ul>
+  <li>Κάθε χαλασμένο μοντέλο φτιάχνεται <b>στη μνήμη</b> από το σωστό, με αλλαγή <b>ενός</b> πεδίου. Το πραγματικό αρχείο δεν αγγίζεται.</li>
+  <li>Η είσοδος σε όλους τους ελέγχους είναι ένα διάνυσμα «περπατά» (1,05 m/s, χωρίς ακινησία). Με σωστό μοντέλο δίνει F1.</li>
+</ul>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:42%">Περίπτωση</th><th>Αναμενόμενο</th><th>Πραγματικό</th><th style="width:7%"></th></tr>
+  <tr><td>1</td><td>Κανονικό μοντέλο (έλεγχος αναφοράς)</td><td><code>continuous_movement</code></td><td><code>continuous_movement</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>2</td><td>Παράθυρο χωρίς αρκετά δεδομένα (<code>valid</code> = 0)</td><td><code>unknown</code></td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>3</td><td>Χωρίς αρχείο μοντέλου</td><td><code>unknown</code></td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>4</td><td>Σπασμένο (κομμένο) JSON</td><td><code>unknown</code></td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>5</td><td>Δέντρο χωρίς κόμβους</td><td><code>unknown</code></td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>6</td><td>Άγνωστο χαρακτηριστικό (<code>walking_speed</code>)</td><td><code>unknown</code></td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>7</td><td>Κύκλος στο δέντρο (η ρίζα δείχνει στον εαυτό της)</td><td><code>unknown</code>, χωρίς «πάγωμα»</td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>8</td><td>Κόμβος που δείχνει έξω από το δέντρο (99)</td><td><code>unknown</code>, χωρίς σφάλμα</td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>9</td><td>Άγνωστη κατηγορία σε φύλλο (<code>bored</code>)</td><td><code>unknown</code></td><td><code>unknown</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>10</td><td>Ξαναφόρτωση του κανονικού μοντέλου</td><td><code>continuous_movement</code></td><td><code>continuous_movement</code></td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<p><b>Αποτέλεσμα: 10 / 10.</b> Το Console έδειξε:</p>
+<ul>
+  <li>13 μηνύματα,</li>
+  <li>14 προειδοποιήσεις: 2 για καθένα από τα 7 χαλασμένα μοντέλα, ο λόγος της απόρριψης και το «Χωρίς μοντέλο»,</li>
+  <li><b>0 σφάλματα</b>.</li>
+</ul>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step4/console_fallback.webp" style="width:100%">
+  <figcaption>Εικόνα 5. Τέλος του ελέγχου fallback στο Console: έλεγχοι 9 και 10 και τελικό μήνυμα.</figcaption>
+</figure>
+<div class="box info">
+  <p><b>Για το Βήμα 5.</b> Όταν αποτύχει το μοντέλο, η εκφώνηση ζητά η εφαρμογή να συνεχίζει «χωρίς αυτόματες παρεμβάσεις <b>που εξαρτώνται από αυτό</b>».</p>
+  <ul>
+    <li>Το πρώτο μισό το εξασφαλίζει ήδη ο classifier.</li>
+    <li>Το δεύτερο θα το εφαρμόσει ο μηχανισμός αποφάσεων: όταν <code>CurrentCategory == unknown</code>, η Λειτουργία Α (προσαρμοστική) δεν θα εμφανίζει παρεμβάσεις. Οι Λειτουργίες Β (προκαθορισμένα σημεία) και Γ (κατ' απαίτηση) θα συνεχίζουν κανονικά.</li>
+  </ul>
+</div>
+
+<h2>9. Αλλαγές στο project</h2>
+<table>
+  <tr><th style="width:38%">Αρχείο</th><th style="width:14%">Αλλαγή</th><th>Περιγραφή</th></tr>
+  <tr><td><code>Thesis/Scripts/ScenarioLabeler.cs</code></td><td>Νέο (69 γρ.)</td><td>Ετικέτες με Fn+F1…F5, γεγονότα <code>label_*</code></td></tr>
+  <tr><td><code>Thesis/Scripts/BehaviorClassifier.cs</code></td><td>Νέο (183 γρ.)</td><td>Φόρτωση και έλεγχος μοντέλου, πρόβλεψη, fallback</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/ModelParityCheck.cs</code></td><td>Νέο (106 γρ.)</td><td>Μενού: συμφωνία C#/Python και χρόνος πρόβλεψης</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/ModelFallbackCheck.cs</code></td><td>Νέο (121 γρ.)</td><td>Μενού: 10 έλεγχοι fallback</td></tr>
+  <tr><td><code>Thesis/Data/behavior_tree.json</code></td><td>Νέο, παράγεται</td><td>Το μοντέλο (από το <code>train.py</code>)</td></tr>
+  <tr><td><code>Thesis/Scripts/ExhibitProximity.cs</code></td><td>Ξαναγράφτηκε</td><td>Βλέμμα προς ολόκληρο τον πίνακα, έλεγχος ορατότητας (3.3)</td></tr>
+  <tr><td><code>Thesis/Scripts/FeatureExtractor.cs</code>, <code>FeatureVector.cs</code></td><td>Τροποποίηση</td><td>Πεδίο <code>labeler</code>, στήλες <code>label</code> και <code>label_age</code> (17 στήλες). Ο υπολογισμός των χαρακτηριστικών δεν άλλαξε</td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td>Στο <code>ThesisSystems</code>: <code>ScenarioLabeler</code> και <code>BehaviorClassifier</code>, σύνδεση Labeler στον <code>FeatureExtractor</code>, Exhibits Json στο <code>ExhibitProximity</code></td></tr>
+  <tr><td><code>ML/train.py</code></td><td>Νέο (251 γρ.)</td><td>Φόρτωση, καθαρισμός, εξερεύνηση, LOGO, εκπαίδευση, αξιολόγηση, εξαγωγή</td></tr>
+  <tr><td><code>ML/sessions.csv</code>, <code>ML/label_corrections.csv</code>, <code>ML/requirements.txt</code></td><td>Νέα</td><td>Κατάλογος συνεδριών, διόρθωση ετικέτας, πακέτα Python</td></tr>
+  <tr><td><code>ML/results/</code></td><td>Παράγονται</td><td><code>features_by_class.png</code>, <code>tree.png</code>, <code>tree_rules.txt</code>, <code>parity_python.csv</code></td></tr>
+  <tr><td><code>.gitignore</code></td><td>Τροποποίηση</td><td><code>/ML/.venv/</code>, <code>__pycache__/</code></td></tr>
+  <tr><td><code>Docs/Εκφώνηση.md</code></td><td>Νέο</td><td>Το πλήρες κείμενο των βημάτων υλοποίησης</td></tr>
+</table>
+<p>Δεν τροποποιήθηκε κανένα script ή αντικείμενο του υπάρχοντος μουσείου.</p>
+
+<h2>10. Περιορισμοί, γνωστά θέματα και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Εύρος δεδομένων:</b> ένας άνθρωπος, simulator στο PC, προκαθορισμένα σενάρια, 20 καταγραφές. Όπως σημειώνει η εκφώνηση, τα αποτελέσματα τεκμηριώνουν την τεχνική υλοποίηση και όχι την απόδοση με πραγματικούς επισκέπτες. Αναφέρονται ανά συνεδρία, γιατί οι γραμμές μιας καταγραφής δεν είναι ανεξάρτητες.</li>
+  <li><b>F3 χωρίς επιστροφές:</b> αδύναμο σημείο (ενότητα 6.2). Βελτίωση: χαρακτηριστικό ευθύτητας και περισσότερες καταγραφές πήγαινε-έλα μέσα σε δωμάτιο.</li>
+  <li><b>Ταχύτητα του simulator:</b> σχεδόν σταθερή (~1 m/s). Με τα γυαλιά Quest και το joystick αναμένεται μεγαλύτερη ποικιλία, που μπορεί να αλλάξει τη συμπεριφορά του ορίου 0,9995.</li>
+  <li><b>Ανάγνωση πάνελ:</b> δεν φαίνεται στα χαρακτηριστικά όταν η ταμπέλα είναι μακριά από τον πίνακα (6.3). Βελτίωση: χαρακτηριστικό «χρόνος με ανοιχτό πάνελ».</li>
+  <li><b>Δοκιμή αντοχής 134552_3863:</b> εκκρεμεί η απόφαση για τη διόρθωση της ετικέτας της στο <code>label_corrections.csv</code>.</li>
+  <li><b>Δεδομένα στο αποθετήριο:</b> τα <code>features.csv</code> βρίσκονται στο <code>AppData/LocalLow</code>, εκτός project. Προτείνεται αντιγραφή των 22 συνεδριών στο <code>ML/data/</code>. Έτσι το <code>train.py</code> θα εκτελείται και σε άλλον υπολογιστή, και τα δεδομένα θα παραδοθούν ως «ενδεικτικά δεδομένα δοκιμών».</li>
+  <li><b>Θέματα μουσείου</b> (προς τον Γ. Ράπτη):
+    <ul>
+      <li>Η ταμπέλα του <code>exhibit_disintegration_memory</code> βρίσκεται στο Room1, ~62 m από τον πίνακα. Αυτό επηρεάζει το <code>CMP_PERSISTENCE</code>.</li>
+      <li>Δεν έχουν περπατηθεί τα Room3, Room3Hall και Room4.</li>
+    </ul>
+  </li>
+  <li><b>Unity:</b> κίτρινη προειδοποίηση «This project uses Input Manager…». Το project χρησιμοποιεί από την αρχή και τα δύο συστήματα εισόδου, γιατί τα παλιά scripts του μουσείου χρειάζονται το παλιό. Είναι ακίνδυνη.</li>
+  <li><b>Από προηγούμενα βήματα:</b>
+    <ul>
+      <li>κείμενο του <code>HELP_GENERAL</code> (grip αντί για σκανδάλη),</li>
+      <li>έλεγχος της τηλεμεταφοράς στα γυαλιά,</li>
+      <li>μεταφορά των ρυθμίσεων από τον Inspector σε αρχείο (Β5/Β8).</li>
+    </ul>
+  </li>
+</ul>
+</div>
+
+<h2>11. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 5 (μαζί με το 8): Μηχανισμός αποφάσεων και πολιτικές χρονισμού.</b></p>
+<ul>
+  <li><b>Μηχανισμός:</b> ξεχωριστό component που αξιολογεί περιοδικά αν πρέπει να εμφανιστεί παρέμβαση. Είσοδοι: το <code>CurrentCategory</code>, η περιοχή, το έκθεμα και η κατάσταση αλληλεπίδρασης.</li>
+  <li><b>Τρόποι:</b> προσαρμοστικός (Α), προκαθορισμένα σημεία (Β), κατ' απαίτηση (Γ).</li>
+  <li><b>Κανόνες από αρχείο ρυθμίσεων:</b>
+    <ul>
+      <li>ελάχιστο διάστημα μεταξύ παρεμβάσεων,</li>
+      <li>μέγιστος αριθμός ανά επίσκεψη,</li>
+      <li>ποιες κατηγορίες επιτρέπουν ποιους τύπους παρέμβασης,</li>
+      <li>επιτρεπτές περιοχές,</li>
+      <li>όχι επανάληψη,</li>
+      <li>αναστολή κατά την αλληλεπίδραση,</li>
+      <li>καμία παρέμβαση όταν η κατηγορία είναι <code>unknown</code> (Λειτουργία Α).</li>
+    </ul>
+  </li>
+  <li><b>Απόφαση:</b> πού θα βρίσκεται το αρχείο ρυθμίσεων, ώστε να αλλάζει και στο Quest χωρίς νέο build.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα Α: κώδικας Unity (C#)</h2>
+<h4>BehaviorClassifier.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/BehaviorClassifier.cs}}</code></pre>
+<h4>Editor/ModelParityCheck.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/Editor/ModelParityCheck.cs}}</code></pre>
+<h4>Editor/ModelFallbackCheck.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/Editor/ModelFallbackCheck.cs}}</code></pre>
+<h4>ScenarioLabeler.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/ScenarioLabeler.cs}}</code></pre>
+<h4>ExhibitProximity.cs (ξαναγράφτηκε)</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/ExhibitProximity.cs}}</code></pre>
+<h4>FeatureExtractor.cs και FeatureVector.cs: αλλαγές σε σχέση με το Βήμα 3 (git diff)</h4>
+<pre><code>{{FE_DIFF}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: εκπαίδευση (Python) και μοντέλο</h2>
+<h4>ML/train.py</h4>
+<pre><code>{{FILE:ML/train.py}}</code></pre>
+<h4>ML/sessions.csv</h4>
+<pre><code>{{FILE:ML/sessions.csv}}</code></pre>
+<h4>ML/label_corrections.csv</h4>
+<pre><code>{{FILE:ML/label_corrections.csv}}</code></pre>
+<h4>ML/requirements.txt</h4>
+<pre><code>{{FILE:ML/requirements.txt}}</code></pre>
+<h4>ML/results/tree_rules.txt</h4>
+<pre><code>{{FILE:ML/results/tree_rules.txt}}</code></pre>
+<h4>Assets/Thesis/Data/behavior_tree.json</h4>
+<pre><code>{{FILE:Assets/Thesis/Data/behavior_tree.json}}</code></pre>
+
+</body>
+</html>

@@ -351241,6 +351241,8 @@ GameObject:
   - component: {fileID: 2099510467}
   - component: {fileID: 2099510466}
   - component: {fileID: 2099510468}
+  - component: {fileID: 2099510469}
+  - component: {fileID: 2099510470}
   m_Layer: 0
   m_Name: ThesisSystems
   m_TagString: Untagged
@@ -351320,9 +351322,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ebc700e8216fd640a583d3d2fe9dccd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExhibitProximity
-  gazeMaxAngle: 30
+  exhibitsJson: {fileID: 4900000, guid: 3c5053cbd8068254a880a1da0fe5d2d2, type: 3}
+  gazeMarginAngle: 15
   gazeMaxDistance: 10
   checkLineOfSight: 1
+  sightMargin: 0.05
 --- !u!114 &2099510463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351412,6 +351416,7 @@ MonoBehaviour:
   session: {fileID: 2099510461}
   behavior: {fileID: 2099510460}
   events: {fileID: 2099510463}
+  labeler: {fileID: 2099510469}
   windowSeconds: 30
   computeInterval: 1
   minCoverage: 0.5
@@ -351423,6 +351428,36 @@ MonoBehaviour:
   writeCsv: 1
   flushInterval: 5
   consoleEvery: 5
+--- !u!114 &2099510469
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099510457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0b7f4372698e364095f14851a8ef881, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScenarioLabeler
+  session: {fileID: 2099510461}
+  events: {fileID: 2099510463}
+  enableHotkeys: 1
+  startLabel: 0
+--- !u!114 &2099510470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099510457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a8cd44e811ba74c88ea1bdc804c10a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BehaviorClassifier
+  features: {fileID: 2099510468}
+  modelFile: {fileID: 4900000, guid: 584f333d648adfc438e5978cb67f0e60, type: 3}
 --- !u!1 &2101339625
 GameObject:
   m_ObjectHideFlags: 0

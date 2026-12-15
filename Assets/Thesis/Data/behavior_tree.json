@@ -1,0 +1,108 @@
+{
+  "created": "2026-12-15 19:52:53",
+  "sklearn_version": "1.9.1",
+  "max_depth": 3,
+  "train_sessions": 12,
+  "test_accuracy": 0.9378,
+  "features": [
+    "avg_speed",
+    "still_time",
+    "dir_changes",
+    "viewing_time",
+    "interactions",
+    "returns"
+  ],
+  "nodes": [
+    {
+      "feature": 1,
+      "threshold": 14.504999995231628,
+      "left": 1,
+      "right": 8,
+      "label": ""
+    },
+    {
+      "feature": 0,
+      "threshold": 0.9995000064373016,
+      "left": 2,
+      "right": 5,
+      "label": ""
+    },
+    {
+      "feature": 2,
+      "threshold": 1.5,
+      "left": 3,
+      "right": 4,
+      "label": ""
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "continuous_movement"
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "repeated_movement"
+    },
+    {
+      "feature": 5,
+      "threshold": 1.5,
+      "left": 6,
+      "right": 7,
+      "label": ""
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "continuous_movement"
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "repeated_movement"
+    },
+    {
+      "feature": 3,
+      "threshold": 14.859999656677246,
+      "left": 9,
+      "right": 10,
+      "label": ""
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "limited_activity"
+    },
+    {
+      "feature": 1,
+      "threshold": 28.47499942779541,
+      "left": 11,
+      "right": 12,
+      "label": ""
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "prolonged_observation"
+    },
+    {
+      "feature": -1,
+      "threshold": 0.0,
+      "left": -1,
+      "right": -1,
+      "label": "prolonged_observation"
+    }
+  ]
+}

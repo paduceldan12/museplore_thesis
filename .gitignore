@@ -22,3 +22,7 @@
 /MuseumData/
 /EyeTrackerData/
 /Session_id/
+
+# Python (φάκελος ML)
+/ML/.venv/
+__pycache__/
