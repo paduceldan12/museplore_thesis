@@ -19,7 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 # Πού βρίσκονται τα αρχεία
 ML_DIR = Path(__file__).resolve().parent
-DATA_DIR = Path.home() / "AppData" / "LocalLow" / "HO" / "VR MusePlore" / "ThesisData"
+DATA_DIR = ML_DIR / "data"
 
 # ---------------------------------------------------------------
 # 4δ.2  Φόρτωση δεδομένων
