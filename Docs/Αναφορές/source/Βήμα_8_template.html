@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 8</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+  img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  td.num, th.num { text-align: right; }
+  .cm td, .cm th { text-align: center; }
+  .cm td.diag { background: var(--ok-soft); font-weight: 600; }
+  .cm td.bad { background: var(--warn-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 8</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Παραμετροποίηση και δοκιμή εναλλακτικών λειτουργιών</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος:</b> 16/12/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 16/12/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>9b841b0</code> (αναφορά Βήματος 7) &nbsp;·&nbsp; <b>Commit Βήματος 8:</b> <code>26beb4c</code>
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Η λειτουργία του μηχανισμού (<b>Α</b> προσαρμοστική, <b>Β</b> προκαθορισμένα σημεία, <b>Γ</b> μόνο βοήθεια κατ' απαίτηση) επιλέγεται πλέον <b>χωρίς αλλαγή κώδικα και χωρίς νέο build</b>. Αν υπάρχει αρχείο <code>timing_config.json</code> στον φάκελο δεδομένων της εφαρμογής (στο PC ή στο Quest), ισχύει αυτό. Αλλιώς ισχύει το αρχείο που είναι μέσα στο build. Αν το αρχείο είναι χαλασμένο, ο μηχανισμός περνά σε ασφαλή λειτουργία (μόνο βοήθεια κατ' απαίτηση) και γράφει τον λόγο. Σε κάθε συνεδρία γράφεται ένα <b><code>session_config.json</code></b> με <b>όλες</b> τις ρυθμίσεις που ίσχυσαν: κανόνες, χαρακτηριστικά, καταγραφή, μοντέλο. Μια νέα <b>οθόνη debug</b> δείχνει μέσα στο μουσείο, σε πραγματικό χρόνο, τα χαρακτηριστικά, την κατηγορία, την πολιτική, την απόφαση και τον λόγο. Ανοίγει από τις ρυθμίσεις ή με F9. Τρεις δοκιμές στο Play, μία ανά λειτουργία, στην ίδια διαδρομή και με αλλαγή <b>μόνο</b> του εξωτερικού αρχείου, έδωσαν την αναμενόμενη συμπεριφορά. Ο αυτόματος έλεγχος των αρχείων έδωσε <b>85 / 85</b>.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<table>
+  <tr><th style="width:38%">Ζητούμενο (Βήμα 8)</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Επιλογή πολιτικής <b>χωρίς τροποποίηση του κώδικα</b></td><td>Πεδίο <code>policy</code> στο <code>timing_config.json</code>. Εξωτερικό αρχείο στο <code>persistentDataPath</code> υπερισχύει του αρχείου του build (ενότητα 3)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td><b>Α.</b> Προσαρμοστική λειτουργία με μηχανική μάθηση</td><td><code>"adaptive"</code>: κατηγορία του δέντρου αποφάσεων (Βήμα 4) + κανόνες (Βήμα 5)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td><b>Β.</b> Μόνο σε προκαθορισμένα σημεία</td><td><code>"fixed_points"</code>: έκθεμα ή περιοχή με παρέμβαση, χωρίς μοντέλο</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td><b>Γ.</b> Μόνο βοήθεια κατ' απαίτηση</td><td><code>"on_demand"</code>: καμία αυτόματη, μόνο το κουμπί «?»</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Η πολιτική και οι ρυθμίσεις <b>αποθηκεύονται μαζί με τα δεδομένα</b> της συνεδρίας</td><td><code>session_config.json</code> σε κάθε φάκελο συνεδρίας (ενότητα 4), και η πολιτική σε κάθε γραμμή του <code>decisions.csv</code> (Βήμα 7)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Λειτουργία ελέγχου (<b>debug mode</b>) που εμφανίζει χαρακτηριστικά, κατηγορία, πολιτική, απόφαση και λόγο</td><td><code>DebugOverlay</code>: πάνελ μέσα στο μουσείο, ανανέωση σε κάθε αξιολόγηση. Ανοίγει με <code>"debugMode": true</code> ή F9 (ενότητα 5)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Δοκιμή των εναλλακτικών λειτουργιών</td><td>Τρεις συνεδρίες, ίδια διαδρομή, αλλαγή μόνο του εξωτερικού αρχείου (ενότητα 6)</td><td><span class="tag ok">Έγινε</span></td></tr>
+</table>
+<div class="box info">
+  <p><b>Επιλογές πέρα από την εκφώνηση:</b> η ασφαλής λειτουργία όταν αποτυγχάνει η φόρτωση (καμία αυτόματη παρέμβαση), το αρχείο υπόδειγμα <code>timing_config.example.json</code>, τα γεγονότα <code>debug_on</code> / <code>debug_off</code> στο <code>events.csv</code>, η αποθήκευση και των ρυθμίσεων χαρακτηριστικών, καταγραφής και μοντέλου (όχι μόνο του μηχανισμού), και το πλήκτρο F9.</p>
+  <p><b>Συνέχεια από το Βήμα 7:</b> το <code>ML/check_logs.py</code> διαβάζει πλέον τις ρυθμίσεις της ίδιας της συνεδρίας, οπότε ελέγχει τα όρια σε κάθε λειτουργία, όχι μόνο όταν η πολιτική ταιριάζει με το αρχείο του project.</p>
+</div>
+
+<h2>2. Αρχιτεκτονική</h2>
+<div class="flow">persistentDataPath/timing_config.json  (υπάρχει;) ──ναι──► εξωτερικό     ─┐
+                                         └──όχι──► αρχείο του build ─┤
+                                                                       ▼
+                         TimingConfig.LoadText / Load + έλεγχος ──► εντάξει ─► DecisionEngine.Config
+                                                                └► λάθος   ─► OnDemandOnly() (fallback)
+
+DecisionEngine.Config ──► SessionConfigWriter ──► session_config.json (στον φάκελο της συνεδρίας)
+           + FeatureExtractor, BehaviorLogger, ExhibitProximity, AreaTracker, DecisionLogger, BehaviorClassifier
+
+DecisionEngine ── Evaluated / InterventionShown / Accepted / Closed ──► DebugOverlay ──► πάνελ μέσα στο μουσείο
+Config.debugMode ή F9 ──► άνοιγμα / κλείσιμο (+ debug_on / debug_off στο events.csv)</div>
+<ul>
+  <li><b>Μία αλλαγή στον μηχανισμό:</b> ο <code>DecisionEngine</code> φορτώνει πλέον τις ρυθμίσεις με τη σειρά «εξωτερικό, αλλιώς build» και κρατά από πού ήρθαν (<code>ConfigSource</code>, <code>ConfigPath</code>, <code>ConfigError</code>). <b>Οι κανόνες δεν άλλαξαν</b>, και το εργαλείο ελέγχου κανόνων του Βήματος 5 δίνει ακόμα <b>64 / 64</b>.</li>
+  <li><b>Δύο νέα components, μόνο για ανάγνωση:</b> ο <code>SessionConfigWriter</code> γράφει ένα αρχείο στην αρχή κάθε συνεδρίας. Ο <code>DebugOverlay</code> ακούει τα γεγονότα του μηχανισμού και δείχνει τι αποφασίστηκε. Κανένα από τα δύο δεν επηρεάζει τις αποφάσεις.</li>
+  <li><b>Τα scripts του μουσείου δεν άλλαξαν.</b></li>
+</ul>
+<p>Το Βήμα 8 έγινε σε τέσσερις φάσεις: <b>8α</b> εξωτερικό αρχείο ρυθμίσεων · <b>8β</b> <code>session_config.json</code> · <b>8γ</b> οθόνη debug · <b>8δ</b> δοκιμή των τριών λειτουργιών.</p>
+
+<h2>3. Αλλαγή λειτουργίας χωρίς νέο build (8α)</h2>
+<h3>3.1 Από πού διαβάζονται οι ρυθμίσεις</h3>
+<table>
+  <tr><th style="width:26%">Περίπτωση</th><th>Τι ισχύει</th><th style="width:16%"><code>ConfigSource</code></th></tr>
+  <tr><td>Δεν υπάρχει εξωτερικό αρχείο</td><td>Το <code>Assets/Thesis/Data/timing_config.json</code>, που είναι μέσα στο build</td><td><code>built_in</code></td></tr>
+  <tr><td>Υπάρχει εξωτερικό αρχείο και είναι σωστό</td><td>Το εξωτερικό, ολόκληρο</td><td><code>external</code></td></tr>
+  <tr><td>Το αρχείο που διαλέχτηκε είναι χαλασμένο (λάθος JSON, άγνωστη πολιτική, αρνητική τιμή, άδειο…)</td><td><b>Ασφαλής λειτουργία:</b> πολιτική <code>on_demand</code>, καμία αυτόματη παρέμβαση, μόνο το «?». Ο λόγος γράφεται στο Console και στο <code>session_config.json</code></td><td><code>fallback</code></td></tr>
+</table>
+<ul>
+  <li><b>Θέση του εξωτερικού αρχείου</b> (<code>Application.persistentDataPath</code>):
+    <ul>
+      <li>PC: <code>%USERPROFILE%\AppData\LocalLow\HO\VR MusePlore\timing_config.json</code></li>
+      <li>Quest: <code>/sdcard/Android/data/com.HO.VRMusePlore/files/timing_config.json</code> (π.χ. με <code>adb push</code> ή από τον υπολογιστή μέσω USB)</li>
+    </ul>
+  </li>
+  <li><b>Ποτέ σιωπηλά άλλο αρχείο:</b> αν το εξωτερικό αρχείο είναι χαλασμένο, ο μηχανισμός <b>δεν</b> γυρίζει στο αρχείο του build. Αυτός που έβαλε το αρχείο ήθελε κάτι διαφορετικό από το build. Αν ο μηχανισμός έτρεχε με το build, η συνεδρία θα καταγραφόταν με λάθος λειτουργία χωρίς να το καταλάβει κανείς. Η ασφαλής λειτουργία είναι η πιο συντηρητική επιλογή: δεν εμφανίζει τίποτα αυτόματα και το γράφει.</li>
+  <li><b>Υπόδειγμα:</b> σε κάθε εκκίνηση γράφεται δίπλα το <code>timing_config.example.json</code>, αντίγραφο του αρχείου του build. Ο διαχειριστής το αντιγράφει ως <code>timing_config.json</code> και αλλάζει ό,τι θέλει, χωρίς να ψάχνει τη μορφή.</li>
+  <li><b>Προειδοποίηση στον Editor:</b> όταν ισχύει εξωτερικό αρχείο, το μήνυμα στο Console είναι κίτρινο, ώστε να μην ξεχαστεί ένα αρχείο από κάποια δοκιμή.</li>
+  <li>Ο έλεγχος του περιεχομένου είναι ίδιος για τις δύο πηγές: <code>TimingConfig.Load(TextAsset)</code> καλεί τη νέα <code>TimingConfig.LoadText(string)</code>.</li>
+</ul>
+
+<h3>3.2 Δοκιμές</h3>
+<p><b>Έξω από το Unity: 11 / 11 έλεγχοι σε 10 περιπτώσεις.</b> Ο πραγματικός κώδικας μεταγλωττίστηκε σε .NET με απλά υποκατάστατα των κλάσεων του Unity:</p>
+<table>
+  <tr><th>Περίπτωση</th><th>Αναμενόμενο</th><th style="width:11%">Αποτέλεσμα</th></tr>
+  <tr><td>Χωρίς εξωτερικό αρχείο</td><td><code>built_in</code>, <code>adaptive</code>, γράφεται το υπόδειγμα</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Εξωτερικό <code>fixed_points</code></td><td><code>external</code>, <code>fixed_points</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Εξωτερικό <code>on_demand</code> με διάστημα 30 s</td><td>ισχύουν και τα δύο</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Χαλασμένο JSON</td><td><code>fallback</code> (όχι το build)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Πολιτική <code>"Adaptive"</code> (κεφαλαίο)</td><td><code>fallback</code>, «άγνωστη πολιτική»</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Άδειο αρχείο</td><td><code>fallback</code>, «άδειο αρχείο»</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Αρχείο με BOM (Σημειωματάριο)</td><td>διαβάζεται κανονικά</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Κανένα αρχείο (ούτε στο build)</td><td><code>fallback</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Το υπόδειγμα ξαναγράφεται σε κάθε εκκίνηση</td><td>ίδιο με το build</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Αρνητική τιμή</td><td><code>fallback</code></td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<p>Το εργαλείο ελέγχου κανόνων του Βήματος 5, μεταγλωττισμένο με τον νέο κώδικα, έδωσε <b>64 / 64</b>.</p>
+<p><b>Στο Play:</b> τρεις σύντομες συνεδρίες, χωρίς αρχείο, με εξωτερικό <code>on_demand</code>, και με εξωτερικό αρχείο στο οποίο έλειπε επίτηδες ένα κόμμα. Οι γραμμές του Console (η διαδρομή συντομεύτηκε):</p>
+<pre><code>{{CONSOLE_8A}}</code></pre>
+<p>Στη δεύτερη συνεδρία οι 18 / 18 αξιολογήσεις είχαν λόγο <code>policy_on_demand</code>. Στην τρίτη οι 43 / 43 είχαν πολιτική <code>on_demand</code> και λόγο <code>policy_on_demand</code>, άρα δεν φορτώθηκε σιωπηλά το αρχείο του build. Καμία εξαίρεση (exception) σε καμία από τις τρεις.</p>
+<div class="box warn">
+  <p><b>Ένα λάθος που πιάστηκε στη μεταγλώττιση.</b> Η πρώτη εκδοχή είχε δύο μεθόδους με το ίδιο όνομα, <code>Load(TextAsset)</code> και <code>Load(string)</code>. Το εργαλείο ελέγχου κανόνων καλεί <code>Load(null, …)</code> για να δοκιμάσει την απουσία αρχείου, και ο compiler δεν μπορούσε να διαλέξει (<code>CS0121</code>). Η μέθοδος για κείμενο μετονομάστηκε σε <code>LoadText</code>. Από τότε, στις δοκιμές έξω από το Unity μεταγλωττίζονται και τα εργαλεία του Editor.</p>
+</div>
+
+<h2>4. Οι ρυθμίσεις με κάθε συνεδρία: <code>session_config.json</code> (8β)</h2>
+<p>Νέο component <code>SessionConfigWriter</code> στο <code>ThesisSystems</code>. Δεν χρειάζεται συνδέσεις: βρίσκει μόνο του τα άλλα components στο ίδιο αντικείμενο. Στην αρχή κάθε συνεδρίας γράφει ένα αρχείο JSON στον φάκελό της:</p>
+<table>
+  <tr><th style="width:24%">Ενότητα</th><th>Περιεχόμενο</th></tr>
+  <tr><td>Συνεδρία</td><td><code>sessionId</code>, <code>startedLocal</code> (τοπική ώρα έναρξης), <code>platform</code> (<code>WindowsEditor</code> / <code>Android</code>), <code>device</code>, <code>unityVersion</code>, <code>appVersion</code></td></tr>
+  <tr><td>Πηγή ρυθμίσεων</td><td><code>timingSource</code> (<code>external</code> / <code>built_in</code> / <code>fallback</code>), <code>timingPath</code>, <code>timingError</code> (ο λόγος, αν απέτυχε η φόρτωση)</td></tr>
+  <tr><td><code>timing</code></td><td><b>Όλες</b> οι ρυθμίσεις του μηχανισμού που ίσχυσαν: πολιτική, ελάχιστο διάστημα, μέγιστο πλήθος, επανάληψη, αναστολή, σταθερότητα κατηγορίας, παραμονή σε σημείο, απόσταση πλαισίου, όριο απάντησης, <code>debugMode</code>, επιτρεπτές περιοχές, κανόνες κατηγοριών</td></tr>
+  <tr><td><code>features</code></td><td>Χρονικό παράθυρο 30 s, βήμα υπολογισμού, κάλυψη, όριο ακινησίας, τμήμα και γωνία αλλαγής κατεύθυνσης, απόσταση «κοντά», μέγιστο κενό (Βήμα 3)</td></tr>
+  <tr><td><code>sampling</code></td><td>Συχνότητα δειγμάτων και ελέγχου περιοχής, γωνία και απόσταση βλέμματος, έλεγχος ορατότητας (Βήμα 2), παράθυρο επόμενης αλληλεπίδρασης (Βήμα 7)</td></tr>
+  <tr><td><code>model</code></td><td>Αν φορτώθηκε, αρχείο, ημερομηνία εκπαίδευσης, έκδοση scikit-learn, βάθος, συνεδρίες εκπαίδευσης, ακρίβεια ελέγχου, χαρακτηριστικά (Βήμα 4)</td></tr>
+  <tr><td><code>interventionCount</code></td><td>Πλήθος παρεμβάσεων στον κατάλογο (Βήμα 1)</td></tr>
+</table>
+<ul>
+  <li>Οι ρυθμίσεις των χαρακτηριστικών και της καταγραφής αλλάζουν από τον Inspector, όχι από αρχείο. Γράφονται όμως κι αυτές, γιατί χωρίς αυτές τα αρχεία μιας συνεδρίας δεν ερμηνεύονται με σιγουριά (π.χ. ένα διαφορετικό παράθυρο αλλάζει όλα τα χαρακτηριστικά).</li>
+  <li>Οι δεκαδικοί γράφονται με την πλήρη ακρίβεια του <code>float</code> (π.χ. <code>0.15000000596046448</code> αντί για 0,15). Είναι ο ίδιος αριθμός.</li>
+  <li>Ολόκληρο το αρχείο μιας συνεδρίας είναι στο Παράρτημα Δ.</li>
+</ul>
+
+<h3>4.1 Ο έλεγχος καταγραφής χρησιμοποιεί τις ρυθμίσεις της συνεδρίας</h3>
+<p>Στο Βήμα 7 το <code>ML/check_logs.py</code> διάβαζε τα όρια από το <code>timing_config.json</code> του project και τα έλεγχε μόνο αν η πολιτική ταίριαζε. Τώρα:</p>
+<ul>
+  <li>Αν υπάρχει <code>session_config.json</code>, τα όρια (μέγιστο πλήθος, ελάχιστο διάστημα, επανάληψη, όριο απάντησης) και το παράθυρο της επόμενης αλληλεπίδρασης διαβάζονται <b>από εκεί</b>. Το <code>--window</code> της γραμμής εντολών υπερισχύει.</li>
+  <li><b>Νέος έλεγχος:</b> το <code>session_config.json</code> έχει τον ίδιο κωδικό συνεδρίας και την ίδια πολιτική με κάθε γραμμή του <code>decisions.csv</code> (28 έλεγχοι από 27).</li>
+  <li>Οι συνεδρίες πριν από το Βήμα 8 δεν έχουν το αρχείο, οπότε ελέγχονται όπως πριν: 52 / 52 στις δύο συνεδρίες του Βήματος 7.</li>
+</ul>
+
+<h3>4.2 Δοκιμές</h3>
+<p><b>C# έξω από το Unity: 10 / 10.</b> Πηγή build, εξωτερικό αρχείο, χαλασμένο αρχείο (με τον λόγο), όλες οι ενότητες, τιμή από τον Inspector (παράθυρο 45 s), μοντέλο φορτωμένο και απόν, 5 παρεμβάσεις.</p>
+<p><b>Πιάνει τα λάθη ο έλεγχος;</b> Αντίγραφα της συνεδρίας <code>20261216_182822_6731</code> (Βήμα 7), με ένα <code>session_config.json</code> στο καθένα:</p>
+<table>
+  <tr><th>Αντίγραφο</th><th>Αναμενόμενο</th><th style="width:22%">Αποτέλεσμα</th></tr>
+  <tr><td>Σωστό αρχείο (<code>fixed_points</code>)</td><td>όλα σωστά, μαζί με τον έλεγχο ορίων</td><td><span class="tag ok">28 / 28</span></td></tr>
+  <tr><td>Λάθος πολιτική (<code>adaptive</code>)</td><td>λάθος στον έλεγχο πολιτικής</td><td><span class="tag ok">πιάστηκε</span></td></tr>
+  <tr><td>Λάθος κωδικός συνεδρίας</td><td>λάθος στον ίδιο έλεγχο</td><td><span class="tag ok">πιάστηκε</span></td></tr>
+  <tr><td>Παράθυρο επόμενης αλληλεπίδρασης 30 s</td><td>η αλληλεπίδραση στα 39,8 s είναι εκτός παραθύρου</td><td><span class="tag ok">πιάστηκε</span></td></tr>
+  <tr><td>Μέγιστο 0 αυτόματες</td><td>λάθος στο «το πολύ 0 αυτόματες»</td><td><span class="tag ok">πιάστηκε</span></td></tr>
+</table>
+<p><b>Στο Play</b> (συνεδρία <code>20261216_192405_3370</code>): το Console έγραψε «SessionConfigWriter: Ρυθμίσεις συνεδρίας στο …\session_config.json (πολιτική adaptive, από built_in)». Το αρχείο είχε όλες τις ενότητες, και το <code>check_logs.py</code> έδωσε <b>28 / 28</b>.</p>
+
+<h2 class="pb">5. Οθόνη debug (8γ)</h2>
+<p>Νέο component <code>DebugOverlay</code> σε ξεχωριστό αντικείμενο <code>ThesisDebug</code>, που το στήνει το μενού <b>Thesis → Δημιουργία οθόνης debug</b>. Είναι ένα ημιδιάφανο πάνελ 60 × 34 cm, 1 m μπροστά και 0,55 m δεξιά, στο ύψος των ματιών. Ακολουθεί το κεφάλι με τον ίδιο «τεμπέλικο» τρόπο με το πάνελ παρεμβάσεων του Βήματος 6.</p>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step8/debug_overlay_8c.png" style="width:100%">
+  <figcaption>Η οθόνη debug στο Play (συνεδρία <code>20261216_194238_5587</code>, XR Device Simulator). Πάνω δεξιά: t = 18,7 s, πολιτική <code>adaptive (built_in)</code>, τα χαρακτηριστικά, κατηγορία <code>continuous_movement</code>, απόφαση «ΚΑΜΙΑ · λόγος min_interval». Στο Quest η ανάλυση είναι πολύ μεγαλύτερη από το παράθυρο Game.</figcaption>
+</figure>
+
+<h3>5.1 Τι δείχνει</h3>
+<p>Ανανεώνεται σε <b>κάθε</b> αξιολόγηση (κάθε 1 s και σε κάθε «?»), και αμέσως μόλις εμφανιστεί, γίνει δεκτή ή κλείσει μια παρέμβαση. Δύο παραδείγματα από τη δοκιμή έξω από το Unity (χωρίς τα χρώματα):</p>
+<pre><code>{{OVERLAY_TEXT}}</code></pre>
+<table>
+  <tr><th style="width:30%">Γραμμή</th><th>Τι σημαίνει</th></tr>
+  <tr><td>t, <b>πολιτική</b> (πηγή)</td><td>Χρόνος συνεδρίας, ενεργή πολιτική και από πού ήρθαν οι ρυθμίσεις</td></tr>
+  <tr><td><b>Χαρακτηριστικά</b></td><td>Τα 6 χαρακτηριστικά του μοντέλου στο παράθυρο των 30 s, και αν το παράθυρο είναι έγκυρο</td></tr>
+  <tr><td><b>Κατηγορία</b></td><td>Η πρόβλεψη του δέντρου και πόσα s μένει ίδια (ο κανόνας σταθερότητας θέλει 5 s)</td></tr>
+  <tr><td>Περιοχή, έκθεμα, αλληλεπίδραση</td><td>Το πλαίσιο που βλέπουν οι κανόνες</td></tr>
+  <tr><td><b>Απόφαση, λόγος</b></td><td>Αυτόματη ή βοήθεια · πράσινο <b>ΕΜΦΑΝΙΣΗ</b> με τον κωδικό, ή γκρι <b>ΚΑΜΙΑ</b> · ο κανόνας που αποφάσισε</td></tr>
+  <tr><td>Ενεργή</td><td>Η παρέμβαση που φαίνεται (πρόταση ή περιεχόμενο μετά το «Ναι»), αυτόματες N / μέγιστο, χρόνος της τελευταίας</td></tr>
+</table>
+
+<h3>5.2 Πώς ανοίγει και τι επηρεάζει</h3>
+<ul>
+  <li><b>Από τις ρυθμίσεις:</b> <code>"debugMode": true</code> στο <code>timing_config.json</code>. Η οθόνη ανοίγει από την αρχή της συνεδρίας. Επειδή αλλάζει από το εξωτερικό αρχείο, δουλεύει και στο Quest χωρίς νέο build. Στο αρχείο του build είναι <code>false</code>. Ένα παλιό αρχείο χωρίς αυτό το πεδίο φορτώνει κανονικά, με την οθόνη κλειστή.</li>
+  <li><b>Με το πληκτρολόγιο:</b> F9 (στο laptop Fn+F9) ανοίγει και κλείνει την οθόνη οποιαδήποτε στιγμή.</li>
+  <li><b>Καταγραφή:</b> κάθε άνοιγμα και κλείσιμο γράφεται στο <code>events.csv</code> (<code>debug_on</code> / <code>debug_off</code>), ώστε να φαίνεται πότε ο επισκέπτης έβλεπε την οθόνη. Η ρύθμιση <code>debugMode</code> γράφεται και στο <code>session_config.json</code>.</li>
+  <li><b>Μόνο διαβάζει:</b> δεν αλλάζει καμία απόφαση. Δεν έχει collider, οπότε δεν κόβει τον έλεγχο ορατότητας του βλέμματος προς τους πίνακες (Βήμα 4) ούτε την ακτίνα των χειριστηρίων.</li>
+  <li><b>Κόστος:</b> όταν είναι κλειστή, δεν ξαναγράφει κείμενο. Όταν είναι ανοιχτή, η σύνθεση του κειμένου κοστίζει ~2,5 μs, μία φορά το δευτερόλεπτο.</li>
+</ul>
+
+<h3>5.3 Δοκιμές και μία διόρθωση</h3>
+<p><b>Έξω από το Unity: 19 / 19.</b></p>
+<table>
+  <tr><th>Σενάριο</th><th>Έλεγχοι</th></tr>
+  <tr><td>Ρυθμίσεις του build</td><td>κλειστή στην αρχή, χωρίς γεγονός · κλειστή δεν ξαναγράφει κείμενο · F9 ανοίγει και γράφει <code>debug_on</code> · σωστά t, πολιτική, 6 χαρακτηριστικά, κατηγορία, περιοχή, απόφαση και λόγος · 5 ανανεώσεις σε 5 s · F9 κλείνει και γράφει <code>debug_off</code></td></tr>
+  <tr><td>Εξωτερικό <code>fixed_points</code>, <code>debugMode</code></td><td>ανοιχτή από την αρχή · «Αναμονή» πριν από την πρώτη αξιολόγηση · OBS_GUERNICA ενεργή, αυτόματες 1 / 5 · «Ναι» → «περιεχόμενο» αμέσως · Κλείσιμο → «Ενεργή: -» · «?» → «(βοήθεια) ΕΜΦΑΝΙΣΗ HELP_GENERAL»</td></tr>
+  <tr><td>Χαλασμένο αρχείο</td><td>κλειστή · F9 δείχνει <code>on_demand (fallback)</code> και <code>policy_on_demand</code></td></tr>
+  <tr><td>Χωρίς σύνδεση, παλιό αρχείο</td><td>απενεργοποιείται με μήνυμα, χωρίς να σταματήσει το μουσείο · φόρτωση χωρίς <code>debugMode</code></td></tr>
+</table>
+<ul>
+  <li><b>Αναγνωσιμότητα:</b> στην πρώτη δοκιμή στο Play (<code>20261216_193215_7400</code>) το πάνελ ήταν 46 × 30 cm με γράμματα 11–15 mm. Το κείμενο δεν διαβαζόταν, γιατί η γραμματοσειρά μίκραινε για να χωρέσουν οι γραμμές και το δεξί χειριστήριο έκρυβε ένα κομμάτι. Μεγάλωσε σε 60 × 34 cm με γράμματα 16–20 mm και ανέβηκε στο ύψος των ματιών (εικόνα της ενότητας 5).</li>
+  <li><b>Σειρά γεγονότων:</b> όταν η οθόνη άνοιγε από τις ρυθμίσεις, το <code>debug_on</code> γραφόταν κάποιες φορές πριν από το <code>session_start</code>, γιατί τα δύο components ξεκινούν την ίδια στιγμή. Η οθόνη ξεκινά πλέον μετά τα υπόλοιπα (<code>[DefaultExecutionOrder(110)]</code>). Στη δοκιμή Β της ενότητας 6, που έγινε πριν από τη διόρθωση, φαίνεται ακόμα η παλιά σειρά.</li>
+</ul>
+
+<h2 class="pb">6. Οι τρεις λειτουργίες στο Play (8δ)</h2>
+<h3>6.1 Πρωτόκολλο</h3>
+<ul>
+  <li><b>Ίδιο build, ίδια διαδρομή:</b> Lobby → Room1 → στάση μπροστά στη Γκερνίκα, κοιτώντας την, ως τα ~80 s → «Ναι» και «Κλείσιμο» αν εμφανιστεί αυτόματη πρόταση → «?» → «Όχι» → Stop.</li>
+  <li><b>Αλλαγή μόνο του εξωτερικού αρχείου:</b> αντίγραφο του <code>timing_config.example.json</code> ως <code>timing_config.json</code>, με <code>"debugMode": true</code>. Ανάμεσα στις δοκιμές άλλαζε μόνο η γραμμή <code>"policy"</code>. Στο Unity δεν άλλαξε τίποτα. Στο τέλος το εξωτερικό αρχείο σβήστηκε.</li>
+</ul>
+
+<h3>6.2 Αποτελέσματα</h3>
+<table>
+  <tr><th style="width:18%"></th><th>Α <code>adaptive</code></th><th>Β <code>fixed_points</code></th><th>Γ <code>on_demand</code></th></tr>
+  <tr><td>Συνεδρία</td><td><code>20261216_201558_4239</code></td><td><code>20261216_201059_4818</code></td><td><code>20261216_202013_2852</code></td></tr>
+  <tr><td>Console</td><td colspan="3">«Ρυθμίσεις από εξωτερικό αρχείο … Πολιτική &lt;α / β / γ&gt; | … | debug: ναι» και «DebugOverlay: ανοιχτή (debugMode στις ρυθμίσεις)», χωρίς F9. Στην Α δοκιμάστηκε επιπλέον το F9 (κλείσιμο στα 3,3 s, άνοιγμα στα 14,2 s: <code>debug_off</code> / <code>debug_on</code>)</td></tr>
+  <tr><td>Αυτόματη παρέμβαση</td><td><b>OBS_GUERNICA στα 60,3 s</b>, γιατί το μοντέλο έβγαλε <code>prolonged_observation</code> για 18 s → χωρίς απάντηση σε 20,0 s</td><td><b>OBS_GUERNICA στα 60,3 s</b>, γιατί η Γκερνίκα είναι προκαθορισμένο σημείο → χωρίς απάντηση σε 20,0 s</td><td><b>Καμία</b>: 118 / 118 αυτόματες αξιολογήσεις με λόγο <code>policy_on_demand</code></td></tr>
+  <tr><td>Βοήθεια «?»</td><td>Ναι (1,4 s) → Κλείσιμο (1,2 s) · Όχι (1,3 s)</td><td>Ναι (1,3 s) → Κλείσιμο (1,0 s) · Όχι (2,5 s)</td><td>Ναι (1,4 s) → Κλείσιμο (1,1 s) · × (2,7 s) · Όχι (1,3 s)</td></tr>
+  <tr><td>Αξιολογήσεις</td><td>111 (109 + 2 βοήθεια)</td><td>105 (103 + 2)</td><td>121 (118 + 3)</td></tr>
+  <tr><td>Λόγοι</td><td><code>min_interval</code> 71, <code>intervention_active</code> 23, <code>features_invalid</code> 14, <code>help_request</code> 2, <code>rules_passed</code> 1</td><td><code>min_interval</code> 65, <code>intervention_active</code> 23, <code>features_invalid</code> 14, <code>help_request</code> 2, <code>rules_passed</code> 1</td><td><code>policy_on_demand</code> 118, <code>help_request</code> 3</td></tr>
+  <tr><td><code>check_logs.py</code></td><td><span class="tag ok">28 / 28</span></td><td><span class="tag ok">28 / 28</span></td><td><span class="tag ok">29 / 29</span></td></tr>
+</table>
+<p>Στις Α και Β <b>η ίδια παρέμβαση εμφανίστηκε την ίδια στιγμή, για διαφορετικό λόγο</b>. Αυτό φαίνεται στο <code>decisions.csv</code> γύρω από τα 60 s:</p>
+<pre><code>{{DEC3}}</code></pre>
+<ul>
+  <li><b>Α:</b> η κατηγορία ήταν <code>prolonged_observation</code> για 18 s. Η κατηγορία αυτή επιτρέπει παρατήρηση και σύγκριση, και το έκθεμα του πλαισίου είναι η Γκερνίκα. Η πρώτη αυτόματη επιτρέπεται στα 60 s, άρα τότε περνούν οι κανόνες.</li>
+  <li><b>Β:</b> η κατηγορία υπολογίζεται και γράφεται, αλλά <b>δεν χρησιμοποιείται</b>. Οι κανόνες πέρασαν επειδή ο επισκέπτης ήταν σε προκαθορισμένο σημείο (έκθεμα με παρέμβαση) πάνω από 3 s.</li>
+  <li><b>Γ:</b> ο πρώτος κανόνας (<code>policy_on_demand</code>) σταματά κάθε αυτόματη αξιολόγηση. Ο μηχανισμός συνεχίζει να υπολογίζει και να καταγράφει τα χαρακτηριστικά και την κατηγορία, οπότε τα δεδομένα των τριών λειτουργιών συγκρίνονται μεταξύ τους.</li>
+  <li><b>Μετά την εμφάνιση</b>, η ίδια αλυσίδα και στις δύο: <code>intervention_active</code> όσο περιμένει απάντηση, μετά <code>min_interval</code> (60 s από την τελευταία). Η <code>already_shown</code> δεν εμφανίστηκε, γιατί η συνεδρία τελείωσε πριν περάσουν άλλα 60 s.</li>
+</ul>
+
+<h3>6.3 Οι ρυθμίσεις που αποθηκεύτηκαν</h3>
+<p>Σύγκριση των τριών <code>session_config.json</code>, πεδίο προς πεδίο:</p>
+<pre><code>{{COMPARE}}</code></pre>
+<p>Από τα 45 πεδία διαφέρουν <b>μόνο</b> ο κωδικός, η ώρα έναρξης και η <b>πολιτική</b>. Αυτό αποδεικνύει ότι η αλλαγή λειτουργίας έγινε μόνο από το αρχείο: ίδια όρια, ίδια χαρακτηριστικά, ίδιο μοντέλο, ίδιος κώδικας.</p>
+
+<h3>6.4 Έλεγχος καταγραφής</h3>
+<pre><code>{{CHECK3}}</code></pre>
+<p>Ολόκληρη η έξοδος για τη Λειτουργία Γ, όπου ελέγχεται επιπλέον ότι δεν υπάρχει καμία αυτόματη παρέμβαση:</p>
+<pre><code>{{CHECK_G}}</code></pre>
+
+<h2>7. Απόδοση</h2>
+<table>
+  <tr><th>Μέτρηση</th><th class="num">Α</th><th class="num">Β</th><th class="num">Γ</th><th>Σχόλιο</th></tr>
+  <tr><td><code>BehaviorLogger</code>, ms ανά δείγμα (κάθε 0,2 s)</td><td class="num">0,195</td><td class="num">0,173</td><td class="num">0,196</td><td>Βήμα 2: 0,16 ms, Βήμα 5: 0,22–0,24 ms</td></tr>
+  <tr><td><code>DecisionLogger</code>, ms ανά αξιολόγηση (κάθε 1 s)</td><td class="num">0,106</td><td class="num">0,063</td><td class="num">0,064</td><td>Βήμα 7: 0,03–0,07 ms</td></tr>
+  <tr><td><code>DebugOverlay</code>, σύνθεση κειμένου</td><td colspan="3" class="num">~2,5 μs</td><td>Έξω από το Unity. Κλειστή: τίποτα</td></tr>
+  <tr><td><code>SessionConfigWriter</code></td><td colspan="3" class="num">μία φορά</td><td>Ένα αρχείο ~2,7 KB στην αρχή</td></tr>
+</table>
+<p>Η οθόνη debug ήταν ανοιχτή σε σχεδόν όλη τη διάρκεια των τριών δοκιμών (στην Α έκλεισε με F9 από 3,3 έως 14,2 s). Οι χρόνοι καταγραφής μένουν στο ίδιο επίπεδο με τα προηγούμενα βήματα.</p>
+
+<h2>8. Οδηγίες χρήσης</h2>
+<h3>8.1 Αλλαγή λειτουργίας ή ρυθμίσεων</h3>
+<ol>
+  <li>Στον φάκελο της εφαρμογής, αντίγραφο του <code>timing_config.example.json</code> με όνομα <code>timing_config.json</code>:
+    <ul>
+      <li>PC: <code>%USERPROFILE%\AppData\LocalLow\HO\VR MusePlore\</code></li>
+      <li>Quest: <code>Android/data/com.HO.VRMusePlore/files/</code> (ο φάκελος δημιουργείται στην πρώτη εκτέλεση)</li>
+    </ul>
+  </li>
+  <li>Αλλαγή του <code>"policy"</code> σε <code>"adaptive"</code>, <code>"fixed_points"</code> ή <code>"on_demand"</code>, και όποιας άλλης ρύθμισης χρειάζεται (π.χ. <code>"debugMode": true</code>).</li>
+  <li>Νέα εκκίνηση της εφαρμογής. Οι ρυθμίσεις διαβάζονται μία φορά, στην αρχή.</li>
+  <li>Για επιστροφή στο build: διαγραφή του <code>timing_config.json</code>.</li>
+</ol>
+<h3>8.2 Έλεγχος μιας συνεδρίας</h3>
+<pre><code>ML\.venv\Scripts\python ML\check_logs.py                 (η πιο πρόσφατη)
+ML\.venv\Scripts\python ML\check_logs.py &lt;session&gt; [...]</code></pre>
+<p>Οι ρυθμίσεις της συνεδρίας είναι στο <code>session_config.json</code> του φακέλου της.</p>
+
+<h2>9. Αρχεία που άλλαξαν (commit <code>26beb4c</code>)</h2>
+<table>
+  <tr><th style="width:38%">Αρχείο</th><th style="width:14%">Αλλαγή</th><th>Τι κάνει</th></tr>
+  <tr><td><code>Thesis/Scripts/SessionConfigWriter.cs</code></td><td>Νέο (175 γρ.)</td><td><code>session_config.json</code> σε κάθε συνεδρία</td></tr>
+  <tr><td><code>Thesis/Scripts/DebugOverlay.cs</code></td><td>Νέο (166 γρ.)</td><td>Οθόνη debug</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/DebugOverlayBuilder.cs</code></td><td>Νέο (79 γρ.)</td><td>Μενού «Δημιουργία οθόνης debug»</td></tr>
+  <tr><td><code>Thesis/Scripts/DecisionEngine.cs</code></td><td>Τροποποίηση</td><td>Εξωτερικό αρχείο, πηγή ρυθμίσεων, υπόδειγμα</td></tr>
+  <tr><td><code>Thesis/Scripts/TimingConfig.cs</code></td><td>Τροποποίηση</td><td><code>LoadText</code>, <code>debugMode</code></td></tr>
+  <tr><td><code>Thesis/Scripts/BehaviorClassifier.cs</code></td><td>+3 γρ.</td><td>Ιδιότητα <code>Model</code> (στοιχεία μοντέλου για το <code>session_config.json</code>)</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/InterventionUIBuilder.cs</code></td><td>3 λέξεις</td><td>Τρεις βοηθητικές μέθοδοι διαθέσιμες στο νέο μενού</td></tr>
+  <tr><td><code>Thesis/Data/timing_config.json</code></td><td>+1 γρ.</td><td><code>"debugMode": false</code></td></tr>
+  <tr><td><code>ML/check_logs.py</code></td><td>Τροποποίηση</td><td>Ρυθμίσεις από το <code>session_config.json</code>, έλεγχος πολιτικής</td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td><code>SessionConfigWriter</code> στο <code>ThesisSystems</code>, νέο αντικείμενο <code>ThesisDebug</code>. Κανένα αντικείμενο του μουσείου δεν άλλαξε</td></tr>
+  <tr><td><code>CLAUDE.md</code>, <code>Docs/Αναφορές/source/step8/</code></td><td>Τεκμηρίωση</td><td>Κατάσταση της Φάσης 8, εικόνα της οθόνης debug</td></tr>
+</table>
+
+<h2>10. Περιορισμοί και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Δεν δοκιμάστηκε στο Quest.</b> Η διαδρομή του εξωτερικού αρχείου (<code>Android/data/com.HO.VRMusePlore/files/</code>) προκύπτει από το <code>persistentDataPath</code> και το όνομα πακέτου του project. Η ανάγνωσή του, η οθόνη debug με τα γυαλιά και το F9 (που στο Quest δεν υπάρχει, άρα μόνο <code>debugMode</code>) θα ελεγχθούν στο Βήμα 9.</li>
+  <li><b>Οι ρυθμίσεις χαρακτηριστικών και καταγραφής αλλάζουν μόνο από τον Inspector.</b> Αποθηκεύονται με τη συνεδρία, αλλά για να αλλάξουν χρειάζεται νέο build. Δεν ζητούνται από την εκφώνηση. Η αλλαγή τους θα ακύρωνε το εκπαιδευμένο μοντέλο, γιατί αλλάζουν τα χαρακτηριστικά.</li>
+  <li><b>Οι ρυθμίσεις διαβάζονται μόνο στην αρχή.</b> Αλλαγή του αρχείου την ώρα της συνεδρίας δεν ισχύει. Αυτό είναι σκόπιμο: μία συνεδρία έχει μία πολιτική (ελέγχεται από το <code>check_logs.py</code>).</li>
+  <li><b>Αυτόματη πρόταση αμέσως μετά από αλληλεπίδραση.</b> Σε μία δοκιμή (<code>20261216_193215_7400</code>) η βοήθεια εμφανίστηκε 0,27 s μετά το κλείσιμο του πάνελ πληροφοριών. Είναι σωστό κατά την εκφώνηση, που ζητά αναστολή μόνο <b>όσο</b> υπάρχει αλληλεπίδραση. Μια πιθανή βελτίωση είναι μια ρύθμιση για αναμονή λίγων δευτερολέπτων μετά το κλείσιμο. Δεν έγινε.</li>
+  <li><b>Στις δοκιμές του 8δ δεν πατήθηκε «Ναι» στις αυτόματες προτάσεις</b> (έληξαν σε 20 s). Το «Ναι» σε αυτόματη πρόταση δοκιμάστηκε στο Βήμα 7 (Λειτουργία Β), και στις δοκιμές του 8δ δοκιμάστηκε στη βοήθεια.</li>
+  <li><b>Από προηγούμενα βήματα:</b> διόρθωση ετικέτας της δοκιμής αντοχής <code>20261201_134552_3863</code>, θέση της ταμπέλας του <code>exhibit_disintegration_memory</code> (προς τον Γ. Ράπτη), τηλεμεταφορά και διεπαφή στα γυαλιά, σύγκριση και <code>open_at_end</code> στο Play.</li>
+</ul>
+</div>
+
+<h2>11. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 9: Τεχνικός έλεγχος και αξιολόγηση λειτουργίας.</b> Πολλοί έλεγχοι υπάρχουν ήδη και θα ξανατρέξουν σε μία συγκεντρωτική δοκιμή, με αναμενόμενα και πραγματικά αποτελέσματα:</p>
+<ul>
+  <li><b>Συλλογή δεδομένων:</b> πληρότητα και συχνότητα των <code>samples.csv</code> / <code>events.csv</code>, γεγονότα περιοχών και εκθεμάτων.</li>
+  <li><b>Μηχανική μάθηση:</b> συμφωνία C# και Python (2225 / 2225), χρόνος πρόβλεψης, fallback (10 / 10), δείκτες ελέγχου (Βήμα 4).</li>
+  <li><b>Αποφάσεις:</b> εργαλείο κανόνων (64 / 64) και οι τρεις λειτουργίες στο Play, με τις περιπτώσεις που λείπουν (σύγκριση, <code>superseded</code>, <code>open_at_end</code>).</li>
+  <li><b>Καταγραφή:</b> <code>check_logs.py</code> σε όλες τις συνεδρίες.</li>
+  <li><b>Απόδοση:</b> χρόνοι ανά δείγμα, ανά αξιολόγηση και ανά πρόβλεψη, και FPS με και χωρίς τον μηχανισμό.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα Α: SessionConfigWriter.cs</h2>
+<pre><code>{{FILE:Assets/Thesis/Scripts/SessionConfigWriter.cs}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: DebugOverlay.cs και DebugOverlayBuilder.cs</h2>
+<pre><code>{{FILE:Assets/Thesis/Scripts/DebugOverlay.cs}}</code></pre>
+<pre><code>{{FILE:Assets/Thesis/Scripts/Editor/DebugOverlayBuilder.cs}}</code></pre>
+
+<h2 class="pb">Παράρτημα Γ: αλλαγές σε υπάρχοντα αρχεία (git diff 9b841b0 → 26beb4c)</h2>
+<pre><code>{{DIFF_CODE}}</code></pre>
+<pre><code>{{DIFF_CHECK}}</code></pre>
+
+<h2 class="pb">Παράρτημα Δ: session_config.json (Λειτουργία Α)</h2>
+<pre><code>{{SC_A}}</code></pre>
+
+</body>
+</html>
