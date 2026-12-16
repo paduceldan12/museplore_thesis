@@ -33,6 +33,10 @@ public class DecisionEngine : MonoBehaviour
     public event Action<InterventionData> InterventionAccepted;
     public event Action<InterventionData, string> InterventionClosed;
 
+    // Για την καταγραφή (Βήμα 7): κάθε αξιολόγηση, και όσες κατέληξαν σε «καμία παρέμβαση».
+    // (είσοδος των κανόνων, απόφαση, χαρακτηριστικά, true αν ήταν αίτηση βοήθειας)
+    public event Action<DecisionRules.Input, DecisionRules.Decision, FeatureVector, bool> Evaluated;
+
     private static readonly string[] Responses = { "accepted", "dismissed", "closed", "no_response", "superseded" };
     private static readonly CultureInfo inv = CultureInfo.InvariantCulture;
 
@@ -84,6 +88,9 @@ public class DecisionEngine : MonoBehaviour
         LastInput = input;
         LastDecision = d;
 
+        if (Evaluated != null)
+            Evaluated(input, d, f, false);
+
         if (d.show)
             Show(d, input);
         else if (d.reason != lastReason)
@@ -108,6 +115,9 @@ public class DecisionEngine : MonoBehaviour
         FeatureVector f = features.Current;
         DecisionRules.Input input = BuildInput(session.Elapsed, f.valid, f.areaId);
         DecisionRules.Decision d = Rules.RequestHelp(input);
+
+        if (Evaluated != null)
+            Evaluated(input, d, f, true);
 
         if (d.show)
             Show(d, input);

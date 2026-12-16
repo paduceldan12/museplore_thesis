@@ -140561,7 +140561,9 @@ MonoBehaviour:
   distance: 1
   height: -0.3
   side: 0
-  turnSpeed: 4
+  maxAngle: 35
+  maxDrift: 0.4
+  moveSpeed: 4
 --- !u!223 &987624376
 Canvas:
   m_ObjectHideFlags: 0
@@ -332479,7 +332481,9 @@ MonoBehaviour:
   distance: 1
   height: -0.4
   side: -0.4
-  turnSpeed: 4
+  maxAngle: 35
+  maxDrift: 0.4
+  moveSpeed: 4
 --- !u!223 &1946935210
 Canvas:
   m_ObjectHideFlags: 0
@@ -353488,6 +353492,7 @@ GameObject:
   - component: {fileID: 2099510469}
   - component: {fileID: 2099510470}
   - component: {fileID: 2099510471}
+  - component: {fileID: 2099510472}
   m_Layer: 0
   m_Name: ThesisSystems
   m_TagString: Untagged
@@ -353723,6 +353728,21 @@ MonoBehaviour:
   interaction: {fileID: 2099510464}
   proximity: {fileID: 2099510462}
   events: {fileID: 2099510463}
+--- !u!114 &2099510472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099510457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f02da6a6ecce034ea9405b5c798d923, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecisionLogger
+  session: {fileID: 2099510461}
+  engine: {fileID: 2099510471}
+  flushInterval: 2
 --- !u!1 &2101339625
 GameObject:
   m_ObjectHideFlags: 0
