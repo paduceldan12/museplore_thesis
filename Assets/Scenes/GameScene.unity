@@ -351243,6 +351243,7 @@ GameObject:
   - component: {fileID: 2099510468}
   - component: {fileID: 2099510469}
   - component: {fileID: 2099510470}
+  - component: {fileID: 2099510471}
   m_Layer: 0
   m_Name: ThesisSystems
   m_TagString: Untagged
@@ -351458,6 +351459,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BehaviorClassifier
   features: {fileID: 2099510468}
   modelFile: {fileID: 4900000, guid: 584f333d648adfc438e5978cb67f0e60, type: 3}
+--- !u!114 &2099510471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099510457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a008f72c382d47479ebec52fd6b96c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DecisionEngine
+  configFile: {fileID: 4900000, guid: 63241b1dfc6288f4da1ee0fbc2bd53c4, type: 3}
+  session: {fileID: 2099510461}
+  features: {fileID: 2099510468}
+  classifier: {fileID: 2099510470}
+  interventions: {fileID: 2099510458}
+  interaction: {fileID: 2099510464}
+  proximity: {fileID: 2099510462}
+  events: {fileID: 2099510463}
 --- !u!1 &2101339625
 GameObject:
   m_ObjectHideFlags: 0

@@ -71,6 +71,11 @@ public class InterventionDatabase : MonoBehaviour
         return result;
     }
 
+    public List<InterventionData> GetAll()
+    {
+        return new List<InterventionData>(all);
+    }
+
     public List<InterventionData> GetByType(string type)
     {
         List<InterventionData> result = new List<InterventionData>();

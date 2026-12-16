@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+
+// Μηχανισμός αποφάσεων (Βήμα 5). Κάθε φορά που υπολογίζονται χαρακτηριστικά (1 s), μαζεύει
+// την κατάσταση της σκηνής και ρωτά τους κανόνες (DecisionRules) αν θα δείξει παρέμβαση.
+// Το μοντέλο ΜΟΝΟ αναγνωρίζει την κατηγορία. Την απόφαση την παίρνει αυτό το script.
+[DefaultExecutionOrder(100)] // ξεκινά μετά το BehaviorClassifier: βλέπει την κατηγορία του ίδιου δευτερολέπτου
+public class DecisionEngine : MonoBehaviour
+{
+    [Header("Ρυθμίσεις")]
+    public TextAsset configFile;
+
+    [Header("Συνδέσεις")]
+    public SessionManager session;
+    public FeatureExtractor features;
+    public BehaviorClassifier classifier;
+    public InterventionDatabase interventions;
+    public InteractionWatcher interaction;
+    public ExhibitProximity proximity;
+    public EventLogger events;
+
+    public TimingConfig Config { get; private set; }
+    public DecisionRules Rules { get; private set; }
+    public DecisionRules.Input LastInput { get; private set; }
+    public DecisionRules.Decision LastDecision { get; private set; }
+    public string Policy { get { return Config.policy; } }
+
+    // Για τη διεπαφή (Βήμα 6): εμφάνιση (παρέμβαση, κατ' απαίτηση) και κλείσιμο (παρέμβαση, απόκριση).
+    public event Action<InterventionData, bool> InterventionShown;
+    public event Action<InterventionData, string> InterventionClosed;
+
+    private static readonly string[] Responses = { "accepted", "dismissed", "closed", "no_response", "superseded" };
+    private static readonly CultureInfo inv = CultureInfo.InvariantCulture;
+
+    private string lastCategory, lastArea, lastExhibit;
+    private float categorySince, areaSince, exhibitSince;
+    private string lastReason = "";
+
+    private void Awake()
+    {
+        Config = TimingConfig.Load(configFile, out string error);
+
+        if (Config != null)
+        {
+            Debug.Log("DecisionEngine: " + Config.Summary());
+        }
+        else
+        {
+            Debug.LogWarning("DecisionEngine: Οι ρυθμίσεις δεν φορτώθηκαν (" + error + "). " +
+                             "Χωρίς αυτόματες παρεμβάσεις, μόνο βοήθεια κατ' απαίτηση.");
+            Config = TimingConfig.OnDemandOnly();
+        }
+    }
+
+    private void Start()
+    {
+        if (session == null || features == null || classifier == null || interventions == null ||
+            interaction == null || proximity == null || events == null)
+        {
+            Debug.LogError("DecisionEngine: Συμπλήρωσε όλα τα πεδία στις Συνδέσεις.");
+            enabled = false;
+            return;
+        }
+
+        Rules = new DecisionRules(Config, interventions.GetAll());
+        features.FeaturesComputed += OnFeatures;
+    }
+
+    private void OnDestroy()
+    {
+        if (features != null)
+            features.FeaturesComputed -= OnFeatures;
+    }
+
+    // Κάθε 1 s: αυτόματη αξιολόγηση.
+    private void OnFeatures(FeatureVector f)
+    {
+        DecisionRules.Input input = BuildInput(f.t, f.valid, f.areaId);
+        DecisionRules.Decision d = Rules.Evaluate(input);
+        LastInput = input;
+        LastDecision = d;
+
+        if (d.show)
+            Show(d, input);
+        else if (d.reason != lastReason)
+            Debug.Log("Απόφαση: καμία παρέμβαση (" + d.reason + ", " + Describe(input) + ")");
+
+        lastReason = d.show ? "" : d.reason;
+    }
+
+    // Κουμπί βοήθειας (Βήμα 6). Δουλεύει σε κάθε πολιτική.
+    public void RequestHelp()
+    {
+        if (!enabled) return;
+
+        if (Rules.Active != null)
+            Respond("superseded");
+
+        FeatureVector f = features.Current;
+        DecisionRules.Input input = BuildInput(session.Elapsed, f.valid, f.areaId);
+        DecisionRules.Decision d = Rules.RequestHelp(input);
+
+        if (d.show)
+            Show(d, input);
+        else
+            Debug.Log("Βοήθεια: δεν βρέθηκε περιεχόμενο (" + d.reason + ")");
+    }
+
+    // Απόκριση του επισκέπτη (Βήμα 6) ή λήξη χρόνου.
+    public void Respond(string response)
+    {
+        if (!enabled || Rules.Active == null) return;
+
+        if (Array.IndexOf(Responses, response) < 0)
+        {
+            Debug.LogWarning("DecisionEngine: Άγνωστη απόκριση «" + response + "».");
+            return;
+        }
+
+        float responseTime = session.Elapsed - Rules.ActiveSince;
+        InterventionData x = Rules.Close(response);
+
+        events.Log("intervention_" + response, x.exhibitId, responseTime);
+        Debug.Log("Παρέμβαση " + x.id + ": " + response + " σε " + responseTime.ToString("F1", inv) + " s");
+
+        if (InterventionClosed != null)
+            InterventionClosed(x, response);
+    }
+
+    // Αν ο επισκέπτης δεν απαντήσει, η πρόταση κλείνει μόνη της (0 = ποτέ).
+    private void Update()
+    {
+        if (Rules == null || Rules.Active == null || Config.promptTimeoutSeconds <= 0f) return;
+
+        if (session.Elapsed - Rules.ActiveSince >= Config.promptTimeoutSeconds)
+            Respond("no_response");
+    }
+
+    private DecisionRules.Input BuildInput(float t, bool valid, string areaId)
+    {
+        string category = classifier.CurrentCategory;
+        string exhibit = ContextExhibit();
+
+        if (category != lastCategory) { lastCategory = category; categorySince = t; }
+        if (areaId != lastArea) { lastArea = areaId; areaSince = t; }
+        if (exhibit != lastExhibit) { lastExhibit = exhibit; exhibitSince = t; }
+
+        return new DecisionRules.Input
+        {
+            t = t,
+            valid = valid,
+            category = category,
+            categoryAge = t - categorySince,
+            areaId = areaId,
+            areaAge = t - areaSince,
+            exhibitId = exhibit,
+            exhibitAge = t - exhibitSince,
+            interacting = interaction.IsInteracting
+        };
+    }
+
+    // Το έκθεμα του πλαισίου: αυτό που κοιτάει, αλλιώς το πλησιέστερο αν είναι αρκετά κοντά.
+    private string ContextExhibit()
+    {
+        if (proximity.GazeExhibitId != "")
+            return proximity.GazeExhibitId;
+
+        if (proximity.NearestExhibitId != "" && proximity.NearestDistance >= 0f &&
+            proximity.NearestDistance <= Config.contextMaxDistance)
+            return proximity.NearestExhibitId;
+
+        return "";
+    }
+
+    private void Show(DecisionRules.Decision d, DecisionRules.Input input)
+    {
+        InterventionData x = d.intervention;
+        bool onDemand = Rules.ActiveOnDemand;
+
+        events.Log("intervention_shown", x.exhibitId);
+        Debug.Log("Παρέμβαση " + (onDemand ? "κατ' απαίτηση" : "αυτόματη") + ": " + x.id +
+                  " (" + d.reason + ", " + Describe(input) + ") «" + x.promptText + "»");
+
+        if (InterventionShown != null)
+            InterventionShown(x, onDemand);
+    }
+
+    private static string Describe(DecisionRules.Input i)
+    {
+        return "t=" + i.t.ToString("F1", inv) + ", " + i.category + " " + i.categoryAge.ToString("F0", inv) + " s, " +
+               (i.areaId == "" ? "-" : i.areaId) + ", " + (i.exhibitId == "" ? "-" : i.exhibitId);
+    }
+}
