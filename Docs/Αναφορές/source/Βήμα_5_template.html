@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 5</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+  img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  td.num, th.num { text-align: right; }
+  .cm td, .cm th { text-align: center; }
+  .cm td.diag { background: var(--ok-soft); font-weight: 600; }
+  .cm td.bad { background: var(--warn-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 5</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Μηχανισμός αποφάσεων για τον χρονισμό των παρεμβάσεων</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος:</b> 16/12/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 16/12/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>86229e1</code> (δεδομένα Βήματος 4) &nbsp;·&nbsp; <b>Commit Βήματος 5:</b> <code>522672b</code>
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Υλοποιήθηκε ο <b>μηχανισμός αποφάσεων</b>, ξεχωριστός από το μοντέλο μηχανικής μάθησης. Κάθε 1 s παίρνει την κατηγορία συμπεριφοράς του Βήματος 4, την περιοχή, το έκθεμα που αφορά ο επισκέπτης και την κατάσταση αλληλεπίδρασης, και αποφασίζει <b>αν</b> θα εμφανιστεί παρέμβαση και <b>ποια</b>. Κάθε απόφαση, και η «καμία παρέμβαση», συνοδεύεται από <b>κωδικό λόγου</b>. Υποστηρίζονται οι τρεις τρόποι της εκφώνησης: <b>προσαρμοστικός</b> (Α), <b>προκαθορισμένα σημεία</b> (Β) και <b>βοήθεια κατ' απαίτηση</b> (Γ). Όλες οι τιμές (διάστημα, μέγιστο, περιοχές, κατηγορίες και τύποι, επανάληψη, αναστολή) διαβάζονται από το <code>timing_config.json</code>, με έλεγχο κατά τη φόρτωση. Δύο δοκιμές στο Play (Λειτουργίες Α και Β) έδωσαν τις αναμενόμενες αποφάσεις, και το νέο εργαλείο <b>Thesis → Έλεγχος κανόνων αποφάσεων</b> περνά <b>55 / 55</b> ελέγχους με αναμενόμενο και πραγματικό αποτέλεσμα. Έτσι καλύπτεται το Βήμα 5 και, από το Βήμα 9, ο «Έλεγχος μηχανισμού αποφάσεων».</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<h3>1.1 Βήμα 5</h3>
+<table>
+  <tr><th style="width:38%">Ζητούμενο</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Μηχανισμός ξεχωριστός από το μοντέλο, που αξιολογεί περιοδικά αν θα εμφανιστεί παρέμβαση</td><td><code>DecisionRules</code> (κανόνες) και <code>DecisionEngine</code> (σύνδεση με τη σκηνή), αξιολόγηση κάθε 1 s. Το μοντέλο μόνο δίνει την κατηγορία</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Προσαρμοστικός τρόπος (με βάση την κατηγορία)</td><td>Λειτουργία Α, <code>policy = adaptive</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Παρεμβάσεις σε προκαθορισμένα σημεία</td><td>Λειτουργία Β, <code>policy = fixed_points</code>, χωρίς το μοντέλο</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Βοήθεια κατ' απαίτηση</td><td>Λειτουργία Γ, <code>policy = on_demand</code>. Η βοήθεια (<code>RequestHelp</code>) λειτουργεί σε <b>κάθε</b> λειτουργία</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Ελάχιστο διάστημα μεταξύ αυτόματων παρεμβάσεων</td><td><code>minSecondsBetweenAuto</code>, λόγος <code>min_interval</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Μέγιστος αριθμός ανά επίσκεψη</td><td><code>maxAutoPerVisit</code>, λόγος <code>max_reached</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Ποιες κατηγορίες επιτρέπουν ποιους τύπους</td><td><code>categoryRules</code>, λόγος <code>category_no_types</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Επιτρεπτές περιοχές</td><td><code>allowedAreas</code>, λόγος <code>area_not_allowed</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Όχι επανάληψη της ίδιας παρέμβασης</td><td><code>noRepeat</code>, λόγος <code>already_shown</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Αναστολή όσο υπάρχει ενεργή αλληλεπίδραση</td><td><code>suspendWhileInteracting</code>, λόγος <code>interacting</code> (ανοιχτό πάνελ πληροφοριών)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Δυνατότητα απόφασης «καμία παρέμβαση»</td><td>Κάθε αξιολόγηση επιστρέφει <code>show</code> και <code>reason</code> (14 διαφορετικοί λόγοι για «καμία παρέμβαση»)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χωρίς τιμές καρφωμένες στον κώδικα</td><td><code>Assets/Thesis/Data/timing_config.json</code>, έλεγχος κατά τη φόρτωση</td><td><span class="tag ok">Έγινε</span></td></tr>
+</table>
+<h3>1.2 Βήμα 9: Έλεγχος μηχανισμού αποφάσεων</h3>
+<table>
+  <tr><th style="width:38%">Ζητούμενο</th><th>Αποτέλεσμα</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Έλεγχος όλων των κανόνων με σενάρια, αναμενόμενα και πραγματικά αποτελέσματα</td><td>Εργαλείο <code>DecisionRulesCheck</code>: 55 / 55, ενότητα 7</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Χωρίς αυτόματες παρεμβάσεις που εξαρτώνται από το μοντέλο, αν αυτό αποτύχει</td><td>Κατηγορία <code>unknown</code> → <code>no_category</code> στη Λειτουργία Α. Οι Β και Γ συνεχίζουν (έλεγχοι Γ6, ΣΤ3)</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<div class="box info">
+  <p><b>Από επόμενα βήματα, νωρίτερα.</b> Για να λειτουργήσει ο κανόνας «μία παρέμβαση τη φορά», ο μηχανισμός πρέπει να ξέρει πότε <b>κλείνει</b> μια πρόταση. Γι' αυτό υλοποιήθηκαν ήδη τα εξής, που τυπικά ανήκουν σε επόμενα βήματα:</p>
+  <ul>
+    <li><b>Β6:</b> οι αποκρίσεις (<code>accepted</code>, <code>dismissed</code>, <code>closed</code>) ως μέθοδος <code>Respond</code>, και τα γεγονότα για τη διεπαφή. Τα κουμπιά θα γίνουν στο Βήμα 6.</li>
+    <li><b>Β7:</b> λήξη της πρότασης χωρίς απόκριση (<code>no_response</code>) και καταγραφή εμφάνισης και απόκρισης στο <code>events.csv</code>. Η αναλυτική καταγραφή <b>κάθε</b> αξιολόγησης θα γίνει στο Βήμα 7.</li>
+    <li><b>Β8:</b> επιλογή πολιτικής (Α/Β/Γ) από το αρχείο ρυθμίσεων, για τις δοκιμές. Η αλλαγή στο Quest χωρίς build και η αποθήκευση με τη συνεδρία θα γίνουν στο Βήμα 8.</li>
+  </ul>
+</div>
+
+<h2>2. Αρχιτεκτονική</h2>
+<div class="flow">Βήμα 3: FeatureExtractor ──(FeaturesComputed, κάθε 1 s)──┬──► Βήμα 4: BehaviorClassifier ──► CurrentCategory
+                                                          │                                        │
+                                                          └──► DecisionEngine ◄─────────────────────┘
+   timing_config.json ──► TimingConfig ──┐                     │  μαζεύει: κατηγορία (+ πόσα s σταθερή), περιοχή,
+   interventions.json ──► InterventionDatabase ──┐              │  έκθεμα του πλαισίου, ανοιχτό πάνελ
+                                         ▼      ▼              ▼
+                                    DecisionRules.Evaluate(Input) ──► Decision { show, reason, intervention }
+                                                                              │
+                          events.csv ◄── intervention_shown / intervention_&lt;απόκριση&gt;
+                          Βήμα 6 (διεπαφή) ◄── InterventionShown / InterventionClosed
+                          Βήμα 6 (κουμπιά) ──► RequestHelp() / Respond(...)</div>
+<ul>
+  <li><b>Διαχωρισμός:</b> το μοντέλο <b>μόνο αναγνωρίζει</b> την κατηγορία. Την απόφαση την παίρνει ο μηχανισμός, όπως ζητά η εκφώνηση.</li>
+  <li><b>Δύο επίπεδα:</b> το <code>DecisionRules</code> είναι απλή κλάση C# που δεν διαβάζει τη σκηνή. Παίρνει όλη την κατάσταση σε ένα <code>Input</code> και επιστρέφει ένα <code>Decision</code>. Έτσι οι κανόνες ελέγχονται και χωρίς Play (ενότητα 7). Το <code>DecisionEngine</code> (component στο <code>ThesisSystems</code>) συλλέγει την κατάσταση από τη σκηνή, καλεί τους κανόνες, γράφει στο Console και στο <code>events.csv</code>, και ειδοποιεί τη διεπαφή.</li>
+  <li><b>Σειρά εκτέλεσης:</b> ο ταξινομητής και ο μηχανισμός «ακούνε» το ίδιο γεγονός. Με <code>[DefaultExecutionOrder(100)]</code> ο μηχανισμός εγγράφεται <b>μετά</b> τον ταξινομητή, άρα βλέπει την κατηγορία <b>του ίδιου</b> δευτερολέπτου και όχι του προηγούμενου.</li>
+  <li><b>Χωρίς αλλαγές στο μουσείο:</b> ο μηχανισμός μόνο διαβάζει κατάσταση από τα components των Βημάτων 2–4.</li>
+</ul>
+<p>Το Βήμα 5 έγινε σε τρεις φάσεις: <b>5α</b> αρχείο ρυθμίσεων και φόρτωση · <b>5β</b> κανόνες και σύνδεση με τη σκηνή · <b>5γ</b> εργαλείο ελέγχου των κανόνων.</p>
+
+<h2>3. Ρυθμίσεις (5α)</h2>
+<h3>3.1 Το αρχείο <code>timing_config.json</code></h3>
+<table>
+  <tr><th style="width:28%">Πεδίο</th><th style="width:12%">Τιμή</th><th>Σημασία</th></tr>
+  <tr><td><code>policy</code></td><td><code>adaptive</code></td><td>Λειτουργία: <code>adaptive</code> (Α), <code>fixed_points</code> (Β), <code>on_demand</code> (Γ)</td></tr>
+  <tr><td><code>minSecondsBetweenAuto</code></td><td>60</td><td>Ελάχιστα δευτερόλεπτα ανάμεσα σε δύο αυτόματες παρεμβάσεις. Μετρά και από την αρχή της επίσκεψης</td></tr>
+  <tr><td><code>maxAutoPerVisit</code></td><td>5</td><td>Μέγιστες αυτόματες παρεμβάσεις ανά επίσκεψη</td></tr>
+  <tr><td><code>noRepeat</code></td><td>true</td><td>Η ίδια παρέμβαση δεν εμφανίζεται δεύτερη φορά</td></tr>
+  <tr><td><code>suspendWhileInteracting</code></td><td>true</td><td>Καμία αυτόματη παρέμβαση όσο είναι ανοιχτό το πάνελ πληροφοριών</td></tr>
+  <tr><td><code>categoryMinSeconds</code></td><td>5</td><td>Η κατηγορία πρέπει να μείνει ίδια τόσα δευτερόλεπτα (Λειτουργία Α). <i>Προσθήκη πέρα από την εκφώνηση:</i> αποφεύγει αντίδραση σε στιγμιαία αλλαγή της πρόβλεψης</td></tr>
+  <tr><td><code>fixedPointDwellSeconds</code></td><td>3</td><td>Λειτουργία Β: χρόνος στο έκθεμα ή στην περιοχή για να «ενεργοποιηθεί» το σημείο</td></tr>
+  <tr><td><code>contextMaxDistance</code></td><td>4</td><td>Μέγιστη απόσταση (m) για να θεωρηθεί το πλησιέστερο έκθεμα «τρέχον», αν ο επισκέπτης δεν κοιτάει πίνακα. Ίδια με το όριο «κοντά σε έκθεμα» του Βήματος 3</td></tr>
+  <tr><td><code>promptTimeoutSeconds</code></td><td>20</td><td>Η πρόταση κλείνει χωρίς απόκριση μετά από τόσα δευτερόλεπτα (0 = ποτέ)</td></tr>
+  <tr><td><code>allowedAreas</code></td><td>12 περιοχές</td><td>Περιοχές όπου επιτρέπονται αυτόματες παρεμβάσεις</td></tr>
+  <tr><td><code>categoryRules</code></td><td>4 κανόνες</td><td><code>continuous_movement</code> → κανένας τύπος (ο επισκέπτης κινείται, δεν διακόπτεται) · <code>prolonged_observation</code> → <code>observation</code>, <code>comparison</code> · <code>repeated_movement</code> → <code>help_offer</code> · <code>limited_activity</code> → <code>help_offer</code></td></tr>
+</table>
+
+<h3>3.2 Έλεγχος κατά τη φόρτωση και ασφαλείς ρυθμίσεις</h3>
+<p>Το <code>TimingConfig.Load</code> διαβάζει το αρχείο και ελέγχει: γνωστή πολιτική, καμία αρνητική τιμή, θετικό <code>contextMaxDistance</code>, μη κενές περιοχές, γνωστές κατηγορίες και γνωστούς τύπους σε κάθε κανόνα. Αν κάτι αποτύχει, γράφεται κίτρινη προειδοποίηση με την αιτία, και ο μηχανισμός παίρνει τις <b>ασφαλείς ρυθμίσεις</b> <code>OnDemandOnly()</code>: πολιτική Γ, καμία περιοχή, κανένας κανόνας. Δηλαδή καμία αυτόματη παρέμβαση με άγνωστες ρυθμίσεις, αλλά η βοήθεια κατ' απαίτηση λειτουργεί πάντα. Δεν μπαίνει κανένας αριθμός στον κώδικα.</p>
+<table>
+  <tr><th style="width:30%">Δοκιμή στο Play</th><th style="width:30%">Αναμενόμενο</th><th>Πραγματικό</th><th style="width:7%"></th></tr>
+  <tr><td>Κανονικό αρχείο</td><td>Λευκό μήνυμα με τη σύνοψη των ρυθμίσεων</td><td>«DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | … | 12 περιοχές, 4 κανόνες κατηγοριών»</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Τυπογραφικό λάθος <code>"adaptiv"</code></td><td>Κίτρινη προειδοποίηση, μόνο βοήθεια</td><td>«Οι ρυθμίσεις δεν φορτώθηκαν (άγνωστη πολιτική «adaptiv»). Χωρίς αυτόματες παρεμβάσεις, μόνο βοήθεια κατ' απαίτηση.»</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step5/console_5a_ok.png" style="width:100%">
+  <figcaption>Εικόνα 1. Φόρτωση των ρυθμίσεων στο Play (συνεδρία 20261216_141505_9324).</figcaption>
+</figure>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step5/console_5a_error.png" style="width:100%">
+  <figcaption>Εικόνα 2. Λάθος πολιτική στο αρχείο: κίτρινη προειδοποίηση, χωρίς σφάλμα (συνεδρία 20261216_141759_7332).</figcaption>
+</figure>
+
+<h2>4. Κανόνες απόφασης (5β)</h2>
+<h3>4.1 Είσοδος και έξοδος</h3>
+<table>
+  <tr><th style="width:28%">Πεδίο του <code>Input</code></th><th>Προέλευση</th></tr>
+  <tr><td><code>t</code>, <code>valid</code></td><td>Χρόνος συνεδρίας και εγκυρότητα του παραθύρου 30 s (Βήμα 3: αρκετά δεδομένα, χωρίς απώλεια tracking)</td></tr>
+  <tr><td><code>category</code>, <code>categoryAge</code></td><td><code>BehaviorClassifier.CurrentCategory</code> και πόσα δευτερόλεπτα μένει ίδια</td></tr>
+  <tr><td><code>areaId</code>, <code>areaAge</code></td><td>Περιοχή του τελευταίου δείγματος (Βήμα 2) και πόσα δευτερόλεπτα είναι εκεί</td></tr>
+  <tr><td><code>exhibitId</code>, <code>exhibitAge</code></td><td><b>Έκθεμα του πλαισίου:</b> ο πίνακας που κοιτάει ο επισκέπτης (βλέμμα του Βήματος 4), αλλιώς το πλησιέστερο έκθεμα αν απέχει ≤ <code>contextMaxDistance</code>. Και πόσα δευτερόλεπτα είναι το ίδιο</td></tr>
+  <tr><td><code>interacting</code></td><td><code>InteractionWatcher.IsInteracting</code> (ανοιχτό πάνελ πληροφοριών)</td></tr>
+</table>
+<p>Η έξοδος (<code>Decision</code>) έχει <code>show</code> (ναι/όχι), <code>reason</code> (κωδικός λόγου) και <code>intervention</code> (η παρέμβαση, μόνο όταν <code>show</code>).</p>
+
+<h3>4.2 Σειρά των κανόνων</h3>
+<p>Οι κανόνες εξετάζονται με σταθερή σειρά. Ο <b>πρώτος</b> που αποτυγχάνει δίνει τον λόγο της απόφασης «καμία παρέμβαση». Πρώτα οι γενικοί και φθηνοί κανόνες, μετά οι κανόνες της λειτουργίας, στο τέλος η επιλογή περιεχομένου.</p>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:45%">Κανόνας</th><th style="width:22%">Λόγος</th><th>Λειτουργία</th></tr>
+  <tr><td>1</td><td>Η λειτουργία Γ δεν δείχνει ποτέ αυτόματες παρεμβάσεις</td><td><code>policy_on_demand</code></td><td>Γ</td></tr>
+  <tr><td>2</td><td>Το παράθυρο δεν έχει αρκετά δεδομένα</td><td><code>features_invalid</code></td><td>Α, Β</td></tr>
+  <tr><td>3</td><td>Φαίνεται ήδη παρέμβαση (ποτέ δύο μαζί)</td><td><code>intervention_active</code></td><td>Α, Β</td></tr>
+  <tr><td>4</td><td>Ανοιχτό πάνελ πληροφοριών (αν <code>suspendWhileInteracting</code>)</td><td><code>interacting</code></td><td>Α, Β</td></tr>
+  <tr><td>5</td><td>Έφτασε το μέγιστο ανά επίσκεψη</td><td><code>max_reached</code></td><td>Α, Β</td></tr>
+  <tr><td>6</td><td>Δεν πέρασε το ελάχιστο διάστημα από την τελευταία αυτόματη (ή από την αρχή)</td><td><code>min_interval</code></td><td>Α, Β</td></tr>
+  <tr><td>7</td><td>Η περιοχή δεν είναι στις επιτρεπτές</td><td><code>area_not_allowed</code></td><td>Α, Β</td></tr>
+  <tr><td>8</td><td>Άγνωστη κατηγορία (το μοντέλο απέτυχε ή δεν έχει αποτέλεσμα)</td><td><code>no_category</code></td><td>Α</td></tr>
+  <tr><td>9</td><td>Η κατηγορία δεν έμεινε σταθερή <code>categoryMinSeconds</code></td><td><code>category_unstable</code></td><td>Α</td></tr>
+  <tr><td>10</td><td>Η κατηγορία δεν επιτρέπει κανέναν τύπο</td><td><code>category_no_types</code></td><td>Α</td></tr>
+  <tr><td>11</td><td>Καμία παρέμβαση των επιτρεπτών τύπων για το έκθεμα, την περιοχή ή γενική</td><td><code>no_candidate</code></td><td>Α</td></tr>
+  <tr><td>8′</td><td>Ο επισκέπτης δεν είναι σε προκαθορισμένο σημείο (έκθεμα ή περιοχή με παρέμβαση)</td><td><code>no_fixed_point</code></td><td>Β</td></tr>
+  <tr><td>9′</td><td>Δεν έμεινε <code>fixedPointDwellSeconds</code> στο σημείο</td><td><code>dwell_short</code></td><td>Β</td></tr>
+  <tr><td>12</td><td>Όλες οι υποψήφιες εμφανίστηκαν ήδη (με <code>noRepeat</code>) ή απορρίφθηκαν</td><td><code>already_shown</code></td><td>Α, Β</td></tr>
+  <tr><td>✔</td><td>Πέρασαν όλοι οι κανόνες: η παρέμβαση εμφανίζεται</td><td><code>rules_passed</code></td><td>Α, Β</td></tr>
+</table>
+<p>Η βοήθεια κατ' απαίτηση έχει δύο δικούς της λόγους: <code>help_request</code> (εμφανίζεται) και <code>no_help_content</code> (δεν υπάρχει περιεχόμενο βοήθειας).</p>
+
+<h3>4.3 Επιλογή περιεχομένου</h3>
+<ul>
+  <li><b>Λειτουργία Α:</b> από τον κατάλογο του Βήματος 1, οι παρεμβάσεις των τύπων που επιτρέπει η κατηγορία, με σειρά προτεραιότητας: πρώτα του <b>εκθέματος</b> του πλαισίου, μετά της <b>περιοχής</b>, μετά οι <b>γενικές</b> (χωρίς έκθεμα και περιοχή, π.χ. <code>HELP_GENERAL</code>).</li>
+  <li><b>Λειτουργία Β:</b> μόνο παρεμβάσεις δεμένες με το τρέχον έκθεμα ή την τρέχουσα περιοχή, όποιος κι αν είναι ο τύπος. Οι γενικές δεν είναι «σημεία». Το μοντέλο δεν χρησιμοποιείται.</li>
+  <li><b>Βοήθεια κατ' απαίτηση:</b> παρεμβάσεις τύπου <code>help_offer</code>, με την ίδια προτεραιότητα. Δεν ελέγχει πολιτική, διάστημα, μέγιστο ή επανάληψη, γιατί τη ζήτησε ο ίδιος ο επισκέπτης, και δεν μετρά στις αυτόματες. Αν φαίνεται ήδη μια πρόταση, αυτή κλείνει ως <code>superseded</code>.</li>
+</ul>
+
+<h3>4.4 Αποκρίσεις και κλείσιμο</h3>
+<table>
+  <tr><th style="width:20%">Απόκριση</th><th>Πότε</th><th style="width:36%">Επίδραση</th></tr>
+  <tr><td><code>accepted</code></td><td>«Ναι, δείξε μου» (Βήμα 6)</td><td>Κλείνει την πρόταση</td></tr>
+  <tr><td><code>dismissed</code></td><td>«Όχι, ευχαριστώ» (Βήμα 6)</td><td>Κλείνει την πρόταση και η παρέμβαση <b>δεν ξαναπροτείνεται ποτέ</b></td></tr>
+  <tr><td><code>closed</code></td><td>Κουμπί κλεισίματος (Βήμα 6)</td><td>Κλείνει την πρόταση</td></tr>
+  <tr><td><code>no_response</code></td><td>Πέρασαν <code>promptTimeoutSeconds</code> χωρίς απόκριση</td><td>Κλείνει αυτόματα</td></tr>
+  <tr><td><code>superseded</code></td><td>Ζητήθηκε βοήθεια ενώ φαινόταν άλλη πρόταση</td><td>Κλείνει την πρόταση πριν εμφανιστεί η βοήθεια</td></tr>
+</table>
+<p>Στο <code>events.csv</code> γράφονται <code>intervention_shown</code> (με το έκθεμα της παρέμβασης) και <code>intervention_&lt;απόκριση&gt;</code> με τιμή τον <b>χρόνο απόκρισης</b> σε δευτερόλεπτα. Το <code>intervention_shown</code> είναι το γεγονός που περίμενε από το Βήμα 3 ο <code>FeatureExtractor</code>, οπότε το χαρακτηριστικό <code>time_since_intervention</code> μετρά πλέον από την τελευταία παρέμβαση.</p>
+
+<div class="box warn">
+  <p><b>Επιλογές σχεδίασης που δεν ορίζει η εκφώνηση:</b></p>
+  <ul>
+    <li>Η πρώτη αυτόματη παρέμβαση έρχεται τουλάχιστον <code>minSecondsBetweenAuto</code> μετά την αρχή της επίσκεψης (ίδιο σημείο εκκίνησης με το <code>time_since_intervention</code>).</li>
+    <li>Η απόρριψη αποκλείει οριστικά την παρέμβαση, ακόμα και με <code>noRepeat = false</code>. Έτσι «η απόρριψη ενημερώνει τον μηχανισμό».</li>
+    <li>Η βοήθεια κατ' απαίτηση σημειώνεται ως «εμφανίστηκε», ώστε να μην προταθεί αμέσως μετά η ίδια αυτόματα.</li>
+    <li>Το <code>accepted</code> κλείνει την πρόταση. Αν στο Βήμα 6 το περιεχόμενο πρέπει να μπλοκάρει νέες παρεμβάσεις όσο διαβάζεται, θα προστεθεί εκεί.</li>
+    <li>Στο Console γράφεται μήνυμα μόνο όταν <b>αλλάζει</b> ο λόγος, για να μη γεμίζει κάθε δευτερόλεπτο.</li>
+  </ul>
+</div>
+
+<h2>5. Σύνδεση με τη σκηνή</h2>
+<p>Το component <code>DecisionEngine</code> μπήκε στο <code>ThesisSystems</code>. Πεδία:</p>
+<table>
+  <tr><th style="width:24%">Πεδίο</th><th>Σύνδεση και χρήση</th></tr>
+  <tr><td>Config File</td><td><code>timing_config.json</code></td></tr>
+  <tr><td>Session</td><td><code>SessionManager</code>: χρόνος για την απόκριση και τη λήξη</td></tr>
+  <tr><td>Features</td><td><code>FeatureExtractor</code>: αξιολόγηση σε κάθε <code>FeaturesComputed</code>, εγκυρότητα, περιοχή</td></tr>
+  <tr><td>Classifier</td><td><code>BehaviorClassifier</code>: κατηγορία</td></tr>
+  <tr><td>Interventions</td><td><code>InterventionDatabase</code>: κατάλογος (νέα μέθοδος <code>GetAll()</code>)</td></tr>
+  <tr><td>Interaction</td><td><code>InteractionWatcher</code>: ανοιχτό πάνελ</td></tr>
+  <tr><td>Proximity</td><td><code>ExhibitProximity</code>: βλέμμα προς πίνακα, πλησιέστερο έκθεμα και απόσταση</td></tr>
+  <tr><td>Events</td><td><code>EventLogger</code>: γεγονότα εμφάνισης και απόκρισης</td></tr>
+</table>
+<p>Αν λείπει κάποια σύνδεση, γράφεται κόκκινο σφάλμα και το component απενεργοποιείται. Το μουσείο συνεχίζει κανονικά. Για το Βήμα 6 υπάρχουν ήδη: <code>RequestHelp()</code>, <code>Respond(…)</code>, τα γεγονότα <code>InterventionShown</code> / <code>InterventionClosed</code>, και τα <code>LastInput</code> / <code>LastDecision</code> για την καταγραφή (Β7) και το debug overlay (Β8).</p>
+
+<h2>6. Δοκιμές στο Play</h2>
+<p>Simulator στο PC. Οι γραμμές του Console παρακάτω είναι αυτούσιες από το log του Unity, και τα αποσπάσματα του <code>events.csv</code> από τα αρχεία των συνεδριών.</p>
+
+<h3>6.1 Δοκιμή 1: Λειτουργία Α (συνεδρία 20261216_144832_6947)</h3>
+<p>Σενάριο: αναμονή στο Lobby, περπάτημα προς το Room1, παρατήρηση της Γκερνίκας, άνοιγμα του πάνελ της.</p>
+<table>
+  <tr><th style="width:9%">t (s)</th><th>Τι συνέβη</th><th style="width:24%">Απόφαση / λόγος</th><th style="width:7%"></th></tr>
+  <tr><td>1,0</td><td>Αρχή, λίγα δεδομένα στο παράθυρο</td><td><code>features_invalid</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>15,6</td><td>Κατηγορία <code>limited_activity</code>, αλλά πριν τα 60 s</td><td><code>min_interval</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>39,8–65,6</td><td>Το Game έχασε την εστίαση (<code>tracking_lost</code>), το παράθυρο έγινε άκυρο, η κατηγορία <code>unknown</code></td><td><code>features_invalid</code> (t = 55,0)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>81,7</td><td>Αρχή περπατήματος, νέα κατηγορία <code>continuous_movement</code></td><td><code>category_unstable</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>86,9</td><td>Συνεχής μετακίνηση σταθερή 5 s</td><td><code>category_no_types</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>93,0</td><td>Είσοδος στο Room1, κοντά στη Γκερνίκα, κατηγορία <code>repeated_movement</code></td><td><code>category_unstable</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>98,1</b></td><td>Κατηγορία σταθερή 5 s, επιτρέπει <code>help_offer</code>, δεν υπάρχει βοήθεια για τη Γκερνίκα ή το Room1, άρα η γενική</td><td><b>HELP_GENERAL</b> (<code>rules_passed</code>)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>99,1</td><td>Η πρόταση φαίνεται ακόμα</td><td><code>intervention_active</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>118,1</b></td><td>20 s χωρίς απόκριση</td><td><b>no_response</b> σε 20,0 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>118,4</td><td>Μόλις 20 s από την προηγούμενη αυτόματη</td><td><code>min_interval</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>122,5</td><td>Άνοιγμα του πάνελ της Γκερνίκας (t = 121,6)</td><td><code>interacting</code></td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<pre><code>{{CONSOLE_A}}</code></pre>
+<pre><code>{{EVENTS_A}}</code></pre>
+<p><b>Παρατηρήσεις.</b></p>
+<ul>
+  <li>Το <code>OBS_GUERNICA</code> δεν εμφανίστηκε, <b>σωστά</b>: η θέση είχε ήδη δοθεί στο <code>HELP_GENERAL</code> στο t = 98,1, η επόμενη αυτόματη επιτρεπόταν μετά το t ≈ 158, και από το t = 121,6 το πάνελ ήταν ανοιχτό μέχρι το τέλος.</li>
+  <li>Η κατηγορία <code>repeated_movement</code> καθώς ο επισκέπτης έμπαινε στο Room1 είναι το γνωστό λάθος του μοντέλου (Βήμα 4, ενότητα 6.2): με τη σταθερή ταχύτητα ~1,00 m/s του simulator, η συνεχής μετακίνηση μοιάζει με επαναλαμβανόμενη. Ο μηχανισμός ακολούθησε σωστά την κατηγορία που πήρε.</li>
+  <li>Η απώλεια εστίασης στο t = 39,8–65,6 έδειξε στην πράξη ότι με άκυρα δεδομένα δεν γίνεται αυτόματη παρέμβαση.</li>
+  <li><code>time_since_intervention</code>: στη γραμμή t = 171,423 του <code>features.csv</code> η τιμή είναι 73,32 = 171,423 − 98,103, δηλαδή μετρά από την εμφάνιση της παρέμβασης.</li>
+</ul>
+
+<h3>6.2 Δοκιμή 2: Λειτουργία Β (συνεδρία 20261216_145535_6149)</h3>
+<p>Σενάριο: ίδιο αρχείο ρυθμίσεων με <code>policy = fixed_points</code>. Μετάβαση στη Γκερνίκα (Room1) και παρατήρηση, χωρίς άνοιγμα πάνελ.</p>
+<table>
+  <tr><th style="width:9%">t (s)</th><th>Τι συνέβη</th><th style="width:24%">Απόφαση / λόγος</th><th style="width:7%"></th></tr>
+  <tr><td>1,0</td><td>Αρχή</td><td><code>features_invalid</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>15,5</td><td>Πριν τα 60 s</td><td><code>min_interval</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>60,2</b></td><td>Πέρασε το ελάχιστο διάστημα, ο επισκέπτης είναι στη Γκερνίκα πάνω από 3 s. Τον λόγο τον δίνει το σημείο, όχι η κατηγορία</td><td><b>OBS_GUERNICA</b> (<code>rules_passed</code>)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>61,2</td><td>Η πρόταση φαίνεται ακόμα</td><td><code>intervention_active</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>80,2</b></td><td>20 s χωρίς απόκριση</td><td><b>no_response</b> σε 20,0 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>80,5</td><td>Η επόμενη επιτρέπεται μετά το t = 120</td><td><code>min_interval</code></td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<pre><code>{{CONSOLE_B}}</code></pre>
+<pre><code>{{EVENTS_B}}</code></pre>
+<p>Εδώ το <code>events.csv</code> γράφει και το έκθεμα (<code>exhibit_guernica</code>) στην εμφάνιση και στην απόκριση. Στη Δοκιμή 1 το πεδίο ήταν κενό, γιατί το <code>HELP_GENERAL</code> δεν αφορά έκθεμα. Οι σύντομες απώλειες εστίασης (π.χ. 49,8–59,3 s) δεν επηρέασαν τη δοκιμή, γιατί το παράθυρο των 30 s είχε ακόμα αρκετά δεδομένα.</p>
+
+<h2>7. Εργαλείο ελέγχου των κανόνων (5γ)</h2>
+<p>Νέο μενού <b>Thesis → Έλεγχος κανόνων αποφάσεων</b> (<code>Editor/DecisionRulesCheck.cs</code>). Εκτελείται <b>χωρίς Play</b> και γράφει στο Console, για κάθε έλεγχο, αναμενόμενο και πραγματικό αποτέλεσμα με [ΟΚ] ή [ΑΠΟΤΥΧΙΑ]. Για τα σενάρια (ενότητες Β–Ζ) οι ρυθμίσεις και ο κατάλογος φτιάχνονται μέσα στο εργαλείο, με τις τιμές του αρχικού <code>timing_config.json</code>, ώστε ο έλεγχος να μην αλλάζει όταν αλλάζουν τα πραγματικά αρχεία. Τα πραγματικά αρχεία ελέγχονται χωριστά (ενότητα Α). Κανένα αρχείο δεν τροποποιείται.</p>
+<table>
+  <tr><th style="width:7%">Ενότ.</th><th>Τι ελέγχει</th><th class="num" style="width:10%">Έλεγχοι</th><th style="width:10%">Αποτέλ.</th></tr>
+  <tr><td>Α</td><td>Τα πραγματικά αρχεία: φορτώνει το <code>timing_config.json</code>· υπάρχει γενική βοήθεια στο <code>interventions.json</code></td><td class="num">2</td><td><span class="tag ok">2 / 2</span></td></tr>
+  <tr><td>Β</td><td>Ρυθμίσεις: κανονικές, άγνωστη πολιτική, αρνητικό διάστημα, αρνητικός χρόνος απόκρισης, καμία περιοχή, άγνωστη κατηγορία, άγνωστος τύπος, κομμένο JSON, χωρίς αρχείο, ασφαλείς ρυθμίσεις</td><td class="num">10</td><td><span class="tag ok">10 / 10</span></td></tr>
+  <tr><td>Γ</td><td>Λειτουργία Α: κάθε κανόνας με τη σειρά του, και μια ολόκληρη «επίσκεψη» με εμφάνιση, απόρριψη, αποδοχή, χωρίς επανάληψη (3 αυτόματες)</td><td class="num">18</td><td><span class="tag ok">18 / 18</span></td></tr>
+  <tr><td>Δ</td><td>Αλλαγή ρυθμίσεων: μέγιστο 1, επανάληψη ναι, απόρριψη με επανάληψη ναι, χωρίς αναστολή, λιγότερες περιοχές, λιγότεροι τύποι</td><td class="num">7</td><td><span class="tag ok">7 / 7</span></td></tr>
+  <tr><td>Ε</td><td>Προτεραιότητα: περιοχή πριν από γενική, έκθεμα πριν από περιοχή</td><td class="num">3</td><td><span class="tag ok">3 / 3</span></td></tr>
+  <tr><td>ΣΤ</td><td>Λειτουργία Β: μακριά από σημείο, σύντομη παραμονή, εμφάνιση χωρίς μοντέλο, η γενική βοήθεια δεν είναι σημείο, χωρίς επανάληψη, σημείο-περιοχή</td><td class="num">7</td><td><span class="tag ok">7 / 7</span></td></tr>
+  <tr><td>Ζ</td><td>Βοήθεια κατ' απαίτηση: στη Λειτουργία Γ, μία τη φορά, ξανά, δεν μετρά στις αυτόματες, της περιοχής, χωρίς περιεχόμενο, με χαλασμένες ρυθμίσεις</td><td class="num">8</td><td><span class="tag ok">8 / 8</span></td></tr>
+  <tr><th></th><th>Σύνολο</th><th class="num">55</th><th><span class="tag ok">55 / 55</span></th></tr>
+</table>
+<p>Στο Unity: <b>«Έλεγχος κανόνων: 55 / 55 έλεγχοι πέτυχαν.»</b>, 56 λευκά μηνύματα, 0 κίτρινα, 0 κόκκινα.</p>
+<p><b>Έλεγχος του ίδιου του εργαλείου.</b> Έξω από το Unity αφαιρέθηκε επίτηδες ο κανόνας της αναστολής (<code>interacting</code>) από ένα αντίγραφο των κανόνων. Το εργαλείο έδωσε <b>53 / 55</b> με δύο κόκκινες γραμμές (Γ10: αναμενόμενο «καμία (interacting)», πραγματικό «OBS_GUERNICA (rules_passed)», και το Γ11 που ακολουθεί). Άρα το εργαλείο εντοπίζει πραγματικά λάθη.</p>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step5/console_5c.webp" style="width:100%">
+  <figcaption>Εικόνα 3. Το εργαλείο ελέγχου στο Unity: 55 / 55. Δεξιά, οι συνδέσεις του Decision Engine στο ThesisSystems.</figcaption>
+</figure>
+
+<h2>8. Απόδοση</h2>
+<ul>
+  <li>Ο μηχανισμός αξιολογεί <b>μία φορά το δευτερόλεπτο</b>, όχι σε κάθε frame. Στο <code>Update</code> ελέγχει μόνο αν έληξε ο χρόνος της ενεργής πρότασης.</li>
+  <li>Μία αξιολόγηση με όλους τους κανόνες και αναζήτηση στον κατάλογο (λόγος <code>no_candidate</code>) διαρκεί <b>0,48 μs</b> έξω από το Unity (.NET, Release, 1.000.000 επαναλήψεις). Είναι ενδεικτική τιμή. Μέτρηση μέσα στο Unity θα γίνει στο Βήμα 9.</li>
+  <li>Ο <code>BehaviorLogger</code> μέτρησε 0,22 ms (Δοκιμή 1) και 0,24 ms (Δοκιμή 2) ανά δείγμα. Ο μηχανισμός αποφάσεων δεν τρέχει στη διαδρομή του δείγματος. Η διαφορά από τα 0,17 ms του Βήματος 4 δεν διερευνήθηκε χωριστά και θα εξεταστεί στις μετρήσεις απόδοσης του Βήματος 9.</li>
+</ul>
+
+<h2>9. Αλλαγές στο project</h2>
+<table>
+  <tr><th style="width:38%">Αρχείο</th><th style="width:14%">Αλλαγή</th><th>Περιγραφή</th></tr>
+  <tr><td><code>Thesis/Data/timing_config.json</code></td><td>Νέο (21 γρ.)</td><td>Ρυθμίσεις του μηχανισμού</td></tr>
+  <tr><td><code>Thesis/Scripts/TimingConfig.cs</code></td><td>Νέο (113 γρ.)</td><td>Φόρτωση και έλεγχος ρυθμίσεων, ασφαλείς ρυθμίσεις</td></tr>
+  <tr><td><code>Thesis/Scripts/DecisionRules.cs</code></td><td>Νέο (163 γρ.)</td><td>Οι κανόνες και η κατάστασή τους</td></tr>
+  <tr><td><code>Thesis/Scripts/DecisionEngine.cs</code></td><td>Νέο (195 γρ.)</td><td>Σύνδεση με τη σκηνή, Console, <code>events.csv</code>, αποκρίσεις, βοήθεια</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/DecisionRulesCheck.cs</code></td><td>Νέο (291 γρ.)</td><td>Μενού: 55 έλεγχοι κανόνων</td></tr>
+  <tr><td><code>Thesis/Scripts/InterventionDatabase.cs</code></td><td>Τροποποίηση</td><td>Νέα μέθοδος <code>GetAll()</code> (αντίγραφο του καταλόγου)</td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td>Στο <code>ThesisSystems</code>: <code>DecisionEngine</code> με τις 8 συνδέσεις</td></tr>
+  <tr><td><code>CLAUDE.md</code>, <code>Docs/Εκφώνηση.md</code>, αναφορές 1–4</td><td>Τροποποίηση</td><td>Κατάσταση της Φάσης 5. Διόρθωση της γραμμής του επιβλέποντα</td></tr>
+</table>
+<p>Δεν τροποποιήθηκε κανένα script ή αντικείμενο του υπάρχοντος μουσείου.</p>
+
+<h2>10. Περιορισμοί, γνωστά θέματα και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Εξάρτηση από το μοντέλο:</b> στη Λειτουργία Α η απόφαση είναι τόσο καλή όσο η κατηγορία. Το γνωστό λάθος F1 → F3 με ταχύτητα ~1,00 m/s (Βήμα 4) φάνηκε και στη Δοκιμή 1. Το <code>categoryMinSeconds</code> περιορίζει τις στιγμιαίες αλλαγές, αλλά όχι ένα σταθερό λάθος.</li>
+  <li><b>Κατάλογος παρεμβάσεων:</b> 5 εγγραφές, χωρίς παρεμβάσεις δεμένες με περιοχή. Η προτεραιότητα περιοχής δοκιμάστηκε μόνο με τον κατάλογο του εργαλείου. Ο κατάλογος μπορεί να εμπλουτιστεί χωρίς αλλαγή κώδικα.</li>
+  <li><b>Δεν δοκιμάστηκαν ακόμα στο Play:</b> η βοήθεια κατ' απαίτηση και οι αποκρίσεις Ναι/Όχι/κλείσιμο, γιατί δεν υπάρχουν κουμπιά (Βήμα 6). Ελέγχθηκαν με το εργαλείο (ενότητα 7).</li>
+  <li><b>Καταγραφή:</b> το <code>events.csv</code> έχει μόνο εμφανίσεις και αποκρίσεις. Η αναλυτική καταγραφή κάθε αξιολόγησης με χαρακτηριστικά, κατηγορία, απόφαση και λόγο είναι το Βήμα 7.</li>
+  <li><b>Ρυθμίσεις στο Quest:</b> το αρχείο είναι TextAsset μέσα στο build. Η αλλαγή χωρίς νέο build και η αποθήκευση με τη συνεδρία είναι το Βήμα 8.</li>
+  <li><b>Απώλεια εστίασης στον simulator:</b> κλικ έξω από το Game κάνει τα δεδομένα άκυρα. Ο μηχανισμός το χειρίζεται σωστά (<code>features_invalid</code>), αλλά οι δοκιμές πρέπει να γίνονται χωρίς κλικ αλλού.</li>
+  <li><b>Από προηγούμενα βήματα:</b> κείμενο του <code>HELP_GENERAL</code> (grip αντί για σκανδάλη), έλεγχος της τηλεμεταφοράς στα γυαλιά, διόρθωση ετικέτας της δοκιμής αντοχής <code>20261201_134552_3863</code>, θέση της ταμπέλας του <code>exhibit_disintegration_memory</code> (προς τον Γ. Ράπτη).</li>
+</ul>
+</div>
+
+<h2>11. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 6: Διεπαφή παρεμβάσεων.</b></p>
+<ul>
+  <li>Σύντομο μήνυμα στο οπτικό πεδίο, χωρίς διακοπή της περιήγησης, με το <code>promptText</code> της παρέμβασης.</li>
+  <li>Κουμπιά «Ναι, δείξε μου» (εμφάνιση του <code>contentText</code>) και «Όχι, ευχαριστώ», και κλείσιμο. Σύνδεση με το <code>Respond(…)</code>.</li>
+  <li>Κουμπί βοήθειας πάντα διαθέσιμο, σύνδεση με το <code>RequestHelp()</code>.</li>
+  <li>Ποτέ πολλές παρεμβάσεις μαζί (ήδη εγγυημένο από τον μηχανισμό).</li>
+  <li>Δοκιμή στο Play όλων των αποκρίσεων και της βοήθειας.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα Α: κώδικας Unity (C#)</h2>
+<h4>TimingConfig.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/TimingConfig.cs}}</code></pre>
+<h4>DecisionRules.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/DecisionRules.cs}}</code></pre>
+<h4>DecisionEngine.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/DecisionEngine.cs}}</code></pre>
+<h4>Editor/DecisionRulesCheck.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/Editor/DecisionRulesCheck.cs}}</code></pre>
+<h4>InterventionDatabase.cs: αλλαγή σε σχέση με το Βήμα 4 (git diff)</h4>
+<pre><code>{{IDB_DIFF}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: ρυθμίσεις</h2>
+<h4>Assets/Thesis/Data/timing_config.json</h4>
+<pre><code>{{FILE:Assets/Thesis/Data/timing_config.json}}</code></pre>
+
+</body>
+</html>
