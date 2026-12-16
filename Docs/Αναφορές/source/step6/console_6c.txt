@@ -1,0 +1,84 @@
+DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.2, unknown 0 s, Lobby, -)
+DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.0, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (min_interval, t=15.6, limited_activity 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (features_invalid, t=55.0, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (category_unstable, t=81.7, continuous_movement 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (category_no_types, t=86.9, continuous_movement 5 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (category_unstable, t=93.0, repeated_movement 0 s, Room1, exhibit_guernica)
+Παρέμβαση αυτόματη: HELP_GENERAL (rules_passed, t=98.1, repeated_movement 5 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=99.1, repeated_movement 6 s, Room1, exhibit_guernica)
+Παρέμβαση HELP_GENERAL: no_response σε 20.0 s
+Απόφαση: καμία παρέμβαση (min_interval, t=118.4, prolonged_observation 8 s, Room1, exhibit_guernica)
+Απόφαση: καμία παρέμβαση (interacting, t=122.5, prolonged_observation 12 s, Room1, exhibit_guernica)
+DecisionEngine: Πολιτική fixed_points | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.0, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (min_interval, t=15.5, continuous_movement 0 s, Lobby, -)
+Παρέμβαση αυτόματη: OBS_GUERNICA (rules_passed, t=60.2, prolonged_observation 22 s, Room1, exhibit_guernica) «Θέλεις να σου δείξω κάτι στο πάνω μέρος του πίνακα;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=61.2, prolonged_observation 23 s, Room1, exhibit_guernica)
+Παρέμβαση OBS_GUERNICA: no_response σε 20.0 s
+Απόφαση: καμία παρέμβαση (min_interval, t=80.5, prolonged_observation 43 s, Room1, exhibit_guernica)
+DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.0, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (min_interval, t=15.4, limited_activity 0 s, Lobby, -)
+DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.0, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (min_interval, t=15.5, limited_activity 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (category_no_types, t=60.9, continuous_movement 5 s, Lobby, exhibit_001)
+Απόφαση: καμία παρέμβαση (features_invalid, t=62.9, unknown 0 s, Lobby, exhibit_001)
+DecisionEngine: Πολιτική adaptive | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.0, unknown 0 s, Lobby, -)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=15.0, unknown 14 s, Lobby, -) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=15.4, limited_activity 0 s, Lobby, -)
+Παρέμβαση HELP_GENERAL: accepted σε 13.6 s
+Παρέμβαση HELP_GENERAL: κλείσιμο περιεχομένου μετά από 5.9 s
+Απόφαση: καμία παρέμβαση (min_interval, t=35.1, limited_activity 20 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (features_invalid, t=46.2, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (min_interval, t=52.3, limited_activity 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (already_shown, t=60.5, limited_activity 8 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (features_invalid, t=65.7, unknown 0 s, Lobby, -)
+DecisionEngine: Πολιτική fixed_points | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (features_invalid, t=1.0, unknown 0 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (min_interval, t=15.4, limited_activity 0 s, Lobby, -)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=26.9, limited_activity 12 s, Lobby, -) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=27.8, limited_activity 12 s, Lobby, -)
+Παρέμβαση HELP_GENERAL: accepted σε 9.3 s
+Παρέμβαση HELP_GENERAL: κλείσιμο περιεχομένου μετά από 11.4 s
+Απόφαση: καμία παρέμβαση (min_interval, t=48.2, limited_activity 33 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (no_fixed_point, t=60.4, limited_activity 45 s, Lobby, -)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=62.0, limited_activity 47 s, Lobby, -) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=62.5, limited_activity 47 s, Lobby, -)
+Παρέμβαση HELP_GENERAL: no_response σε 20.1 s
+Απόφαση: καμία παρέμβαση (no_fixed_point, t=82.9, limited_activity 68 s, Lobby, -)
+Απόφαση: καμία παρέμβαση (dwell_short, t=107.5, limited_activity 92 s, Lobby, exhibit_guernica)
+Παρέμβαση αυτόματη: OBS_GUERNICA (rules_passed, t=110.6, continuous_movement 1 s, Room1, exhibit_guernica) «Θέλεις να σου δείξω κάτι στο πάνω μέρος του πίνακα;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=111.7, continuous_movement 2 s, Room1, exhibit_guernica)
+Παρέμβαση OBS_GUERNICA: no_response σε 20.0 s
+Απόφαση: καμία παρέμβαση (min_interval, t=131.0, prolonged_observation 2 s, Room1, exhibit_guernica)
+Απόφαση: καμία παρέμβαση (already_shown, t=171.4, prolonged_observation 42 s, Room1, exhibit_guernica)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=252.9, prolonged_observation 124 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=253.2, prolonged_observation 124 s, Room1, exhibit_guernica)
+Παρέμβαση HELP_GENERAL: no_response σε 20.0 s
+Απόφαση: καμία παρέμβαση (already_shown, t=273.5, prolonged_observation 145 s, Room1, exhibit_guernica)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=293.4, prolonged_observation 164 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=293.9, prolonged_observation 165 s, Room1, exhibit_guernica)
+Παρέμβαση HELP_GENERAL: dismissed σε 4.4 s
+Απόφαση: καμία παρέμβαση (already_shown, t=298.0, prolonged_observation 169 s, Room1, exhibit_guernica)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=333.6, prolonged_observation 205 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Απόφαση: καμία παρέμβαση (intervention_active, t=333.6, prolonged_observation 205 s, Room1, exhibit_guernica)
+Παρέμβαση HELP_GENERAL: accepted σε 5.0 s
+Παρέμβαση HELP_GENERAL: κλείσιμο περιεχομένου μετά από 7.5 s
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=346.0, prolonged_observation 217 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Παρέμβαση HELP_GENERAL: dismissed σε 2.6 s
+Απόφαση: καμία παρέμβαση (already_shown, t=348.8, prolonged_observation 220 s, Room1, exhibit_guernica)
+DecisionEngine: Πολιτική on_demand | ελάχιστο διάστημα 60 s | έως 5 αυτόματες | χωρίς επανάληψη: ναι | αναστολή σε αλληλεπίδραση: ναι | 12 περιοχές, 4 κανόνες κατηγοριών
+Απόφαση: καμία παρέμβαση (policy_on_demand, t=1.0, unknown 0 s, Lobby, -)
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=113.1, prolonged_observation 72 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Παρέμβαση HELP_GENERAL: closed σε 2.1 s
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=124.7, prolonged_observation 84 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Παρέμβαση HELP_GENERAL: superseded σε 2.1 s
+Παρέμβαση κατ' απαίτηση: HELP_GENERAL (help_request, t=126.8, prolonged_observation 86 s, Room1, exhibit_guernica) «Χρειάζεσαι βοήθεια με την περιήγηση;»
+Παρέμβαση HELP_GENERAL: accepted σε 4.0 s
+Παρέμβαση HELP_GENERAL: κλείσιμο περιεχομένου μετά από 2.8 s

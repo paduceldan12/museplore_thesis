@@ -32,6 +32,8 @@ public class DecisionRules
     public InterventionData Active { get; private set; }
     public float ActiveSince { get; private set; }
     public bool ActiveOnDemand { get; private set; }
+    public bool Accepted { get; private set; }      // «Ναι»: φαίνεται το περιεχόμενο, η παρέμβαση μένει ενεργή
+    public float AcceptedAt { get; private set; }
     public int AutoCount { get; private set; }
     public float LastAutoTime { get; private set; }
 
@@ -106,6 +108,17 @@ public class DecisionRules
         return Open(found[0], i.t, true, "help_request");
     }
 
+    // «Ναι, δείξε μου»: η πρόταση απαντήθηκε, αλλά η παρέμβαση μένει ενεργή όσο φαίνεται το περιεχόμενο,
+    // ώστε να μην εμφανιστεί άλλη (Βήμα 6). Επιστρέφει false αν καμία πρόταση δεν περιμένει απάντηση.
+    public bool Accept(float t)
+    {
+        if (Active == null || Accepted) return false;
+
+        Accepted = true;
+        AcceptedAt = t;
+        return true;
+    }
+
     // Κλείνει την ενεργή παρέμβαση. Η απόρριψη τη βγάζει οριστικά από τις επόμενες προτάσεις.
     public InterventionData Close(string response)
     {
@@ -116,6 +129,7 @@ public class DecisionRules
             dismissed.Add(x.id);
 
         Active = null;
+        Accepted = false;
         return x;
     }
 
@@ -152,6 +166,7 @@ public class DecisionRules
         Active = x;
         ActiveSince = t;
         ActiveOnDemand = onDemand;
+        Accepted = false;
         shown.Add(x.id);
         return new Decision { show = true, reason = reason, intervention = x };
     }

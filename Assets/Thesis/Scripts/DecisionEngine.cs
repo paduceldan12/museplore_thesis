@@ -27,8 +27,10 @@ public class DecisionEngine : MonoBehaviour
     public DecisionRules.Decision LastDecision { get; private set; }
     public string Policy { get { return Config.policy; } }
 
-    // Για τη διεπαφή (Βήμα 6): εμφάνιση (παρέμβαση, κατ' απαίτηση) και κλείσιμο (παρέμβαση, απόκριση).
+    // Για τη διεπαφή (Βήμα 6): εμφάνιση (παρέμβαση, κατ' απαίτηση), αποδοχή («Ναι»: δείξε το περιεχόμενο)
+    // και κλείσιμο (παρέμβαση, απόκριση ή "content_closed" όταν κλείνει το περιεχόμενο).
     public event Action<InterventionData, bool> InterventionShown;
+    public event Action<InterventionData> InterventionAccepted;
     public event Action<InterventionData, string> InterventionClosed;
 
     private static readonly string[] Responses = { "accepted", "dismissed", "closed", "no_response", "superseded" };
@@ -96,7 +98,12 @@ public class DecisionEngine : MonoBehaviour
         if (!enabled) return;
 
         if (Rules.Active != null)
-            Respond("superseded");
+        {
+            if (Rules.Accepted)
+                CloseContent();
+            else
+                Respond("superseded");
+        }
 
         FeatureVector f = features.Current;
         DecisionRules.Input input = BuildInput(session.Elapsed, f.valid, f.areaId);
@@ -108,10 +115,11 @@ public class DecisionEngine : MonoBehaviour
             Debug.Log("Βοήθεια: δεν βρέθηκε περιεχόμενο (" + d.reason + ")");
     }
 
-    // Απόκριση του επισκέπτη (Βήμα 6) ή λήξη χρόνου.
+    // Απόκριση του επισκέπτη στην πρόταση (Βήμα 6) ή λήξη χρόνου.
+    // Το "accepted" δεν κλείνει την παρέμβαση: δείχνει το περιεχόμενο, που κλείνει με το CloseContent.
     public void Respond(string response)
     {
-        if (!enabled || Rules.Active == null) return;
+        if (!enabled || Rules == null || Rules.Active == null) return;
 
         if (Array.IndexOf(Responses, response) < 0)
         {
@@ -119,20 +127,54 @@ public class DecisionEngine : MonoBehaviour
             return;
         }
 
+        if (Rules.Accepted)
+        {
+            Debug.LogWarning("DecisionEngine: Η πρόταση έχει ήδη απαντηθεί («" + response + "» αγνοήθηκε).");
+            return;
+        }
+
         float responseTime = session.Elapsed - Rules.ActiveSince;
-        InterventionData x = Rules.Close(response);
+        InterventionData x = Rules.Active;
+
+        if (response == "accepted")
+            Rules.Accept(session.Elapsed);
+        else
+            Rules.Close(response);
 
         events.Log("intervention_" + response, x.exhibitId, responseTime);
         Debug.Log("Παρέμβαση " + x.id + ": " + response + " σε " + responseTime.ToString("F1", inv) + " s");
 
-        if (InterventionClosed != null)
+        if (response == "accepted")
+        {
+            if (InterventionAccepted != null)
+                InterventionAccepted(x);
+        }
+        else if (InterventionClosed != null)
+        {
             InterventionClosed(x, response);
+        }
+    }
+
+    // Κλείσιμο του περιεχομένου μετά το «Ναι». Τιμή στο events.csv: πόσα s φαινόταν.
+    public void CloseContent()
+    {
+        if (!enabled || Rules == null || Rules.Active == null || !Rules.Accepted) return;
+
+        float readTime = session.Elapsed - Rules.AcceptedAt;
+        InterventionData x = Rules.Close("content_closed");
+
+        events.Log("intervention_content_closed", x.exhibitId, readTime);
+        Debug.Log("Παρέμβαση " + x.id + ": κλείσιμο περιεχομένου μετά από " + readTime.ToString("F1", inv) + " s");
+
+        if (InterventionClosed != null)
+            InterventionClosed(x, "content_closed");
     }
 
     // Αν ο επισκέπτης δεν απαντήσει, η πρόταση κλείνει μόνη της (0 = ποτέ).
+    // Μετά το «Ναι» δεν υπάρχει όριο: το περιεχόμενο το κλείνει ο επισκέπτης.
     private void Update()
     {
-        if (Rules == null || Rules.Active == null || Config.promptTimeoutSeconds <= 0f) return;
+        if (Rules == null || Rules.Active == null || Rules.Accepted || Config.promptTimeoutSeconds <= 0f) return;
 
         if (session.Elapsed - Rules.ActiveSince >= Config.promptTimeoutSeconds)
             Respond("no_response");

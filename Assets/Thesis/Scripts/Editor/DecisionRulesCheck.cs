@@ -27,6 +27,7 @@ public static class DecisionRulesCheck
         CheckPriority();
         CheckFixedPoints();
         CheckHelp();
+        CheckAccept();
 
         string message = "Έλεγχος κανόνων: " + passed + " / " + total + " έλεγχοι πέτυχαν.";
         if (passed == total)
@@ -197,6 +198,23 @@ public static class DecisionRulesCheck
         r = new DecisionRules(TimingConfig.OnDemandOnly(), Catalog(false));
         Check("Ζ7. Χαλασμένες ρυθμίσεις: αυτόματη", r.Evaluate(In(100, ex: "exhibit_guernica")), "policy_on_demand");
         Check("Ζ8. Χαλασμένες ρυθμίσεις: βοήθεια", r.RequestHelp(In(100)), "help_request", "HELP_GENERAL");
+    }
+
+    // Η. «Ναι, δείξε μου» (Βήμα 6): η παρέμβαση μένει ενεργή όσο φαίνεται το περιεχόμενο.
+    private static void CheckAccept()
+    {
+        DecisionRules r = new DecisionRules(Base(), Catalog(false));
+        Check("Η1. Παρατήρηση της Γκερνίκας", r.Evaluate(In(70, ex: "exhibit_guernica")), "rules_passed", "OBS_GUERNICA");
+        Expect("Η2. «Ναι» στην πρόταση", "true", r.Accept(75).ToString().ToLower());
+        Expect("Η3. Δεύτερο «Ναι» στην ίδια πρόταση", "false", r.Accept(76).ToString().ToLower());
+        Check("Η4. Όσο φαίνεται το περιεχόμενο (και μετά το ελάχιστο διάστημα)", r.Evaluate(In(200, cat: "limited_activity")), "intervention_active");
+        Check("Η5. Βοήθεια όσο φαίνεται το περιεχόμενο", r.RequestHelp(In(201)), "intervention_active");
+        r.Close("content_closed");
+        Check("Η6. Μετά το κλείσιμο του περιεχομένου", r.Evaluate(In(202, cat: "limited_activity")), "rules_passed", "HELP_GENERAL");
+        Expect("Η7. Η νέα πρόταση περιμένει απάντηση", "false", r.Accepted.ToString().ToLower());
+        r.Close("no_response");
+        Check("Η8. Ξανά η Γκερνίκα (έγινε αποδεκτή, χωρίς επανάληψη)", r.Evaluate(In(300, ex: "exhibit_guernica")), "already_shown");
+        Expect("Η9. «Ναι» χωρίς ενεργή παρέμβαση", "false", r.Accept(301).ToString().ToLower());
     }
 
     // Οι ρυθμίσεις των σεναρίων (ίδιες με το αρχικό timing_config.json).
