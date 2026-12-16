@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 6</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+  img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  td.num, th.num { text-align: right; }
+  .cm td, .cm th { text-align: center; }
+  .cm td.diag { background: var(--ok-soft); font-weight: 600; }
+  .cm td.bad { background: var(--warn-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+<style>
+  .mock { width: 340px; margin: 4pt auto 2pt; position: relative; }
+  .mock .pn { position: relative; width: 320px; height: 180px; background: #141a21; border-radius: 4px; color: #fff; font-size: 9.5pt; text-align: left; }
+  .mock .tt { position: absolute; left: 20px; top: 10px; color: #8cbfff; font-weight: 700; font-size: 10.5pt; }
+  .mock .bd { position: absolute; left: 10px; top: 42px; width: 300px; font-size: 9.5pt; line-height: 1.3; }
+  .mock .bt { position: absolute; background: #333d4d; color: #fff; border-radius: 2px; text-align: center; font-size: 9pt; }
+  .mock .hv { background: #3873bf; }
+  .mock .cap { font-size: 8pt; color: #666; margin-top: 3pt; text-align: center; }
+</style>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 6</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Διεπαφή υποστηρικτικών παρεμβάσεων</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος:</b> 16/12/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 16/12/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>acbd733</code> (αναφορά Βήματος 5) &nbsp;·&nbsp; <b>Commit Βήματος 6:</b> <code>9664a69</code>
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Υλοποιήθηκε η <b>διεπαφή των παρεμβάσεων</b> μέσα στο μουσείο. Όταν ο μηχανισμός του Βήματος 5 αποφασίσει μια παρέμβαση, εμφανίζεται μπροστά στον επισκέπτη ένα μικρό πάνελ με την ερώτηση και τα κουμπιά <b>«Ναι, δείξε μου»</b> / <b>«Όχι, ευχαριστώ»</b> και <b>×</b>. Μετά το «Ναι» το ίδιο πάνελ δείχνει το προκαθορισμένο περιεχόμενο με κουμπί <b>«Κλείσιμο»</b>. Ένα μικρό κουμπί <b>«?»</b> είναι πάντα διαθέσιμο για <b>βοήθεια κατ' απαίτηση</b>, σε κάθε λειτουργία. Τα κουμπιά πατιούνται όπως οι ταμπέλες του μουσείου: στόχευση με το χειριστήριο και πλαϊνό κουμπί (grip). Το πάνελ μένει ακίνητο όσο ο επισκέπτης στοχεύει και επανέρχεται μπροστά του όταν γυρίσει ή περπατήσει, χωρίς να διακόπτει την περιήγηση. Οι κανόνες άλλαξαν ώστε το περιεχόμενο να μετρά ως ενεργή παρέμβαση (ποτέ δύο μαζί). Το εργαλείο ελέγχου περνά <b>64 / 64</b>, και τρεις δοκιμές στο Play (Λειτουργίες Β και Γ) κάλυψαν όλες τις αποκρίσεις.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<table>
+  <tr><th style="width:38%">Ζητούμενο (Βήμα 6)</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Σύντομο μήνυμα χωρίς διακοπή της περιήγησης</td><td>Πάνελ 64 × 36 cm, 1 m μπροστά και 30 cm κάτω από τα μάτια. Η κίνηση συνεχίζει κανονικά. Το πάνελ ακολουθεί τον επισκέπτη (ενότητα 4.3)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Αποδοχή πρότασης ή προβολή περισσότερων πληροφοριών</td><td>«Ναι, δείξε μου» → το <code>contentText</code> της παρέμβασης στο ίδιο πάνελ</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Απόρριψη ή κλείσιμο της παρέμβασης</td><td>«Όχι, ευχαριστώ», × (κλείσιμο) στην πρόταση, «Κλείσιμο» στο περιεχόμενο</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Αίτηση βοήθειας από τον επισκέπτη, ανεξάρτητα από τον τρόπο χρονισμού</td><td>Κουμπί «?» πάντα ορατό, λειτουργεί και στις τρεις λειτουργίες (δοκιμή στις Β και Γ)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Αποφυγή ταυτόχρονης εμφάνισης πολλών παρεμβάσεων</td><td>Μία ενεργή παρέμβαση στον μηχανισμό και μία θέση στο πάνελ. Και το περιεχόμενο μετά το «Ναι» μετρά ως ενεργή παρέμβαση</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Η απόρριψη ενημερώνει τον μηχανισμό ώστε να μην την επαναλάβει</td><td>«Όχι» → <code>Respond("dismissed")</code>: η παρέμβαση δεν ξαναπροτείνεται αυτόματα (Βήμα 5)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χωρίς σύνθετο σύστημα διαλόγου ή εξατομίκευση με ML</td><td>Σταθερά κείμενα από το <code>interventions.json</code> (Βήμα 1)</td><td><span class="tag ok">Τηρείται</span></td></tr>
+</table>
+<div class="box info">
+  <p><b>Από επόμενα βήματα, νωρίτερα:</b> τα γεγονότα <code>intervention_accepted</code> και <code>intervention_content_closed</code> (με χρόνο απόκρισης και χρόνο ανάγνωσης) γράφονται ήδη στο <code>events.csv</code>, γιατί χρειάστηκαν για τη σωστή λειτουργία. Η πλήρης καταγραφή κάθε αξιολόγησης και της «επόμενης αλληλεπίδρασης με το έκθεμα» είναι το Βήμα 7.</p>
+  <p><b>Προσθήκες πέρα από την εκφώνηση:</b> τίτλος ανά τύπο παρέμβασης (Παρατήρηση / Σύγκριση / Βοήθεια), αλλαγή χρώματος όταν ο επισκέπτης στοχεύει ένα κουμπί, «τεμπέλικη» παρακολούθηση του κεφαλιού, και μενού που στήνει τη διεπαφή με ένα κλικ.</p>
+</div>
+
+<h2>2. Αρχιτεκτονική</h2>
+<div class="flow">DecisionEngine (Βήμα 5) ── InterventionShown(x, onDemand) ──► InterventionPanel ──► πρόταση: τίτλος, promptText, Ναι / Όχι / ×
+                       ── InterventionAccepted(x)        ──►                   ──► περιεχόμενο: contentText, Κλείσιμο
+                       ── InterventionClosed(x, απόκριση) ──►                  ──► κρύβεται
+
+PanelButton (XRSimpleInteractable, grip) ──► InterventionPanel.Press(Yes | No | Close | Help)
+        Yes   ──► engine.Respond("accepted")
+        No    ──► engine.Respond("dismissed")
+        Close ──► engine.CloseContent()  αν φαίνεται περιεχόμενο,  αλλιώς engine.Respond("closed")
+        Help  ──► engine.RequestHelp()
+
+HeadFollow ──► κρατά το Panel και το HelpButton μπροστά από το Main Camera</div>
+<ul>
+  <li><b>Η διεπαφή δεν αποφασίζει τίποτα.</b> Δείχνει ό,τι λέει ο μηχανισμός και του στέλνει τις απαντήσεις. Όλοι οι κανόνες (διάστημα, μέγιστο, επανάληψη, λήξη χρόνου) μένουν στο Βήμα 5.</li>
+  <li><b>Καταστάσεις του πάνελ:</b> κρυφό → πρόταση (Ναι / Όχι / ×) → [«Ναι»] περιεχόμενο (Κλείσιμο) → κρυφό. Από την πρόταση κλείνει και με «Όχι», ×, λήξη 20 s ή «?» (<code>superseded</code>). Από το περιεχόμενο κλείνει με «Κλείσιμο», × ή «?».</li>
+  <li><b>Χωρίς αλλαγές στο μουσείο.</b> Νέο αντικείμενο <code>ThesisUI</code> στη σκηνή. Το <code>EventSystem</code> και τα scripts του μουσείου δεν άλλαξαν.</li>
+</ul>
+<p>Το Βήμα 6 έγινε σε τρεις φάσεις: <b>6α</b> αλλαγή στην αποδοχή και scripts · <b>6β</b> στήσιμο στη σκηνή · <b>6γ</b> δοκιμές στο Play.</p>
+
+<h2>3. Αλλαγή στον μηχανισμό: η αποδοχή (6α)</h2>
+<p>Στο Βήμα 5 το «Ναι» έκλεινε αμέσως την παρέμβαση. Τότε, όσο ο επισκέπτης διάβαζε το περιεχόμενο, ο μηχανισμός θα μπορούσε να δείξει νέα παρέμβαση, κάτι που αντίκειται στο «αποφυγή ταυτόχρονης εμφάνισης». Η αλλαγή:</p>
+<table>
+  <tr><th style="width:30%">Αρχείο / μέθοδος</th><th>Τι κάνει</th></tr>
+  <tr><td><code>DecisionRules.Accept(t)</code></td><td>Σημειώνει την αποδοχή (<code>Accepted</code>, <code>AcceptedAt</code>). Η παρέμβαση <b>μένει ενεργή</b>, άρα ο υπάρχων κανόνας <code>intervention_active</code> εμποδίζει κάθε νέα. Επιστρέφει <code>false</code> αν δεν υπάρχει πρόταση που περιμένει απάντηση</td></tr>
+  <tr><td><code>DecisionEngine.Respond("accepted")</code></td><td>Γράφει <code>intervention_accepted</code> (τιμή: χρόνος απόκρισης) και στέλνει <code>InterventionAccepted</code> στη διεπαφή</td></tr>
+  <tr><td><code>DecisionEngine.CloseContent()</code></td><td>Νέα. Γράφει <code>intervention_content_closed</code> (τιμή: πόσα s φαινόταν το περιεχόμενο) και κλείνει την παρέμβαση</td></tr>
+  <tr><td>Λήξη χρόνου</td><td>Τα 20 s ισχύουν μόνο πριν από την απάντηση. Το περιεχόμενο το κλείνει ο επισκέπτης</td></tr>
+  <tr><td>Βοήθεια πάνω σε περιεχόμενο</td><td>Το «?» κλείνει πρώτα το περιεχόμενο (<code>CloseContent</code>) και μετά ανοίγει τη βοήθεια. Πάνω σε πρόταση, την κλείνει ως <code>superseded</code> (όπως στο Βήμα 5)</td></tr>
+  <tr><td>Δεύτερη απάντηση</td><td>Αν απαντηθεί ξανά μια πρόταση που έχει ήδη απαντηθεί (π.χ. διπλό «Ναι»), κίτρινη προειδοποίηση και καμία αλλαγή</td></tr>
+</table>
+<p><b>Γεγονότα στο <code>events.csv</code>:</b></p>
+<table>
+  <tr><th style="width:34%">Γεγονός</th><th style="width:26%">Πότε</th><th>Τιμή (<code>value</code>)</th></tr>
+  <tr><td><code>intervention_shown</code></td><td>Εμφάνιση πρότασης</td><td>—</td></tr>
+  <tr><td><code>intervention_accepted</code></td><td>«Ναι, δείξε μου»</td><td>χρόνος απόκρισης (s)</td></tr>
+  <tr><td><code>intervention_dismissed</code></td><td>«Όχι, ευχαριστώ»</td><td>χρόνος απόκρισης (s)</td></tr>
+  <tr><td><code>intervention_closed</code></td><td>× στην πρόταση</td><td>χρόνος απόκρισης (s)</td></tr>
+  <tr><td><code>intervention_no_response</code></td><td>20 s χωρίς απάντηση</td><td>χρόνος (≈ 20 s)</td></tr>
+  <tr><td><code>intervention_superseded</code></td><td>«?» πάνω σε πρόταση</td><td>χρόνος απόκρισης (s)</td></tr>
+  <tr><td><code>intervention_content_closed</code></td><td>«Κλείσιμο» ή × ή «?» στο περιεχόμενο</td><td>πόσα s φαινόταν το περιεχόμενο</td></tr>
+</table>
+
+<h3>3.1 Νέοι έλεγχοι στο εργαλείο του Βήματος 5</h3>
+<p>Στο μενού <b>Thesis → Έλεγχος κανόνων αποφάσεων</b> προστέθηκε η ενότητα <b>Η «Ναι, δείξε μου»</b>:</p>
+<table>
+  <tr><th style="width:7%">#</th><th>Έλεγχος</th><th style="width:30%">Αναμενόμενο</th></tr>
+  <tr><td>Η1</td><td>Παρατήρηση της Γκερνίκας</td><td>OBS_GUERNICA (rules_passed)</td></tr>
+  <tr><td>Η2</td><td>«Ναι» στην πρόταση</td><td>true</td></tr>
+  <tr><td>Η3</td><td>Δεύτερο «Ναι» στην ίδια πρόταση</td><td>false</td></tr>
+  <tr><td>Η4</td><td>Όσο φαίνεται το περιεχόμενο (130 s μετά, πέρα από το ελάχιστο διάστημα)</td><td>καμία (intervention_active)</td></tr>
+  <tr><td>Η5</td><td>Βοήθεια όσο φαίνεται το περιεχόμενο (στο επίπεδο των κανόνων)</td><td>καμία (intervention_active)</td></tr>
+  <tr><td>Η6</td><td>Μετά το κλείσιμο του περιεχομένου</td><td>HELP_GENERAL (rules_passed)</td></tr>
+  <tr><td>Η7</td><td>Η νέα πρόταση περιμένει απάντηση</td><td>false</td></tr>
+  <tr><td>Η8</td><td>Ξανά η Γκερνίκα (έγινε αποδεκτή, χωρίς επανάληψη)</td><td>καμία (already_shown)</td></tr>
+  <tr><td>Η9</td><td>«Ναι» χωρίς ενεργή παρέμβαση</td><td>false</td></tr>
+</table>
+<p>Στο Unity: <b>«Έλεγχος κανόνων: 64 / 64 έλεγχοι πέτυχαν.»</b> (55 του Βήματος 5 + 9 νέοι), 0 κίτρινα, 0 κόκκινα.</p>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step6/console_6a.webp" style="width:100%">
+  <figcaption>Εικόνα 1. Το εργαλείο ελέγχου στο Unity μετά την αλλαγή: οι τελευταίοι έλεγχοι της ενότητας Η και το 64 / 64.</figcaption>
+</figure>
+
+<h2>4. Η διεπαφή (6α, 6β)</h2>
+<h3>4.1 Scripts</h3>
+<table>
+  <tr><th style="width:26%">Script</th><th>Ρόλος</th></tr>
+  <tr><td><code>InterventionPanel</code></td><td>Στο <code>ThesisUI</code>. Ακούει τα γεγονότα του μηχανισμού και αλλάζει το πάνελ: τίτλο ανά τύπο (πεδία στον Inspector), κείμενο, ομάδα κουμπιών. Η μέθοδος <code>Press(...)</code> μεταφέρει το πάτημα στον μηχανισμό. Αν λείπει σύνδεση, κόκκινο σφάλμα και απενεργοποίηση: το μουσείο συνεχίζει κανονικά</td></tr>
+  <tr><td><code>PanelButton</code></td><td>Σε κάθε κουμπί. <code>XRSimpleInteractable</code> με BoxCollider: στόχευση και grip, όπως οι ταμπέλες του μουσείου. Αλλάζει χρώμα όσο το στοχεύεις</td></tr>
+  <tr><td><code>HeadFollow</code></td><td>Κρατά το πάνελ και το «?» μπροστά από τον επισκέπτη (ενότητα 4.3)</td></tr>
+  <tr><td><code>Editor/InterventionUIBuilder</code></td><td>Μενού <b>Thesis → Δημιουργία πάνελ παρεμβάσεων</b>: στήνει όλο το <code>ThesisUI</code> και κάνει τις συνδέσεις (DecisionEngine, Main Camera)</td></tr>
+</table>
+
+<h3>4.2 Το πάνελ στη σκηνή</h3>
+<div class="flow">ThesisUI                      InterventionPanel
+  ├ Panel                     world-space canvas 640 × 360 mm (κλίμακα 0,001: 1 μονάδα = 1 mm), HeadFollow
+  │   ├ Title                 τύπος παρέμβασης
+  │   ├ Body                  ερώτηση ή περιεχόμενο (μέγεθος γραμμάτων 18–26, προσαρμόζεται αυτόματα)
+  │   ├ Close «×»             πάνω δεξιά, 50 × 50 mm
+  │   ├ PromptButtons         Yes «Ναι, δείξε μου» · No «Όχι, ευχαριστώ» (270 × 70 mm)
+  │   └ ContentButtons        CloseContent «Κλείσιμο» (270 × 70 mm)
+  └ HelpButton                world-space canvas 90 × 90 mm, HeadFollow: «?» κάτω αριστερά</div>
+<div class="mock">
+  <div class="pn">
+    <div class="tt">Παρατήρηση</div>
+    <div class="bt" style="right:5px; top:5px; width:25px; height:25px; line-height:25px; font-size:12pt;">×</div>
+    <div class="bd">Θέλεις να σου δείξω κάτι στο πάνω μέρος του πίνακα;</div>
+    <div class="bt hv" style="left:12px; bottom:12px; width:135px; height:35px; line-height:35px;">Ναι, δείξε μου</div>
+    <div class="bt" style="right:30px; bottom:12px; width:135px; height:35px; line-height:35px;">Όχι, ευχαριστώ</div>
+  </div>
+  <div class="cap">Σχήμα 1. Σχηματική απεικόνιση του πάνελ με τις διαστάσεις του μενού (όχι στιγμιότυπο). Το «Ναι» όπως φαίνεται όταν το στοχεύεις.</div>
+</div>
+<p><b>Επιλογές του στησίματος:</b></p>
+<ul>
+  <li><b>Πώς πατιούνται τα κουμπιά.</b> Το <code>EventSystem</code> του μουσείου έχει <code>StandaloneInputModule</code> (για ποντίκι). Αντί να το αλλάξουμε (αντικείμενο του μουσείου), τα κουμπιά στήθηκαν όπως οι ταμπέλες: collider και <code>XRSimpleInteractable</code>. Στο Play το XR Interaction Toolkit απενεργοποιεί μόνο του το <code>StandaloneInputModule</code> (κίτρινη προειδοποίηση του πακέτου, ακίνδυνη).</li>
+  <li><b>Layer UI.</b> Η ακτίνα των χειριστηρίων (Near-Far Interactor) «βλέπει» μόνο τα layers Default, UI και 31. Το «Ignore Raycast», που εξετάστηκε, δεν το βλέπει, άρα τα κουμπιά δεν θα πατιόντουσαν.</li>
+  <li><b>Collider μόνο στα κουμπιά.</b> Ο έλεγχος ορατότητας του βλέμματος (Βήμα 4) χτυπά σε ό,τι έχει collider στο layer UI. Γι' αυτό το φόντο του πάνελ δεν έχει collider, και το ψηλότερο κουμπί (×) είναι 13 cm κάτω από το ύψος των ματιών. Στο Play επιβεβαιώθηκε ότι το βλέμμα δεν κόβεται (ενότητα 5.4).</li>
+  <li><b>Γραμματοσειρά.</b> Η LiberationSans του project έχει ελληνικά και «×» αλλά <b>όχι</b> το «✕» (έλεγχος στο αρχείο της γραμματοσειράς). Γι' αυτό το κλείσιμο είναι «×».</li>
+</ul>
+
+<h3>4.3 Παρακολούθηση του κεφαλιού (<code>HeadFollow</code>)</h3>
+<p>Η πρώτη εκδοχή κρατούσε το πάνελ μπροστά από τον επισκέπτη <b>σε κάθε frame</b>. Στην πρώτη δοκιμή στο Play το πάνελ εμφανίστηκε σωστά, αλλά «έφευγε» μόλις ο επισκέπτης γύριζε να το στοχεύσει, και τα κουμπιά δεν πατιόντουσαν. Ξαναγράφτηκε ως «τεμπέλικη» παρακολούθηση:</p>
+<table>
+  <tr><th style="width:24%">Πεδίο</th><th style="width:12%">Τιμή</th><th>Σημασία</th></tr>
+  <tr><td><code>distance</code>, <code>height</code>, <code>side</code></td><td>1,0 / −0,30 / 0 m</td><td>Θέση σε σχέση με το κεφάλι (το «?»: 1,0 / −0,40 / −0,40)</td></tr>
+  <tr><td><code>maxAngle</code></td><td>35°</td><td>Επανέρχεται μόνο αν το κεφάλι γυρίσει περισσότερο</td></tr>
+  <tr><td><code>maxDrift</code></td><td>0,4 m</td><td>Επανέρχεται αν απέχει περισσότερο από τη σωστή θέση (π.χ. περπάτημα)</td></tr>
+  <tr><td><code>moveSpeed</code></td><td>4</td><td>Πόσο γρήγορα επανέρχεται (ομαλά)</td></tr>
+</table>
+<p>Ακολουθεί μόνο τη στροφή γύρω από τον κατακόρυφο άξονα, όχι το κοίταγμα πάνω-κάτω. Όταν εμφανίζεται νέα παρέμβαση, το πάνελ μπαίνει αμέσως μπροστά. Έλεγχος έξω από το Unity (ψεύτικο κεφάλι, 72 frames/s):</p>
+<table>
+  <tr><th>Σενάριο</th><th style="width:34%">Αναμενόμενο</th><th style="width:22%">Πραγματικό</th></tr>
+  <tr><td>Εμφάνιση</td><td>1 m μπροστά, 0,30 m χαμηλότερα</td><td>(0,00 · 1,30 · 1,00) <span class="tag ok">OK</span></td></tr>
+  <tr><td>Στροφή 25° και μικρή κίνηση (στόχευση)</td><td>ακίνητο</td><td>ακίνητο <span class="tag ok">OK</span></td></tr>
+  <tr><td>Στροφή −30°</td><td>ακίνητο</td><td>ακίνητο <span class="tag ok">OK</span></td></tr>
+  <tr><td>Στροφή 60°, μετά από 0,25 s</td><td>στη μέση της διαδρομής</td><td>(0,33 · 1,31 · 0,98) <span class="tag ok">OK</span></td></tr>
+  <tr><td>Στροφή 60°, μετά από 2 s</td><td>μπροστά στη νέα κατεύθυνση</td><td>(0,90 · 1,32 · 0,62) <span class="tag ok">OK</span></td></tr>
+  <tr><td>Βήμα 0,3 m προς το πάνελ</td><td>ακίνητο</td><td>ακίνητο <span class="tag ok">OK</span></td></tr>
+  <tr><td>Περπάτημα 1 m/s για 2 s</td><td>προηγείται, δεν πλησιάζει πολύ</td><td>ελάχιστη απόσταση 0,68 m <span class="tag ok">OK</span></td></tr>
+</table>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step6/play_6b.webp" style="width:100%">
+  <figcaption>Εικόνα 2. Το <code>ThesisUI</code> στη σκηνή μετά το μενού, με τις συνδέσεις του InterventionPanel (πρώτη δοκιμή στο Play). Κανένα κόκκινο μήνυμα δεν προέρχεται από τον κώδικα της πτυχιακής (έλεγχος στο log του Unity): είναι τα γνωστά του Tobii και του OpenXR, που ψάχνει γυαλιά.</figcaption>
+</figure>
+
+<h3>4.4 Περιεχόμενο βοήθειας</h3>
+<p>Το κείμενο του <code>HELP_GENERAL</code> έλεγε «πάτα τη σκανδάλη», ενώ στο μουσείο η επιλογή γίνεται με το πλαϊνό κουμπί. Τώρα φαινόταν στο πάνελ, οπότε διορθώθηκε στο <code>interventions.json</code> (χωρίς αλλαγή κώδικα):</p>
+<pre><code>{{DIFF_JSON}}</code></pre>
+
+<h2>5. Δοκιμές στο Play (6γ)</h2>
+<p>Simulator στο PC. Η πολιτική άλλαζε μόνο στο <code>timing_config.json</code> (χωρίς αλλαγή κώδικα) και στο τέλος επέστρεψε σε <code>adaptive</code>. Οι γραμμές του Console είναι αυτούσιες από το log του Unity, και τα αποσπάσματα του <code>events.csv</code> από τα αρχεία των συνεδριών (στήλες <code>t, event, exhibit_id, area_id, value</code>). Αντίγραφα όλων στο <code>Docs/Αναφορές/source/step6/</code>.</p>
+
+<h3>5.1 Γρήγορη δοκιμή (συνεδρία 20261216_163023_5058)</h3>
+<p>Μετά την αλλαγή του <code>HeadFollow</code>: «?» → «Ναι» → «Κλείσιμο». Τα κουμπιά πατήθηκαν κανονικά.</p>
+<pre><code>{{EV_QUICK}}</code></pre>
+
+<h3>5.2 Δοκιμή 1: Λειτουργία Β (συνεδρία 20261216_164340_4880)</h3>
+<table>
+  <tr><th style="width:12%">t (s)</th><th>Ενέργεια</th><th style="width:34%">Αποτέλεσμα</th><th style="width:7%"></th></tr>
+  <tr><td>26,9</td><td>«?» → «Ναι» → «Κλείσιμο»</td><td><code>accepted</code> σε 9,3 s, περιεχόμενο 11,4 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>62,0</td><td>«?» χωρίς απάντηση</td><td><code>no_response</code> σε 20,1 s, το πάνελ κρύφτηκε</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>107,5</td><td>Άφιξη στη Γκερνίκα</td><td><code>dwell_short</code> (λιγότερο από 3 s)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>110,6</b></td><td>Παρατήρηση της Γκερνίκας</td><td><b>OBS_GUERNICA αυτόματα</b> στο πάνελ, μετά <code>no_response</code> σε 20,0 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>171,4</td><td>Παραμονή μπροστά στη Γκερνίκα</td><td><code>already_shown</code>: δεν ξαναπροτάθηκε</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>252,9</td><td>«?» χωρίς απάντηση</td><td><code>no_response</code> σε 20,0 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>293,4</td><td>«?» → «Όχι»</td><td><code>dismissed</code> σε 4,4 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>333,6</td><td>«?» μετά την απόρριψη</td><td>Η βοήθεια κατ' απαίτηση εμφανίζεται κανονικά</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>346,0</b></td><td>«Ναι», και «?» ενώ φαίνεται το περιεχόμενο</td><td><code>content_closed</code> (7,5 s) και νέα βοήθεια <b>την ίδια στιγμή</b></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>348,6</td><td>«Όχι»</td><td><code>dismissed</code> σε 2,6 s</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<pre><code>{{CONSOLE_T1}}</code></pre>
+<pre><code>{{EV_T1}}</code></pre>
+<p>Στη δοκιμή αυτή δεν πατήθηκαν το × και το «?» πάνω σε πρόταση (στη θέση τους πατήθηκε «Ναι» και δόθηκε <code>no_response</code>). Δοκιμάστηκαν στη Δοκιμή 2. Η απόρριψη μιας <b>αυτόματης</b> παρέμβασης δεν δοκιμάστηκε στο Play: ελέγχεται από το εργαλείο (έλεγχοι Γ14 και Δ4 του Βήματος 5).</p>
+
+<h3>5.3 Δοκιμή 2: Λειτουργία Γ (συνεδρία 20261216_171640_8598)</h3>
+<table>
+  <tr><th style="width:12%">t (s)</th><th>Ενέργεια</th><th style="width:34%">Αποτέλεσμα</th><th style="width:7%"></th></tr>
+  <tr><td>1–113</td><td>Περίπου 70 s μπροστά στη Γκερνίκα</td><td>Καμία αυτόματη παρέμβαση (<code>policy_on_demand</code>)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>113,1</td><td>«?» → ×</td><td><code>closed</code> σε 2,1 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td><b>124,7</b></td><td>«?», και ξανά «?» ενώ φαίνεται η πρόταση</td><td><code>superseded</code> σε 2,1 s και νέα πρόταση την ίδια στιγμή (126,8)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>130,8</td><td>«Ναι» → «Κλείσιμο»</td><td><code>accepted</code> σε 4,0 s, περιεχόμενο 2,8 s</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<pre><code>{{CONSOLE_T2}}</code></pre>
+<pre><code>{{EV_T2}}</code></pre>
+
+<h3>5.4 Το πάνελ δεν κόβει το βλέμμα προς τους πίνακες</h3>
+<p>Από το <code>samples.csv</code> της Δοκιμής 1, γύρω από την αυτόματη παρέμβαση OBS_GUERNICA (το πάνελ ήταν ανοιχτό 110,6–130,7 s, ο επισκέπτης κοιτούσε τον πίνακα):</p>
+<table>
+  <tr><th>Διάστημα</th><th class="num">Δείγματα</th><th class="num">Βλέμμα στη Γκερνίκα</th><th class="num">Μέση απόσταση</th></tr>
+  <tr><td>90,6–110,6 s (περπάτημα προς τον πίνακα, χωρίς πάνελ)</td><td class="num">101</td><td class="num">2 (2%)</td><td class="num">5,2 m</td></tr>
+  <tr><td><b>110,6–130,7 s (πάνελ ανοιχτό)</b></td><td class="num">100</td><td class="num"><b>100 (100%)</b></td><td class="num">2,1 m</td></tr>
+  <tr><td>130,7–150,7 s (μετά, χωρίς πάνελ)</td><td class="num">100</td><td class="num">100 (100%)</td><td class="num">2,2 m</td></tr>
+</table>
+<p>Άρα η διεπαφή δεν αλλάζει το χαρακτηριστικό <code>viewing_time</code> με το οποίο εκπαιδεύτηκε το μοντέλο του Βήματος 4.</p>
+
+<h3>5.5 Συνολική κάλυψη</h3>
+<table>
+  <tr><th>Λειτουργία της διεπαφής</th><th style="width:30%">Πού δοκιμάστηκε</th><th style="width:9%"></th></tr>
+  <tr><td>Εμφάνιση αυτόματης παρέμβασης στο πάνελ</td><td>Δοκιμή 1 (110,6)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>«Ναι» → περιεχόμενο → «Κλείσιμο»</td><td>Γρήγορη, Δοκιμή 1, Δοκιμή 2</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>«Όχι, ευχαριστώ»</td><td>Δοκιμή 1 (293,4 · 348,6)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>× στην πρόταση</td><td>Δοκιμή 2 (113,1)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Λήξη 20 s χωρίς απάντηση</td><td>Δοκιμή 1 (62,0 · 110,6 · 252,9)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>«?» πάνω σε πρόταση (ποτέ δύο μαζί)</td><td>Δοκιμή 2 (124,7)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>«?» πάνω σε περιεχόμενο</td><td>Δοκιμή 1 (346,0)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Βοήθεια σε λειτουργία χωρίς αυτόματες παρεμβάσεις</td><td>Δοκιμή 2</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Το πάνελ δεν επηρεάζει το βλέμμα</td><td>Δοκιμή 1 (ενότητα 5.4)</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+
+<h2>6. Έλεγχος έξω από το Unity</h2>
+<p>Πριν από κάθε δοκιμή στο Unity, ο κώδικας μεταγλωττίστηκε και έτρεξε σε .NET με «ψεύτικα» αντικείμενα του Unity (scratchpad, δεν ανήκουν στο project):</p>
+<ul>
+  <li><b>Εργαλείο κανόνων:</b> 64 / 64, ίδια με το Unity.</li>
+  <li><b>Μηχανισμός, πάνελ και κουμπιά σε ψεύτικη σκηνή:</b> 14 / 14. Ναι → περιεχόμενο για 90 s χωρίς λήξη και χωρίς νέα παρέμβαση → Κλείσιμο (<code>content_closed</code>, 90,0 s), διπλό «Ναι» (προειδοποίηση), «?» πάνω σε πρόταση, «Όχι», × χωρίς ενεργή παρέμβαση (τίποτα), λήξη 20 s, «?» πάνω σε περιεχόμενο, ×, αλλαγή χρώματος στη στόχευση.</li>
+  <li><b><code>HeadFollow</code>:</b> 7 / 7 (ενότητα 4.3).</li>
+</ul>
+<p>Το μενού της ενότητας 4.2 δεν δοκιμάστηκε έξω από το Unity (χρειάζεται τον Editor). Ελέγχθηκαν μόνο τα API του TextMeshPro και του XR Interaction Toolkit που χρησιμοποιεί, και δοκιμάστηκε στο Unity.</p>
+
+<h2>7. Αλλαγές στο project</h2>
+<table>
+  <tr><th style="width:42%">Αρχείο</th><th style="width:15%">Αλλαγή</th><th>Περιγραφή</th></tr>
+  <tr><td><code>Thesis/Scripts/InterventionPanel.cs</code></td><td>Νέο (109 γρ.)</td><td>Η διεπαφή</td></tr>
+  <tr><td><code>Thesis/Scripts/PanelButton.cs</code></td><td>Νέο (60 γρ.)</td><td>Κουμπί με στόχευση και grip</td></tr>
+  <tr><td><code>Thesis/Scripts/HeadFollow.cs</code></td><td>Νέο (72 γρ.)</td><td>Τεμπέλικη παρακολούθηση του κεφαλιού</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/InterventionUIBuilder.cs</code></td><td>Νέο (194 γρ.)</td><td>Μενού που στήνει το <code>ThesisUI</code></td></tr>
+  <tr><td><code>Thesis/Scripts/DecisionRules.cs</code></td><td>+15 γρ.</td><td><code>Accept</code>, <code>Accepted</code>, <code>AcceptedAt</code></td></tr>
+  <tr><td><code>Thesis/Scripts/DecisionEngine.cs</code></td><td>+49 / −7 γρ.</td><td><code>InterventionAccepted</code>, <code>CloseContent</code>, λήξη μόνο πριν την απάντηση</td></tr>
+  <tr><td><code>Thesis/Scripts/Editor/DecisionRulesCheck.cs</code></td><td>+18 γρ.</td><td>Ενότητα Η (9 έλεγχοι)</td></tr>
+  <tr><td><code>Thesis/Data/interventions.json</code></td><td>1 γραμμή</td><td>Κείμενο του <code>HELP_GENERAL</code></td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td>Νέο <code>ThesisUI</code> (80 νέα αντικείμενα και components). Κανένα αντικείμενο του μουσείου δεν αφαιρέθηκε ή άλλαξε</td></tr>
+  <tr><td><code>CLAUDE.md</code>, <code>Docs/Αναφορές/source/step6/</code></td><td>Τεκμηρίωση</td><td>Κατάσταση της Φάσης 6, αντίγραφα των δοκιμών</td></tr>
+</table>
+
+<h2>8. Περιορισμοί και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Μόνο στον simulator.</b> Η στόχευση, το grip και η θέση του πάνελ πρέπει να ελεγχθούν και στα γυαλιά Quest (μαζί με την τηλεμεταφορά, εκκρεμότητα από το Βήμα 2).</li>
+  <li><b>Το περιεχόμενο δεν έχει όριο χρόνου.</b> Αν ο επισκέπτης δεν το κλείσει, δεν έρχεται νέα αυτόματη παρέμβαση. Μπορεί να γίνει ρύθμιση στο <code>timing_config.json</code> αν χρειαστεί.</li>
+  <li><b>Τοίχοι.</b> Το πάνελ είναι 1 m μπροστά. Αν ο επισκέπτης σταθεί πιο κοντά σε τοίχο, μπορεί να κρυφτεί πίσω του. Δεν παρατηρήθηκε στις δοκιμές.</li>
+  <li><b>Simulator:</b> το Esc (επιστροφή από τον έλεγχο χειριστηρίου) «κολλάει» κάπου-κάπου, και κλικ έξω από το Game προκαλεί απώλεια tracking. Δεν επηρέασαν τα αποτελέσματα.</li>
+  <li><b>Το νέο κείμενο του <code>HELP_GENERAL</code></b> δεν έχει φανεί ακόμα στο Play (η διόρθωση έγινε μετά τις δοκιμές). Το πάνελ μικραίνει αυτόματα τα γράμματα αν χρειαστεί.</li>
+  <li><b>Από προηγούμενα βήματα:</b> διόρθωση ετικέτας της δοκιμής αντοχής <code>20261201_134552_3863</code>, θέση της ταμπέλας του <code>exhibit_disintegration_memory</code> (προς τον Γ. Ράπτη).</li>
+</ul>
+</div>
+
+<h2>9. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 7: Καταγραφή αποφάσεων και αποκρίσεων.</b></p>
+<ul>
+  <li>Αρχείο με <b>κάθε</b> αξιολόγηση του μηχανισμού, και τις «καμία παρέμβαση»: συνεδρία, χρόνος, πολιτική, περιοχή, έκθεμα, χαρακτηριστικά, κατηγορία, απόφαση, λόγος, κωδικός παρέμβασης.</li>
+  <li>Για όσες εμφανίστηκαν: χρόνος εμφάνισης, απόκριση (αποδοχή / απόρριψη / καμία), χρόνος απόκρισης, και η επόμενη αλληλεπίδραση με το έκθεμα.</li>
+  <li>Τα <code>LastInput</code> / <code>LastDecision</code> του μηχανισμού και τα γεγονότα της διεπαφής υπάρχουν ήδη για αυτό.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα Α: νέα scripts</h2>
+<h4>InterventionPanel.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/InterventionPanel.cs}}</code></pre>
+<h4>PanelButton.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/PanelButton.cs}}</code></pre>
+<h4>HeadFollow.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/HeadFollow.cs}}</code></pre>
+<h4>Editor/InterventionUIBuilder.cs</h4>
+<pre><code>{{FILE:Assets/Thesis/Scripts/Editor/InterventionUIBuilder.cs}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: αλλαγές στον μηχανισμό του Βήματος 5 (git diff 522672b → 9664a69)</h2>
+<pre><code>{{DIFF_RULES}}</code></pre>
+
+</body>
+</html>
