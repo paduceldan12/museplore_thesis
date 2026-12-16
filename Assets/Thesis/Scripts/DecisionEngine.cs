@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using UnityEngine;
 
 // Μηχανισμός αποφάσεων (Βήμα 5). Κάθε φορά που υπολογίζονται χαρακτηριστικά (1 s), μαζεύει
@@ -27,6 +28,16 @@ public class DecisionEngine : MonoBehaviour
     public DecisionRules.Decision LastDecision { get; private set; }
     public string Policy { get { return Config.policy; } }
 
+    // Από πού ήρθαν οι ρυθμίσεις (Βήμα 8). Αποθηκεύονται και με τη συνεδρία.
+    public const string ExternalConfigName = "timing_config.json";
+    public const string ExampleConfigName = "timing_config.example.json";
+    public const string SourceExternal = "external";   // εξωτερικό αρχείο στο persistentDataPath
+    public const string SourceBuiltIn = "built_in";    // το αρχείο του build
+    public const string SourceFallback = "fallback";   // αποτυχία φόρτωσης: μόνο βοήθεια κατ' απαίτηση
+    public string ConfigSource { get; private set; }
+    public string ConfigPath { get; private set; }
+    public string ConfigError { get; private set; }
+
     // Για τη διεπαφή (Βήμα 6): εμφάνιση (παρέμβαση, κατ' απαίτηση), αποδοχή («Ναι»: δείξε το περιεχόμενο)
     // και κλείσιμο (παρέμβαση, απόκριση ή "content_closed" όταν κλείνει το περιεχόμενο).
     public event Action<InterventionData, bool> InterventionShown;
@@ -46,18 +57,65 @@ public class DecisionEngine : MonoBehaviour
 
     private void Awake()
     {
-        Config = TimingConfig.Load(configFile, out string error);
+        LoadConfig();
+        WriteExample();
+    }
 
-        if (Config != null)
+    // Βήμα 8: οι ρυθμίσεις αλλάζουν χωρίς νέο build. Αν υπάρχει εξωτερικό timing_config.json στον φάκελο
+    // της εφαρμογής (persistentDataPath, στο Quest: Android/data/<εφαρμογή>/files/), ισχύει αυτό.
+    // Αλλιώς ισχύει το αρχείο του build (configFile). Αν αυτό που διαλέχτηκε είναι χαλασμένο, ισχύει
+    // η ασφαλής λειτουργία (μόνο βοήθεια κατ' απαίτηση): ποτέ σιωπηλά άλλο αρχείο από αυτό που διαλέχτηκε.
+    private void LoadConfig()
+    {
+        string external = Path.Combine(Application.persistentDataPath, ExternalConfigName);
+        string error;
+
+        if (File.Exists(external))
         {
-            Debug.Log("DecisionEngine: " + Config.Summary());
+            ConfigPath = external;
+            string text = null;
+            try { text = File.ReadAllText(external); }
+            catch (Exception e) { Debug.LogWarning("DecisionEngine: Δεν διαβάστηκε το " + external + ": " + e.Message); }
+
+            Config = TimingConfig.LoadText(text, out error);
+            ConfigSource = SourceExternal;
         }
         else
         {
-            Debug.LogWarning("DecisionEngine: Οι ρυθμίσεις δεν φορτώθηκαν (" + error + "). " +
+            ConfigPath = configFile != null ? configFile.name + " (build)" : "";
+            Config = TimingConfig.Load(configFile, out error);
+            ConfigSource = SourceBuiltIn;
+        }
+
+        if (Config != null)
+        {
+            ConfigError = "";
+            string from = ConfigSource == SourceExternal ? "εξωτερικό αρχείο " + ConfigPath : "αρχείο του build";
+            string message = "DecisionEngine: Ρυθμίσεις από " + from + ". " + Config.Summary();
+
+            // Στον Editor κίτρινο, για να μην ξεχαστεί ένα εξωτερικό αρχείο από κάποια δοκιμή.
+            if (ConfigSource == SourceExternal && Application.isEditor) Debug.LogWarning(message);
+            else Debug.Log(message);
+        }
+        else
+        {
+            ConfigError = error;
+            ConfigSource = SourceFallback;
+            Debug.LogWarning("DecisionEngine: Οι ρυθμίσεις δεν φορτώθηκαν από " + ConfigPath + " (" + error + "). " +
                              "Χωρίς αυτόματες παρεμβάσεις, μόνο βοήθεια κατ' απαίτηση.");
             Config = TimingConfig.OnDemandOnly();
         }
+    }
+
+    // Υπόδειγμα για τον διαχειριστή: αντίγραφο του αρχείου του build δίπλα στο σημείο όπου μπαίνει
+    // το εξωτερικό. Ξαναγράφεται σε κάθε εκκίνηση, ώστε να είναι πάντα ίδιο με το build.
+    private void WriteExample()
+    {
+        if (configFile == null) return;
+
+        string example = Path.Combine(Application.persistentDataPath, ExampleConfigName);
+        try { File.WriteAllText(example, configFile.text); }
+        catch (Exception e) { Debug.LogWarning("DecisionEngine: Δεν γράφτηκε το υπόδειγμα " + example + ": " + e.Message); }
     }
 
     private void Start()

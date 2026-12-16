@@ -10,7 +10,10 @@
 Χρήση:
   ML\\.venv\\Scripts\\python ML\\check_logs.py                   → η πιο πρόσφατη συνεδρία
   ML\\.venv\\Scripts\\python ML\\check_logs.py <session> [...]   → κωδικοί ή φάκελοι συνεδριών
-  επιλογή --window 60: το παράθυρο της επόμενης αλληλεπίδρασης (ίδιο με το Followup Window του DecisionLogger)
+  επιλογή --window 60: το παράθυρο της επόμενης αλληλεπίδρασης (χωρίς αυτή: από το session_config.json, αλλιώς 60)
+
+Τα όρια (πλήθος, διάστημα, επανάληψη) διαβάζονται από το session_config.json της συνεδρίας (Βήμα 8).
+Σε παλαιότερες συνεδρίες, από το timing_config.json του project, μόνο αν η πολιτική ταιριάζει.
 
 Τελειώνει με κωδικό 1 αν αποτύχει κάποιος έλεγχος.
 """
@@ -103,6 +106,27 @@ def check_session(folder, window, config):
         return rep
 
     dec, itv, ev, feat = data["decisions.csv"], data["interventions.csv"], data["events.csv"], data["features.csv"]
+
+    # ---- Ρυθμίσεις: της ίδιας της συνεδρίας (Βήμα 8), αλλιώς του project ----
+    sc_path = folder / "session_config.json"
+    if sc_path.exists():
+        sc = json.loads(sc_path.read_text(encoding="utf-8-sig"))
+        config = sc.get("timing") or {}
+        print(f"  Ρυθμίσεις της συνεδρίας: πολιτική {config.get('policy')}, από {sc.get('timingSource')}"
+              + (f" ({sc.get('timingError')})" if sc.get("timingError") else ""))
+        policies = {d["policy"] for d in dec}
+        rep.check("Α session_config.json: ίδιος κωδικός συνεδρίας και ίδια πολιτική με το decisions.csv",
+                  sc.get("sessionId") == sid and policies <= {config.get("policy")},
+                  f"{config.get('policy')}, από {sc.get('timingSource')}")
+        session_window = (sc.get("sampling") or {}).get("followupWindow", -1)
+        if window is None and session_window and session_window > 0:
+            window = session_window
+    else:
+        print("  Χωρίς session_config.json (συνεδρία πριν από το Βήμα 8): τα όρια ελέγχονται με το "
+              f"{CONFIG_FILE.name} του project, μόνο αν η πολιτική ταιριάζει.")
+    if window is None:
+        window = 60.0
+
     auto = [d for d in dec if d["kind"] == "auto"]
     help_ = [d for d in dec if d["kind"] == "help"]
     shows = [d for d in dec if d["decision"] == "show"]
@@ -255,7 +279,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
-    window = 60.0
+    window = None   # από το session_config.json, αλλιώς 60
     if "--window" in args:
         k = args.index("--window")
         window = float(args[k + 1])
@@ -267,8 +291,6 @@ def main():
     folders = [Path(a) if Path(a).is_dir() else DATA_ROOT / a for a in args]
 
     config = json.loads(CONFIG_FILE.read_text(encoding="utf-8")) if CONFIG_FILE.exists() else {}
-    print(f"Ρυθμίσεις: {CONFIG_FILE.name} του project (πολιτική {config.get('policy')}). "
-          "Οι έλεγχοι ορίων γίνονται μόνο αν η συνεδρία έχει την ίδια πολιτική.")
 
     total = Report()
     for folder in folders:

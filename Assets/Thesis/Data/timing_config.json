@@ -8,6 +8,7 @@
   "fixedPointDwellSeconds": 3,
   "contextMaxDistance": 4,
   "promptTimeoutSeconds": 20,
+  "debugMode": false,
   "allowedAreas": [
     "Lobby", "Room1", "Room2", "Room3", "Room4",
     "Room1Hall", "Room2Hall", "Room3Hall",

@@ -145,10 +145,10 @@
 | 5 | Μηχανισμός αποφάσεων και αρχείο ρυθμίσεων (Β5) | ✅ Έγινε (16/12/2026). 5α ρυθμίσεις, 5β κανόνες (Play: Λειτουργίες Α και Β), 5γ εργαλείο ελέγχου 55/55. Commit `522672b`. Αναφορά: `Docs/Αναφορές/Βήμα_5_Αναφορά.pdf` (commit `acbd733`). |
 | 6 | Πάνελ παρέμβασης και κουμπί βοήθειας | ✅ Έγινε (16/12/2026). 6α αποδοχή που κρατά την παρέμβαση ενεργή + scripts (κανόνες 64/64), 6β μενού που στήνει το `ThesisUI`, 6γ δοκιμές στο Play (Λειτουργίες Β και Γ, όλες οι αποκρίσεις). Commit `9664a69`. Αναφορά: `Docs/Αναφορές/Βήμα_6_Αναφορά.pdf`. |
 | 7 | Καταγραφή αποφάσεων | ✅ Έγινε (16/12/2026). 7α `decisions.csv` (κάθε αξιολόγηση), 7β `interventions.csv` (αποκρίσεις, επόμενη αλληλεπίδραση), 7γ `ML/check_logs.py` (27/27 στο Play, Λειτουργία Β). Commit `1f234f3`. Αναφορά: `Docs/Αναφορές/Βήμα_7_Αναφορά.pdf`. |
-| 8 | Debug overlay, επιλογή λειτουργίας | ⬜ |
+| 8 | Επιλογή λειτουργίας χωρίς νέο build, ρυθμίσεις με τη συνεδρία, debug overlay | ✅ Έγινε (16/12/2026). 8α εξωτερικό `timing_config.json`, 8β `session_config.json`, 8γ οθόνη debug, 8δ Play Α / Β / Γ (28 / 28 / 29). Commit «Φάση 8». |
 | 9 | Δοκιμές και μετρήσεις | ⬜ |
 
-**Ανοιχτή απόφαση (Φάση 8):** οι ρυθμίσεις του Β5 είναι πλέον στο `Assets/Thesis/Data/timing_config.json` (TextAsset). Μένει: να αλλάζουν **και στο Quest χωρίς νέο build** (π.χ. ανάγνωση από `persistentDataPath` αν υπάρχει αρχείο εκεί, αλλιώς το TextAsset) και να αποθηκεύονται μαζί με τα δεδομένα κάθε συνεδρίας.
+**Απόφαση Φάσης 8 (κλειστή):** εξωτερικό `persistentDataPath/timing_config.json` αν υπάρχει, αλλιώς το TextAsset του build· οι ρυθμίσεις αποθηκεύονται σε κάθε συνεδρία (`session_config.json`). Βλ. «Φάση 8: τι υπάρχει».
 
 ### Αναφορές ανά βήμα
 
@@ -276,7 +276,7 @@
 - `BehaviorLogger` 0,22–0,24 ms/δείγμα. Απώλειες εστίασης από κλικ εκτός Game, χωρίς επίπτωση.
 - Η Γκερνίκα είναι στο **Room1** (κοντά στην είσοδο από το Lobby), η Έναστρη Νύχτα στο **Center**.
 
-**Δεν έγινε ακόμα:** override ρυθμίσεων στο Quest και αποθήκευση με τη συνεδρία (Β8).
+**Β8:** override ρυθμίσεων και αποθήκευση με τη συνεδρία έγιναν στη Φάση 8.
 
 ### Φάση 6: τι υπάρχει (✅ 16/12/2026)
 
@@ -314,7 +314,7 @@
 - **`interventions.csv`** (19 στήλες): `session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay`. Πλαίσιο = της αξιολόγησης που την εμφάνισε. `target_exhibits` = `exhibitId|relatedExhibitId`. `response` όπως στο `events.csv`, ή `open_at_end` αν το Stop βρει αναπάντητη πρόταση· «Ναι» με ανοιχτό περιεχόμενο στο Stop → `accepted` με κενό `read_time`.
 - **Επόμενη αλληλεπίδραση:** η πρώτη `exhibit_select` / `info_open` με το σχετικό έκθεμα (της παρέμβασης ή της σύγκρισης) μέσα σε 60 s από την εμφάνιση· η γενική βοήθεια (χωρίς έκθεμα) μετρά οποιοδήποτε έκθεμα. Η γραμμή γράφεται όταν η παρέμβαση έχει κλείσει **και** βρέθηκε αλληλεπίδραση ή πέρασε το παράθυρο· στο Stop γράφονται όσες εκκρεμούν, με σειρά εμφάνισης.
 
-**`ML/check_logs.py`** (7γ, ανήκει και στο Β9 «Έλεγχος καταγραφής»): `ML\.venv\Scripts\python ML\check_logs.py [session …] [--window 60]` (χωρίς όρισμα: η πιο πρόσφατη). 27 έλεγχοι σε 6 ομάδες: Α αρχεία/στήλες · Β μία αξιολόγηση ανά γραμμή του `features.csv` με ίδια χαρακτηριστικά, χωρίς κενά > 1,5 s, γνωστοί λόγοι · Γ εμφανίσεις ίδιες σε decisions/events/interventions · Δ αποκρίσεις και χρόνοι ίδιοι με το `events.csv` · Ε επόμενη αλληλεπίδραση · ΣΤ κανόνες (ποτέ δύο μαζί, όχι κατά την αλληλεπίδραση, Γ χωρίς αυτόματες, όρια, όχι επανάληψη). Τα όρια τα διαβάζει από το `timing_config.json` του project και τα ελέγχει μόνο αν η πολιτική ταιριάζει (στο Β8 θα διαβάζει τις ρυθμίσεις της συνεδρίας). Κωδικός εξόδου 1 αν αποτύχει κάτι. **Πιάνει τα λάθη:** 8 / 8 επίτηδες χαλασμένα αντίγραφα (scratchpad).
+**`ML/check_logs.py`** (7γ, ανήκει και στο Β9 «Έλεγχος καταγραφής»): `ML\.venv\Scripts\python ML\check_logs.py [session …] [--window 60]` (χωρίς όρισμα: η πιο πρόσφατη). 27 έλεγχοι σε 6 ομάδες: Α αρχεία/στήλες · Β μία αξιολόγηση ανά γραμμή του `features.csv` με ίδια χαρακτηριστικά, χωρίς κενά > 1,5 s, γνωστοί λόγοι · Γ εμφανίσεις ίδιες σε decisions/events/interventions · Δ αποκρίσεις και χρόνοι ίδιοι με το `events.csv` · Ε επόμενη αλληλεπίδραση · ΣΤ κανόνες (ποτέ δύο μαζί, όχι κατά την αλληλεπίδραση, Γ χωρίς αυτόματες, όρια, όχι επανάληψη). Τα όρια τα διαβάζει από το `timing_config.json` του project και τα ελέγχει μόνο αν η πολιτική ταιριάζει (από τη Φάση 8 διαβάζει το `session_config.json` της συνεδρίας, βλ. παρακάτω). Κωδικός εξόδου 1 αν αποτύχει κάτι. **Πιάνει τα λάθη:** 8 / 8 επίτηδες χαλασμένα αντίγραφα (scratchpad).
 
 **Δοκιμές:**
 - Έξω από το Unity: 7α 8 / 8, 7β 12 / 12.
@@ -322,12 +322,44 @@
 - `20261216_181946_5402` (7β, adaptive): 4 βοήθειες (Όχι + grip στο `exhibit_002` σε 13,7 s · Ναι → Κλείσιμο · `no_response` 20,0 s · Ναι και Stop). `check_logs` 27 / 27, 0,068 ms/γραμμή.
 - `20261216_182822_6731` (7γ, Β `fixed_points`): **OBS_GUERNICA αυτόματα στο 60,017** → Ναι 18,9 s → Κλείσιμο 0,7 s → grip στη Γκερνίκα (επόμενη αλληλεπίδραση σε 39,8 s) · «?» → Όχι 9,9 s. 197 αξιολογήσεις (`already_shown` 77, `min_interval` 70, `intervention_active` 29, `features_invalid` 14, `interacting` 5). `check_logs` **27 / 27**, 0,046 ms/γραμμή. Η πολιτική επανήλθε σε `adaptive`.
 
+### Φάση 8: τι υπάρχει (✅ 16/12/2026)
+
+**8α: ρυθμίσεις χωρίς νέο build.**
+- `TimingConfig.LoadText(text, out error)` (ίδιος έλεγχος με το `Load(TextAsset)`· άλλο όνομα, γιατί το `Load(null, …)` του εργαλείου κανόνων γινόταν διφορούμενο: CS0121).
+- `DecisionEngine.LoadConfig()`: αν υπάρχει `Application.persistentDataPath/timing_config.json` (PC: `%USERPROFILE%\AppData\LocalLow\HO\VR MusePlore\`, Quest: `Android/data/<εφαρμογή>/files/`), ισχύει αυτό· αλλιώς το αρχείο του build. Αν αυτό που διαλέχτηκε είναι χαλασμένο → `OnDemandOnly()` (ποτέ σιωπηλά άλλο αρχείο). `ConfigSource` = `external` / `built_in` / `fallback`, `ConfigPath`, `ConfigError`. Στον Editor το εξωτερικό βγάζει κίτρινο μήνυμα (να μην ξεχαστεί).
+- Σε κάθε εκκίνηση γράφεται `timing_config.example.json` (αντίγραφο του build) δίπλα στο σημείο του εξωτερικού.
+- Δοκιμές: έξω από το Unity 11 / 11 · Play: build (`185420_3921`), εξωτερικό `on_demand` (`190738_9411`, 18 / 18 `policy_on_demand`), χαλασμένο JSON (`191726_4372`, fallback με τον λόγο).
+
+**8β: `SessionConfigWriter.cs`** (στο `ThesisSystems`, πεδία κενά: τα βρίσκει με `GetComponent` στο ίδιο GameObject). Στο `Start` γράφει **`session_config.json`** στον φάκελο της συνεδρίας: `sessionId, startedLocal, platform, device, unityVersion, appVersion, timingSource, timingPath, timingError, timing{…όλο το TimingConfig}, features{windowSeconds…maxGap}, sampling{sampleInterval, areaCheckInterval, gazeMarginAngle, gazeMaxDistance, checkLineOfSight, sightMargin, followupWindow}, model{loaded, file, created, sklearnVersion, maxDepth, trainSessions, testAccuracy, features[]}, interventionCount`. Νέα ιδιότητα `BehaviorClassifier.Model`. Οι float γράφονται με πλήρη ακρίβεια (π.χ. 0.15000000596046448).
+- **`check_logs.py`:** αν υπάρχει `session_config.json`, όρια και παράθυρο επόμενης αλληλεπίδρασης από εκεί (το `--window` υπερισχύει) + νέος έλεγχος «ίδιος κωδικός και ίδια πολιτική με το `decisions.csv`» (28 έλεγχοι). Χωρίς αυτό (παλιές συνεδρίες) όπως πριν. Πιάνει 4 / 4 επίτηδες λάθη (πολιτική, κωδικός, παράθυρο 30, μέγιστο 0).
+- Δοκιμές: C# 10 / 10 · Play `192405_3370` 28 / 28.
+
+**8γ: οθόνη debug.**
+- `timing_config.json`: νέο `"debugMode": false` (παλιά αρχεία χωρίς αυτό → false). `Summary()` γράφει «| debug: ναι».
+- **`DebugOverlay.cs`** (`[DefaultExecutionOrder(110)]`, στο `ThesisDebug`): ακούει `Evaluated` / `InterventionShown` / `Accepted` / `Closed`. Δείχνει t, πολιτική + πηγή, 6 χαρακτηριστικά + valid, κατηγορία + ηλικία, περιοχή, έκθεμα, αλληλεπίδραση, απόφαση (αυτόματη/βοήθεια, ΕΜΦΑΝΙΣΗ/ΚΑΜΙΑ) + λόγος, ενεργή παρέμβαση (πρόταση/περιεχόμενο), αυτόματες N / μέγιστο. Ανοίγει από το `debugMode` ή με **F9** (laptop: Fn+F9). Γράφει `debug_on` / `debug_off` στο `events.csv`. Κλειστή δεν ξαναγράφει κείμενο· ανοιχτή ~2,5 μs ανά ανανέωση. Μόνο διαβάζει.
+- **`Editor/DebugOverlayBuilder.cs`**: μενού **Thesis → Δημιουργία οθόνης debug**. `ThesisDebug` → `Panel` (world-space 600×340 mm, 1 m μπροστά, 0,55 m δεξιά, στο ύψος των ματιών, φόντο 92%, κείμενο 16–20 mm, `HeadFollow` με `maxAngle` 45°), layer UI, **χωρίς collider**. Χρησιμοποιεί τα `WorldCanvas`/`Text`/`SetLayer` του `InterventionUIBuilder` (έγιναν `internal`). Η πρώτη εκδοχή (460×300, 11–15 mm) δεν διαβαζόταν.
+- Δοκιμές: έξω από το Unity 19 / 19, κανόνες 64 / 64 · Play `193215_7400` (F9, 28 / 28) και `194238_5587` (μετά τη μεγέθυνση). Screenshot: `Docs/Αναφορές/source/step8/debug_overlay_8c.png`.
+
+**8δ: οι τρεις λειτουργίες, ίδια διαδρομή (Lobby → Room1 → στάση στη Γκερνίκα → «?»), αλλαγή μόνο του εξωτερικού αρχείου (`debugMode: true`):**
+
+| | Α `adaptive` | Β `fixed_points` | Γ `on_demand` |
+|---|---|---|---|
+| Συνεδρία | `20261216_201558_4239` | `20261216_201059_4818` | `20261216_202013_2852` |
+| Αυτόματη | OBS_GUERNICA 60,3 s (`prolonged_observation` 18 s) → `no_response` | OBS_GUERNICA 60,3 s (προκαθορισμένο σημείο) → `no_response` | καμία (118 / 118 `policy_on_demand`) |
+| «?» | Ναι → Κλείσιμο, Όχι | Ναι → Κλείσιμο, Όχι | Ναι → Κλείσιμο, ×, Όχι |
+| `check_logs` | 28 / 28 | 28 / 28 | 29 / 29 |
+
+- Τα τρία `session_config.json` (45 πεδία) διαφέρουν **μόνο** σε `sessionId`, `startedLocal`, `timing.policy`.
+- Στη Β το `debug_on` γράφτηκε πριν από το `session_start` (τυχαία σειρά `Start`)· διορθώθηκε με `[DefaultExecutionOrder(110)]` (Α, Γ σωστά).
+- Το εξωτερικό αρχείο σβήστηκε στο τέλος.
+
 ### Εκκρεμότητες
 
 - **HELP_GENERAL:** διορθώθηκε στη Φάση 6 (grip, joystick/τηλεμεταφορά, κουμπί «?»).
 - Το πρώτο δείγμα μπορεί να έχει κενό `area_id`.
 - Teleport/snap turn: έλεγχος στα γυαλιά Quest.
-- Ρυθμίσεις στον Inspector (`FeatureExtractor`, `BehaviorLogger` κ.λπ.): να αποθηκεύονται με τα δεδομένα της συνεδρίας (Β8). Οι ρυθμίσεις του Β5 είναι ήδη σε αρχείο.
+- Ρυθμίσεις στον Inspector (`FeatureExtractor`, `BehaviorLogger` κ.λπ.): αποθηκεύονται πλέον στο `session_config.json` (Φάση 8). Αλλάζουν μόνο από τον Inspector (όχι από το εξωτερικό αρχείο).
+- Παρατήρηση (Φάση 8γ, για την αναφορά): αυτόματη βοήθεια 0,27 s μετά το κλείσιμο πάνελ πληροφοριών (συνεδρία `193215_7400`). Σωστό κατά την εκφώνηση (αναστολή μόνο **όσο** υπάρχει αλληλεπίδραση). Πιθανή μελλοντική ρύθμιση `suspendAfterInteractionSeconds` (δική μου πρόταση, δεν έγινε).
 - `time_since_intervention`: μετρά από την αρχή της συνεδρίας μέχρι το πρώτο `intervention_shown`. Από τη Φάση 5 το γράφει ο `DecisionEngine` (επιβεβαιώθηκε στο Play: 73,32 = 171,42 − 98,10).
 - **Διόρθωση ετικέτας της δοκιμής αντοχής `20261201_134552_3863`** (F1 → `repeated_movement`) στο `label_corrections.csv`: εκκρεμεί απόφαση του χρήστη. Μετά πρέπει να ξανατρέξει το `train.py` (το δέντρο δεν αλλάζει, γιατί η συνεδρία είναι stress).
 

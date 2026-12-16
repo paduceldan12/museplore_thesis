@@ -21,6 +21,9 @@ public class BehaviorClassifier : MonoBehaviour
     private DecisionTreeModel model;
     private static readonly CultureInfo inv = CultureInfo.InvariantCulture;
 
+    // Τα στοιχεία του φορτωμένου μοντέλου (Βήμα 8: αποθηκεύονται με τη συνεδρία). null χωρίς μοντέλο.
+    public DecisionTreeModel Model { get { return IsLoaded ? model : null; } }
+
         private void Awake()
     {
         LoadModel(modelFile);

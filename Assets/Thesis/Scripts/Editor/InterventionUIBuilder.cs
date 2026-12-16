@@ -100,7 +100,7 @@ public static class InterventionUIBuilder
     }
 
     // World-space canvas με HeadFollow, τοποθετημένο ήδη μπροστά από την κάμερα για να φαίνεται στο Scene.
-    private static GameObject WorldCanvas(string name, Transform parent, Vector2 sizeMm, Transform head,
+    internal static GameObject WorldCanvas(string name, Transform parent, Vector2 sizeMm, Transform head,
                                           float distance, float height, float side)
     {
         GameObject go = new GameObject(name, typeof(RectTransform));
@@ -135,7 +135,7 @@ public static class InterventionUIBuilder
         return go;
     }
 
-    private static TMP_Text Text(string name, Transform parent, Vector2 position, Vector2 size, float fontSize,
+    internal static TMP_Text Text(string name, Transform parent, Vector2 position, Vector2 size, float fontSize,
                                  FontStyles style, Color color, TextAlignmentOptions align, string text)
     {
         GameObject go = new GameObject(name, typeof(RectTransform));
@@ -185,7 +185,7 @@ public static class InterventionUIBuilder
         text.textWrappingMode = TextWrappingModes.NoWrap;
     }
 
-    private static void SetLayer(Transform t, int layer)
+    internal static void SetLayer(Transform t, int layer)
     {
         t.gameObject.layer = layer;
         foreach (Transform child in t)

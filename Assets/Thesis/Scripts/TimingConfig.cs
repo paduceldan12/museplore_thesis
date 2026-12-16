@@ -19,6 +19,7 @@ public class TimingConfig
     public float fixedPointDwellSeconds;
     public float contextMaxDistance;
     public float promptTimeoutSeconds;
+    public bool debugMode;              // Βήμα 8: οθόνη debug από την αρχή (και με F9 στο PC)
     public string[] allowedAreas;
     public CategoryRule[] categoryRules;
 
@@ -31,9 +32,16 @@ public class TimingConfig
     public static TimingConfig Load(TextAsset file, out string error)
     {
         if (file == null) { error = "δεν ορίστηκε αρχείο"; return null; }
+        return LoadText(file.text, out error);
+    }
+
+    // Το ίδιο, από κείμενο (Βήμα 8: εξωτερικό αρχείο, π.χ. στο Quest χωρίς νέο build).
+    public static TimingConfig LoadText(string text, out string error)
+    {
+        if (string.IsNullOrWhiteSpace(text)) { error = "άδειο αρχείο"; return null; }
 
         TimingConfig config;
-        try { config = JsonUtility.FromJson<TimingConfig>(file.text); }
+        try { config = JsonUtility.FromJson<TimingConfig>(text); }
         catch (Exception e) { error = "λάθος JSON: " + e.Message; return null; }
 
         if (config == null) { error = "άδειο αρχείο"; return null; }
@@ -102,7 +110,8 @@ public class TimingConfig
                " | έως " + maxAutoPerVisit + " αυτόματες" +
                " | χωρίς επανάληψη: " + (noRepeat ? "ναι" : "όχι") +
                " | αναστολή σε αλληλεπίδραση: " + (suspendWhileInteracting ? "ναι" : "όχι") +
-               " | " + allowedAreas.Length + " περιοχές, " + categoryRules.Length + " κανόνες κατηγοριών";
+               " | " + allowedAreas.Length + " περιοχές, " + categoryRules.Length + " κανόνες κατηγοριών" +
+               (debugMode ? " | debug: ναι" : "");
     }
 }
 
