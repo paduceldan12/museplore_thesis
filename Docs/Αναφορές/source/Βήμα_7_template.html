@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 7</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+  img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  td.num, th.num { text-align: right; }
+  .cm td, .cm th { text-align: center; }
+  .cm td.diag { background: var(--ok-soft); font-weight: 600; }
+  .cm td.bad { background: var(--warn-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 7</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Καταγραφή αποφάσεων και αποκρίσεων</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος:</b> 16/12/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 16/12/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>32f4b82</code> (αναφορά Βήματος 6) &nbsp;·&nbsp; <b>Commit Βήματος 7:</b> <code>1f234f3</code>
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Ο μηχανισμός καταγράφει πλέον όχι μόνο τη συμπεριφορά του επισκέπτη αλλά και <b>τις δικές του αποφάσεις</b>. Ένα νέο component, ο <code>DecisionLogger</code>, γράφει δύο αρχεία CSV σε κάθε συνεδρία: το <code>decisions.csv</code>, με <b>μία γραμμή για κάθε αξιολόγηση</b> (κάθε δευτερόλεπτο και κάθε αίτηση βοήθειας, <b>και όταν η απόφαση είναι «καμία παρέμβαση»</b>), και το <code>interventions.csv</code>, με μία γραμμή για κάθε παρέμβαση που εμφανίστηκε: απόκριση, χρόνος απόκρισης, χρόνος ανάγνωσης και η <b>επόμενη αλληλεπίδραση με το σχετικό έκθεμα</b>. Ένα script Python (<code>ML/check_logs.py</code>) ελέγχει αυτόματα ότι τα αρχεία μιας συνεδρίας είναι πλήρη και συμφωνούν μεταξύ τους (27 έλεγχοι). Σε δύο δοκιμές στο Play έδωσε <b>27 / 27</b> στην καθεμία, και έπιασε και τα <b>8 / 8</b> επίτηδες χαλασμένα αντίγραφα. Η καταγραφή κοστίζει <b>0,03–0,07 ms ανά αξιολόγηση</b>, μία φορά το δευτερόλεπτο.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και πώς καλύφθηκε</h2>
+<table>
+  <tr><th style="width:38%">Ζητούμενο (Βήμα 7)</th><th>Υλοποίηση</th><th style="width:11%">Κατάσταση</th></tr>
+  <tr><td>Καταγραφή <b>κάθε</b> αξιολόγησης της δυνατότητας ενεργοποίησης παρέμβασης</td><td><code>decisions.csv</code>: μία γραμμή κάθε 1 s (<code>kind=auto</code>) και σε κάθε πάτημα του «?» (<code>kind=help</code>)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Κωδικός συνεδρίας και χρονική στιγμή</td><td><code>session_id</code>, <code>t</code> (s από την αρχή της συνεδρίας)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Ενεργή πολιτική χρονισμού</td><td><code>policy</code> (<code>adaptive</code> / <code>fixed_points</code> / <code>on_demand</code>) σε κάθε γραμμή</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Περιοχή ή έκθεμα του επισκέπτη</td><td><code>area_id</code>, <code>exhibit_id</code> (το έκθεμα που βλέπουν οι κανόνες: βλέμμα, αλλιώς πλησιέστερο ≤ 4 m)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χαρακτηριστικά συμπεριφοράς που χρησιμοποιήθηκαν</td><td>Τα 6 χαρακτηριστικά του μοντέλου και το <code>valid</code>, με τις ίδιες στρογγυλοποιήσεις με το <code>features.csv</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Κατηγορία συμπεριφοράς</td><td><code>category</code> και <code>category_age</code> (πόσα s μένει ίδια)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Απόφαση: εμφάνιση ή μη εμφάνιση</td><td><code>decision</code> = <code>show</code> / <code>none</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Λόγος της απόφασης</td><td><code>reason</code>: ο πρώτος κανόνας που απέτυχε (π.χ. <code>min_interval</code>, <code>no_candidate</code>) ή <code>rules_passed</code> / <code>help_request</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Κωδικός της παρέμβασης, εφόσον υπάρχει</td><td><code>intervention_id</code>, μόνο στις γραμμές <code>show</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Για όσες εμφανίστηκαν: χρόνος εμφάνισης</td><td><code>interventions.csv</code>: <code>shown_t</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Αποδοχή, απόρριψη ή απουσία απόκρισης</td><td><code>response</code>: <code>accepted</code> / <code>dismissed</code> / <code>closed</code> / <code>no_response</code> / <code>superseded</code> / <code>open_at_end</code></td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χρόνος μέχρι την απόκριση</td><td><code>response_t</code>, <code>response_time</code> (και <code>read_time</code> μετά το «Ναι»)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Επακόλουθη αλληλεπίδραση με το σχετικό έκθεμα</td><td><code>followup_exhibit</code>, <code>followup_event</code>, <code>followup_t</code>, <code>followup_delay</code> (ενότητα 4.2)</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Δομημένη μορφή (CSV ή JSON), ανάλυση ανεξάρτητα από την εφαρμογή</td><td>CSV, UTF-8, τελεία στους δεκαδικούς. Διαβάζονται από το <code>check_logs.py</code> χωρίς το Unity</td><td><span class="tag ok">Έγινε</span></td></tr>
+  <tr><td>Χωρίς βάση δεδομένων ή πλατφόρμα ανάλυσης</td><td>Τοπικά αρχεία στον φάκελο της συνεδρίας</td><td><span class="tag ok">Τηρείται</span></td></tr>
+</table>
+<div class="box info">
+  <p><b>Επιλογές πέρα από την εκφώνηση:</b> το «σχετικό έκθεμα» και το παράθυρο των <b>60 s</b> για την επόμενη αλληλεπίδραση (ρύθμιση <code>followupWindow</code> στον Inspector), ο κανόνας για τη γενική βοήθεια (που δεν έχει έκθεμα), ο χρόνος ανάγνωσης (<code>read_time</code>) και η τιμή <code>open_at_end</code>.</p>
+  <p><b>Από το Βήμα 9, νωρίτερα:</b> το <code>ML/check_logs.py</code> είναι τυπικά ο «Έλεγχος καταγραφής» του Βήματος 9. Φτιάχτηκε τώρα, γιατί είναι ο πιο αξιόπιστος τρόπος να ελεγχθεί το Βήμα 7. Στη Φάση 9 απλώς θα ξανατρέξει.</p>
+  <p><b>Για το Βήμα 8:</b> οι ρυθμίσεις του μηχανισμού (όρια, διαστήματα) δεν αποθηκεύονται ακόμα με κάθε συνεδρία. Γράφεται μόνο η πολιτική, σε κάθε γραμμή. Η αποθήκευση όλων των ρυθμίσεων ανήκει στο Βήμα 8.</p>
+</div>
+
+<h2>2. Αρχιτεκτονική</h2>
+<div class="flow">FeatureExtractor ─ κάθε 1 s ─► DecisionEngine.OnFeatures ─► Rules.Evaluate ─┐
+Κουμπί «?»  ──────────────► DecisionEngine.RequestHelp ─► Rules.RequestHelp ─┤
+                                                                              ▼
+                         Evaluated(είσοδος, απόφαση, χαρακτηριστικά, help) ──► DecisionLogger ──► decisions.csv
+                         (πριν από την εμφάνιση)
+
+DecisionEngine ── InterventionShown / Accepted / Closed ──► DecisionLogger ──┐
+EventLogger    ── EventLogged (exhibit_select, info_open) ──► DecisionLogger ──┴──► interventions.csv</div>
+<ul>
+  <li><b>Μία μόνο αλλαγή στον μηχανισμό:</b> ένα νέο γεγονός <code>Evaluated</code> (+10 γραμμές στο <code>DecisionEngine</code>), που στέλνεται σε κάθε αξιολόγηση. Οι κανόνες δεν άλλαξαν, άρα το εργαλείο ελέγχου του Βήματος 5 (64 / 64) ισχύει όπως είναι.</li>
+  <li>Το <code>Evaluated</code> στέλνεται <b>πριν</b> από την εμφάνιση της παρέμβασης. Έτσι ο logger ξέρει ποια αξιολόγηση την εμφάνισε (περιοχή, έκθεμα, κατηγορία) όταν φτάσει το <code>InterventionShown</code>.</li>
+  <li>Ο <code>DecisionLogger</code> μόνο ακούει. Ακούει τα ίδια γεγονότα με το πάνελ του Βήματος 6 και τα γεγονότα του <code>EventLogger</code> (Βήμα 2). Δεν αλλάζει τίποτα στη λειτουργία, και τα scripts του μουσείου δεν άλλαξαν.</li>
+  <li><b>Σύνδεση:</b> δύο πεδία στον Inspector (<b>Session</b>, <b>Engine</b>). Τα γεγονότα του μουσείου τα παίρνει από τον <code>EventLogger</code> που έχει ήδη ο μηχανισμός.</li>
+</ul>
+<p>Το Βήμα 7 έγινε σε τρεις φάσεις: <b>7α</b> <code>decisions.csv</code> · <b>7β</b> <code>interventions.csv</code> · <b>7γ</b> έλεγχος με <code>check_logs.py</code> και δοκιμή στη Λειτουργία Β.</p>
+
+<h2>3. Κάθε αξιολόγηση: <code>decisions.csv</code> (7α)</h2>
+<table>
+  <tr><th style="width:24%">Στήλη</th><th>Περιεχόμενο</th></tr>
+  <tr><td><code>session_id</code>, <code>t</code></td><td>Κωδικός συνεδρίας, χρόνος σε s (3 δεκαδικά)</td></tr>
+  <tr><td><code>kind</code></td><td><code>auto</code>: η αξιολόγηση κάθε δευτερολέπτου · <code>help</code>: πάτημα του «?»</td></tr>
+  <tr><td><code>policy</code></td><td>Η ενεργή πολιτική</td></tr>
+  <tr><td><code>area_id</code>, <code>exhibit_id</code></td><td>Περιοχή και έκθεμα του πλαισίου, όπως τα είδαν οι κανόνες</td></tr>
+  <tr><td><code>valid</code></td><td>1 αν το χρονικό παράθυρο είχε αρκετά δεδομένα</td></tr>
+  <tr><td><code>avg_speed</code> … <code>returns</code></td><td>Τα 6 χαρακτηριστικά του μοντέλου (Βήμα 4), με τη μορφή του <code>features.csv</code>: ταχύτητα με 3 δεκαδικά, χρόνοι με 2</td></tr>
+  <tr><td><code>category</code>, <code>category_age</code></td><td>Κατηγορία του μοντέλου (ή <code>unknown</code>) και πόσα s μένει ίδια</td></tr>
+  <tr><td><code>interacting</code></td><td>1 αν είναι ανοιχτό το πάνελ πληροφοριών του μουσείου</td></tr>
+  <tr><td><code>decision</code>, <code>reason</code>, <code>intervention_id</code></td><td>Απόφαση, λόγος, κωδικός (μόνο όταν <code>show</code>)</td></tr>
+</table>
+<p>Απόσπασμα από τη δοκιμή της ενότητας 7.3 (Λειτουργία Β). Στο 60,017 οι κανόνες πέρασαν και εμφανίστηκε η <code>OBS_GUERNICA</code>. Στα επόμενα δευτερόλεπτα ο λόγος είναι <code>intervention_active</code>. Στο 111,591 υπάρχει αίτηση βοήθειας ανάμεσα σε δύο αυτόματες αξιολογήσεις:</p>
+<pre><code>{{DEC_EXCERPT}}</code></pre>
+<ul>
+  <li>Οι αυτόματες αξιολογήσεις έχουν <b>τον ίδιο χρόνο</b> με τις γραμμές του <code>features.csv</code>, γιατί γίνονται στο ίδιο γεγονός (<code>FeaturesComputed</code>). Έτσι οι δύο πίνακες ενώνονται με το <code>t</code>.</li>
+  <li>Ο χρόνος <code>t</code> μιας αίτησης βοήθειας είναι η στιγμή του πατήματος. Τα χαρακτηριστικά είναι του τελευταίου υπολογισμού.</li>
+  <li>Η γραμμή γράφεται σε buffer στη μνήμη. Ο buffer αδειάζει στον δίσκο κάθε 2 s, όπως στα αρχεία του Βήματος 2.</li>
+</ul>
+
+<h2>4. Κάθε παρέμβαση: <code>interventions.csv</code> (7β)</h2>
+<h3>4.1 Στήλες</h3>
+<table>
+  <tr><th style="width:28%">Στήλη</th><th>Περιεχόμενο</th></tr>
+  <tr><td><code>intervention_id</code>, <code>type</code></td><td>Κωδικός και τύπος (<code>observation</code> / <code>comparison</code> / <code>help_offer</code>)</td></tr>
+  <tr><td><code>trigger</code></td><td><code>auto</code> (απόφαση του μηχανισμού) ή <code>help</code> (κουμπί «?»)</td></tr>
+  <tr><td><code>policy</code>, <code>area_id</code>, <code>exhibit_id</code>, <code>category</code></td><td>Από την αξιολόγηση που εμφάνισε την παρέμβαση</td></tr>
+  <tr><td><code>target_exhibits</code></td><td>Το έκθεμα της παρέμβασης και, στη σύγκριση, το δεύτερο έκθεμα (<code>a|b</code>). Κενό στη γενική βοήθεια</td></tr>
+  <tr><td><code>shown_t</code></td><td>Χρόνος εμφάνισης</td></tr>
+  <tr><td><code>response</code>, <code>response_t</code>, <code>response_time</code></td><td>Απόκριση, πότε, και πόσα s μετά την εμφάνιση</td></tr>
+  <tr><td><code>content_closed_t</code>, <code>read_time</code></td><td>Μόνο μετά το «Ναι»: πότε έκλεισε το περιεχόμενο και πόσα s φαινόταν</td></tr>
+  <tr><td><code>followup_exhibit</code>, <code>followup_event</code>, <code>followup_t</code>, <code>followup_delay</code></td><td>Η επόμενη αλληλεπίδραση με το σχετικό έκθεμα (4.2), αν έγινε</td></tr>
+</table>
+<p><b>Τιμές της απόκρισης:</b> <code>accepted</code> («Ναι») · <code>dismissed</code> («Όχι») · <code>closed</code> (×) · <code>no_response</code> (20 s χωρίς απάντηση) · <code>superseded</code> (ο επισκέπτης πάτησε «?» πάνω στην πρόταση) · <code>open_at_end</code> (η συνεδρία τελείωσε ενώ η πρόταση περίμενε απάντηση). Αν η συνεδρία τελειώσει μετά το «Ναι» με το περιεχόμενο ανοιχτό, η απόκριση μένει <code>accepted</code> και το <code>read_time</code> μένει κενό.</p>
+
+<h3>4.2 Επόμενη αλληλεπίδραση με το σχετικό έκθεμα</h3>
+<ul>
+  <li><b>Τι μετρά:</b> η <b>πρώτη</b> επιλογή εκθέματος (<code>exhibit_select</code>, grip στην ταμπέλα) ή άνοιγμα πληροφοριών (<code>info_open</code>) για το σχετικό έκθεμα, από τη στιγμή της εμφάνισης και για <b>60 s</b>. Μετρά ό,τι κι αν απάντησε ο επισκέπτης: και μετά από «Όχι» μπορεί να πάει μόνος του στο έκθεμα.</li>
+  <li><b>Σχετικό έκθεμα:</b> το <code>exhibitId</code> της παρέμβασης και, στη σύγκριση, το <code>relatedExhibitId</code>. Αλληλεπίδραση με άλλο έκθεμα δεν μετρά.</li>
+  <li><b>Γενική βοήθεια:</b> δεν έχει έκθεμα, οπότε μετρά η πρώτη αλληλεπίδραση με <b>οποιοδήποτε</b> έκθεμα. Η βοήθεια εξηγεί πώς ανοίγουν οι πληροφορίες, οπότε αυτό δείχνει αν χρησιμοποιήθηκε.</li>
+  <li><b>Πότε γράφεται η γραμμή:</b> όταν η παρέμβαση έχει κλείσει <b>και</b> είτε βρέθηκε αλληλεπίδραση είτε πέρασαν τα 60 s. Με το τέλος της συνεδρίας γράφονται όσες εκκρεμούν, με ό,τι είναι γνωστό. Οι γραμμές μπαίνουν με τη σειρά εμφάνισης.</li>
+</ul>
+
+<h2>5. Αυτόματος έλεγχος: <code>ML/check_logs.py</code> (7γ)</h2>
+<p>Το script διαβάζει τα τέσσερα αρχεία μιας συνεδρίας (<code>decisions</code>, <code>interventions</code>, <code>events</code>, <code>features</code>) και ελέγχει ότι είναι πλήρη και ότι λένε το ίδιο. Τρέχει χωρίς το Unity:</p>
+<pre><code>ML\.venv\Scripts\python ML\check_logs.py                     (η πιο πρόσφατη συνεδρία)
+ML\.venv\Scripts\python ML\check_logs.py &lt;session&gt; [...] [--window 60]</code></pre>
+<table>
+  <tr><th style="width:20%">Ομάδα</th><th>Έλεγχοι</th></tr>
+  <tr><td><b>Α</b> Αρχεία (8)</td><td>Υπάρχουν και τα 4, με σωστή επικεφαλίδα, σωστό αριθμό στηλών σε κάθε γραμμή και ίδιο κωδικό συνεδρίας</td></tr>
+  <tr><td><b>Β</b> Αξιολογήσεις (6)</td><td>Μία αυτόματη αξιολόγηση για κάθε γραμμή του <code>features.csv</code>, με τον ίδιο χρόνο · ίδια χαρακτηριστικά και <code>valid</code> · ο χρόνος δεν πάει πίσω · κανένα κενό &gt; 1,5 s · μία πολιτική · γνωστοί λόγοι, και <code>show</code> ⇔ κωδικός παρέμβασης</td></tr>
+  <tr><td><b>Γ</b> Εμφανίσεις (4)</td><td>Ίδιος αριθμός στα τρία αρχεία · σειρά εμφάνισης · ίδιοι χρόνοι, κωδικοί και τρόπος (auto/help) · κάθε βοήθεια έχει αξιολόγηση</td></tr>
+  <tr><td><b>Δ</b> Αποκρίσεις (3)</td><td>Κάθε απόκριση, χρόνος απόκρισης και χρόνος ανάγνωσης ίδια με το <code>events.csv</code> · καμία απόκριση στο <code>events.csv</code> χωρίς γραμμή · <code>no_response</code> στα 20 s</td></tr>
+  <tr><td><b>Ε</b> Επόμενη αλληλεπίδραση (1)</td><td>Το script βρίσκει μόνο του την πρώτη σχετική αλληλεπίδραση μέσα στο παράθυρο από το <code>events.csv</code> και τη συγκρίνει με το αρχείο</td></tr>
+  <tr><td><b>ΣΤ</b> Κανόνες (5)</td><td>Ποτέ δύο παρεμβάσεις μαζί · καμία αυτόματη με ανοιχτό πάνελ πληροφοριών · στη Λειτουργία Γ καμία αυτόματη · μέγιστο πλήθος και ελάχιστο διάστημα (από το <code>timing_config.json</code>, μόνο αν η πολιτική ταιριάζει) · καμία επανάληψη αυτόματης</td></tr>
+</table>
+<p>Το script τελειώνει με κωδικό 1 αν αποτύχει έστω ένας έλεγχος, οπότε μπορεί να χρησιμοποιηθεί και σε αυτόματες δοκιμές (Βήμα 9).</p>
+
+<h3>5.1 Πιάνει τα λάθη;</h3>
+<p>Ένας έλεγχος που περνά πάντα δεν αποδεικνύει τίποτα. Γι' αυτό φτιάχτηκαν <b>8 αντίγραφα</b> της συνεδρίας της ενότητας 7.2, το καθένα με ένα επίτηδες λάθος (στο scratchpad, τα αρχικά δεν άλλαξαν):</p>
+<table>
+  <tr><th style="width:38%">Λάθος στο αντίγραφο</th><th>Έλεγχοι που απέτυχαν</th><th style="width:12%">Αποτέλεσμα</th></tr>
+  <tr><td>Σβήστηκε μία αξιολόγηση</td><td>Β: 86 / 87 αξιολογήσεις, κενό 2,103 s</td><td>24 / 27</td></tr>
+  <tr><td>Λάθος χρόνος απόκρισης (2,961 αντί 1,961)</td><td>Δ: λάθος στην παρέμβαση του 16,669</td><td>26 / 27</td></tr>
+  <tr><td>Χάθηκε η επόμενη αλληλεπίδραση</td><td>Ε: λάθος στο 16,669</td><td>26 / 27</td></tr>
+  <tr><td>Άλλαξε ένα χαρακτηριστικό σε μία γραμμή</td><td>Β: 86 / 87 ίδια χαρακτηριστικά</td><td>26 / 27</td></tr>
+  <tr><td>Σβήστηκε μία παρέμβαση</td><td>Γ: 4 / 4 / 3 · Δ: απόκριση χωρίς γραμμή</td><td>24 / 27</td></tr>
+  <tr><td>Αυτόματη εμφάνιση με ανοιχτό πάνελ πληροφοριών</td><td>ΣΤ (και Β, Γ, γιατί η γραμμή έπαψε να είναι βοήθεια)</td><td>22 / 27</td></tr>
+  <tr><td>Άγνωστος λόγος («because»)</td><td>Β: γνωστοί λόγοι</td><td>26 / 27</td></tr>
+  <tr><td>Λάθος απόκριση (<code>dismissed</code> αντί <code>no_response</code>)</td><td>Δ: λάθος στο 59,738</td><td>26 / 27</td></tr>
+</table>
+<p><b>Αποτέλεσμα: 8 / 8 λάθη εντοπίστηκαν</b>, το καθένα από τον έλεγχο που αντιστοιχεί σε αυτό.</p>
+
+<h2>6. Έλεγχος έξω από το Unity</h2>
+<p>Πριν από κάθε δοκιμή στο Unity, ο κώδικας μεταγλωττίστηκε και έτρεξε σε .NET, με τον πραγματικό <code>DecisionEngine</code>, τους πραγματικούς κανόνες και τα πραγματικά αρχεία ρυθμίσεων και παρεμβάσεων, και με «ψεύτικα» αντικείμενα για τα υπόλοιπα (scratchpad, δεν ανήκουν στο project):</p>
+<table>
+  <tr><th style="width:12%">Φάση</th><th>Σενάριο</th><th style="width:12%">Αποτέλεσμα</th></tr>
+  <tr><td>7α</td><td>200 s (Λειτουργία Α) με αλλαγές κατηγορίας, πάνελ πληροφοριών ανοιχτό 45–62 s, δύο αιτήσεις βοήθειας και απόρριψη. Έλεγχοι: 202 γραμμές με 19 στήλες · 200 auto και 2 help · 3 <code>show</code> = 3 <code>intervention_shown</code> · <code>show</code> ⇔ κωδικός · στρογγυλοποίηση όπως το <code>features.csv</code> (0,99951 → 1.000) · πολιτική σε κάθε γραμμή</td><td><b>8 / 8</b></td></tr>
+  <tr><td>7β</td><td>300 s με 5 παρεμβάσεις: αυτόματη OBS_GUERNICA (Ναι 6 s, ανάγνωση 10 s, επιλογή άσχετου εκθέματος που σωστά <b>δεν</b> μέτρησε, και μετά η Γκερνίκα σε 21 s) · βοήθεια με «Όχι» και μετά αλληλεπίδραση με άλλο έκθεμα σε 20 s · <code>superseded</code> · <code>no_response</code> · «Ναι» με περιεχόμενο ανοιχτό στο τέλος. Ελέγχθηκε και ότι στο t = 170 οι παρεμβάσεις που περίμεναν ακόμα το παράθυρο των 60 s δεν είχαν γραφτεί</td><td><b>12 / 12</b></td></tr>
+</table>
+<p>Στο 7β τρεις έλεγχοι απέτυχαν στην πρώτη εκτέλεση. Και οι τρεις ήταν λάθος <b>προσδοκίες</b> της δοκιμής, όχι του κώδικα: η παρέμβαση βγήκε στο 60 και όχι στο 62, και στο t = 170 περίμεναν δύο παρεμβάσεις αντί για μία. Η μόνη αλλαγή στον κώδικα ήταν να γράφονται με <b>σειρά εμφάνισης</b> οι παρεμβάσεις που ολοκληρώνονται ταυτόχρονα.</p>
+
+<h2>7. Δοκιμές στο Play</h2>
+
+<h3>7.1 Πρώτη δοκιμή του <code>decisions.csv</code> (7α): <code>20261216_175155_9543</code></h3>
+<p>Λειτουργία Α, ~118 s, με ένα πάτημα του «?» (Ναι → Κλείσιμο).</p>
+<table>
+  <tr><th style="width:40%">Έλεγχος</th><th>Αποτέλεσμα</th><th style="width:10%"></th></tr>
+  <tr><td>Γραμμές</td><td>116: 115 αυτόματες (1,0 → 118,0 s) και 1 βοήθεια, όλες με 19 στήλες</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Ίδια χαρακτηριστικά με το <code>features.csv</code></td><td>115 / 115 (χρόνος και 6 χαρακτηριστικά)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Εμφανίσεις</td><td>1 <code>show</code> (HELP_GENERAL, 98,786), ίδια με το <code>events.csv</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>«Καμία παρέμβαση»</td><td><code>min_interval</code> 44 · <code>category_no_types</code> 30 · <code>features_invalid</code> 14 · <code>category_unstable</code> 12 · <code>already_shown</code> 8 · <code>intervention_active</code> 7</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>Χρόνος καταγραφής</td><td>0,032 ms ανά γραμμή, μαζί με την εγγραφή στον δίσκο</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<figure>
+  <img class="shot" src="{{ROOT}}/Docs/Αναφορές/source/step7/console_7a.webp" style="width:100%">
+  <figcaption>Εικόνα 1. Το Unity μετά την πρώτη δοκιμή: το component Decision Logger στο <code>ThesisSystems</code> (δεξιά) και τα δύο μηνύματά του στο Console (αρχή και τέλος, 116 αξιολογήσεις, 0,032 ms ανά γραμμή). Το πάνελ στο Game φαίνεται με όλα τα κουμπιά επειδή η εικόνα είναι εκτός Play. Τα κόκκινα του Console είναι του Tobii και του OpenXR (Βήμα 1).</figcaption>
+</figure>
+<p>Η συνεδρία αυτή δεν έχει <code>interventions.csv</code>, γιατί προηγείται του 7β.</p>
+
+<h3>7.2 Βοήθεια με όλες τις αποκρίσεις (7β): <code>20261216_181946_5402</code></h3>
+<p>Λειτουργία Α, ~91 s στο Lobby, τέσσερα πατήματα του «?» με διαφορετική απάντηση το καθένα:</p>
+<table>
+  <tr><th>Εμφάνιση</th><th>Απόκριση</th><th>Χρόνος απόκρισης</th><th>Ανάγνωση</th><th>Επόμενη αλληλεπίδραση</th><th></th></tr>
+  <tr><td>16,669</td><td><code>dismissed</code></td><td>1,961 s</td><td>—</td><td><code>exhibit_002</code>, grip στο 30,408 (13,739 s)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>51,798</td><td><code>accepted</code></td><td>3,391 s</td><td>1,944 s</td><td>καμία</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>59,738</td><td><code>no_response</code></td><td>20,039 s</td><td>—</td><td>καμία</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>83,159</td><td><code>accepted</code></td><td>2,689 s</td><td>κενό (Stop με ανοιχτό περιεχόμενο)</td><td>καμία</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<pre><code>{{ITV_181946}}</code></pre>
+<ul>
+  <li>Το δεύτερο grip στην ίδια ταμπέλα (33,684, κλείσιμο πληροφοριών) σωστά <b>δεν</b> άλλαξε την επόμενη αλληλεπίδραση. Μετρά μόνο η πρώτη.</li>
+  <li>Αυτόματη παρέμβαση δεν βγήκε σε αυτά τα 90 s στο Lobby, όπως αναμενόταν (<code>min_interval</code>, <code>category_no_types</code>). Γι' αυτό έγινε η δοκιμή 7.3.</li>
+  <li><code>check_logs.py</code>: <b>27 / 27</b>. Χρόνος καταγραφής: 0,068 ms ανά γραμμή.</li>
+</ul>
+
+<h3>7.3 Αυτόματη παρέμβαση και επόμενη αλληλεπίδραση (7γ): <code>20261216_182822_6731</code></h3>
+<p>Για να εμφανιστεί αυτόματη παρέμβαση, η πολιτική άλλαξε προσωρινά σε <b>Λειτουργία Β</b> (<code>fixed_points</code>) από το <code>timing_config.json</code>, χωρίς αλλαγή κώδικα. Μετά τη δοκιμή επανήλθε σε <code>adaptive</code>. Ο επισκέπτης πήγε στη Γκερνίκα (Room1) και στάθηκε κοιτώντας την:</p>
+<table>
+  <tr><th style="width:12%">t (s)</th><th>Τι έγινε</th><th>Στα αρχεία</th><th style="width:8%"></th></tr>
+  <tr><td>1–14</td><td>Λίγα δεδομένα στο παράθυρο</td><td><code>features_invalid</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>15–59</td><td>Πριν από τα πρώτα 60 s</td><td><code>min_interval</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>60,017</td><td><b>Αυτόματη OBS_GUERNICA</b> μόλις επιτράπηκε</td><td><code>show</code>, <code>rules_passed</code>, <code>trigger=auto</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>78,953</td><td>«Ναι, δείξε μου»</td><td><code>accepted</code>, 18,937 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>79,690</td><td>«Κλείσιμο»</td><td><code>read_time</code> 0,737 s</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>99,829</td><td>Grip στην ταμπέλα της Γκερνίκας, άνοιγμα πληροφοριών</td><td>επόμενη αλληλεπίδραση <code>exhibit_guernica</code>, <code>exhibit_select</code>, <b>39,813 s</b> μετά την εμφάνιση</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>99,8–105,6</td><td>Πάνελ πληροφοριών ανοιχτό</td><td><code>interacting</code> (5 αξιολογήσεις)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>111,591</td><td>«?» → HELP_GENERAL</td><td><code>kind=help</code>, <code>trigger=help</code></td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>121,527</td><td>«Όχι, ευχαριστώ»</td><td><code>dismissed</code>, 9,937 s, καμία επόμενη αλληλεπίδραση ως το τέλος (199,8)</td><td><span class="tag ok">OK</span></td></tr>
+  <tr><td>μετά</td><td>Η Γκερνίκα δεν ξαναπροτείνεται</td><td><code>already_shown</code> 77 φορές</td><td><span class="tag ok">OK</span></td></tr>
+</table>
+<p><b><code>events.csv</code></b> (χωρίς τα γεγονότα tracking):</p>
+<pre><code>{{EV_182822}}</code></pre>
+<p><b><code>interventions.csv</code>:</b></p>
+<pre><code>{{ITV_182822}}</code></pre>
+<p>Λόγοι στις 197 αξιολογήσεις: <code>already_shown</code> 77 · <code>min_interval</code> 70 · <code>intervention_active</code> 29 · <code>features_invalid</code> 14 · <code>interacting</code> 5 · <code>rules_passed</code> 1 · <code>help_request</code> 1. Όλες οι «καμία παρέμβαση» έχουν καταγραφεί, με τον λόγο τους.</p>
+
+<h3>7.4 Ο αυτόματος έλεγχος στις δύο συνεδρίες</h3>
+<pre><code>{{CHECK_TWO}}</code></pre>
+<p><b>52 / 52</b> έλεγχοι. Η δοκιμή 7.3 είχε την ίδια πολιτική με το αρχείο ρυθμίσεων κατά τον έλεγχο, οπότε ελέγχθηκαν και τα όρια (το πολύ 5 αυτόματες, ≥ 60 s). Στο Console και στο log του Unity δεν υπήρξε κανένα σφάλμα από τα scripts της πτυχιακής.</p>
+
+<h3>7.5 Τι δοκιμάστηκε πού</h3>
+<table>
+  <tr><th style="width:45%">Περίπτωση</th><th>Play</th><th>Έξω από το Unity</th></tr>
+  <tr><td>Αξιολογήσεις «καμία παρέμβαση» (όλοι οι λόγοι που προέκυψαν)</td><td>7.1, 7.2, 7.3</td><td>7α</td></tr>
+  <tr><td>Αυτόματη παρέμβαση (<code>trigger=auto</code>)</td><td>7.3 (Λειτουργία Β)</td><td>7α, 7β (Λειτουργία Α)</td></tr>
+  <tr><td>Αποδοχή και χρόνος ανάγνωσης</td><td>7.2, 7.3</td><td>7β</td></tr>
+  <tr><td>Απόρριψη</td><td>7.2, 7.3</td><td>7β</td></tr>
+  <tr><td>Καμία απόκριση (20 s)</td><td>7.2</td><td>7β</td></tr>
+  <tr><td>«Ναι» με περιεχόμενο ανοιχτό στο τέλος</td><td>7.2</td><td>7β</td></tr>
+  <tr><td>Επόμενη αλληλεπίδραση με το έκθεμα της παρέμβασης</td><td>7.3</td><td>7β</td></tr>
+  <tr><td>Επόμενη αλληλεπίδραση μετά από γενική βοήθεια</td><td>7.2</td><td>7β</td></tr>
+  <tr><td>Άσχετο έκθεμα που δεν πρέπει να μετρήσει</td><td>—</td><td>7β</td></tr>
+  <tr><td><code>superseded</code>, × (<code>closed</code>)</td><td>— (δοκιμάστηκαν στο Play του Βήματος 6, πριν υπάρξει το <code>interventions.csv</code>· το × γράφεται όπως οι άλλες αποκρίσεις)</td><td>7β (<code>superseded</code>)</td></tr>
+  <tr><td><code>open_at_end</code></td><td>—</td><td>— (λογική όπως στο 7β, ελέγχεται από το <code>check_logs.py</code>)</td></tr>
+  <tr><td>Σύγκριση (δύο σχετικά εκθέματα), Λειτουργία Γ</td><td>—</td><td>— (η λογική των δύο εκθεμάτων είναι η ίδια συνάρτηση)</td></tr>
+</table>
+
+<h2>8. Απόδοση</h2>
+<table>
+  <tr><th style="width:32%">Συνεδρία</th><th>Αξιολογήσεις</th><th>Χρόνος καταγραφής ανά αξιολόγηση</th><th>Μέγεθος <code>decisions.csv</code></th></tr>
+  <tr><td><code>175155_9543</code></td><td>116</td><td>0,032 ms</td><td>14,8 KB</td></tr>
+  <tr><td><code>181946_5402</code></td><td>91</td><td>0,068 ms</td><td>11,8 KB</td></tr>
+  <tr><td><code>182822_6731</code></td><td>197</td><td>0,046 ms</td><td>27,9 KB</td></tr>
+</table>
+<ul>
+  <li>Ο χρόνος μετριέται με <code>Stopwatch</code> μέσα στο script και περιλαμβάνει την εγγραφή στον δίσκο. Γίνεται <b>μία</b> αξιολόγηση το δευτερόλεπτο, άρα το κόστος είναι κάτω από 0,01% του χρόνου. Συγκριτικά, ο <code>BehaviorLogger</code> του Βήματος 2 κοστίζει ~0,2 ms ανά δείγμα, 5 φορές το δευτερόλεπτο.</li>
+  <li>Μέγεθος: ~140 bytes ανά αξιολόγηση, δηλαδή ~0,5 MB την ώρα. Το <code>samples.csv</code> της ίδιας συνεδρίας είναι ~4 φορές μεγαλύτερο.</li>
+  <li>Οι μετρήσεις είναι στον Editor, στο laptop. Στο Quest θα ελεγχθούν στο Βήμα 9.</li>
+</ul>
+
+<h2>9. Αλλαγές στο project</h2>
+<table>
+  <tr><th style="width:42%">Αρχείο</th><th style="width:15%">Αλλαγή</th><th>Περιγραφή</th></tr>
+  <tr><td><code>Thesis/Scripts/DecisionLogger.cs</code></td><td>Νέο (299 γρ.)</td><td><code>decisions.csv</code> και <code>interventions.csv</code></td></tr>
+  <tr><td><code>Thesis/Scripts/DecisionEngine.cs</code></td><td>+10 γρ.</td><td>Γεγονός <code>Evaluated</code></td></tr>
+  <tr><td><code>ML/check_logs.py</code></td><td>Νέο (284 γρ.)</td><td>Έλεγχος συμφωνίας των αρχείων της συνεδρίας</td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td>Component <code>DecisionLogger</code> στο <code>ThesisSystems</code>. Τα πεδία του <code>HeadFollow</code> αποθηκεύτηκαν στη νέα τους μορφή (Βήμα 6), με τις ίδιες τιμές. Κανένα αντικείμενο του μουσείου δεν άλλαξε</td></tr>
+  <tr><td><code>CLAUDE.md</code>, <code>Docs/Αναφορές/source/step7/</code></td><td>Τεκμηρίωση</td><td>Κατάσταση της Φάσης 7, εικόνα της δοκιμής</td></tr>
+</table>
+
+<h2>10. Περιορισμοί και εκκρεμότητες</h2>
+<div class="box warn">
+<ul>
+  <li><b>Οι ρυθμίσεις δεν αποθηκεύονται ακόμα με τη συνεδρία.</b> Γράφεται η πολιτική, όχι τα όρια (διάστημα, μέγιστο κ.λπ.). Το <code>check_logs.py</code> ελέγχει τα όρια με το τρέχον αρχείο ρυθμίσεων, και μόνο αν η πολιτική ταιριάζει. Θα λυθεί στο Βήμα 8, όπου οι ρυθμίσεις θα αποθηκεύονται με κάθε συνεδρία.</li>
+  <li><b>Το «σχετικό έκθεμα» μετριέται από την ταμπέλα.</b> Μετρούν η επιλογή και το άνοιγμα πληροφοριών (grip στην ταμπέλα), όχι το βλέμμα προς τον πίνακα. Το βλέμμα υπάρχει στο <code>samples.csv</code> αν χρειαστεί ανάλυση.</li>
+  <li><b>Δεν δοκιμάστηκαν στο Play:</b> σύγκριση (δύο εκθέματα), Λειτουργία Γ, × και <code>superseded</code>, <code>open_at_end</code>. Η λογική τους είναι κοινή με όσες δοκιμάστηκαν και ελέγχεται από το <code>check_logs.py</code>. Θα καλυφθούν στις συγκεντρωτικές δοκιμές του Βήματος 9.</li>
+  <li><b>Το παράθυρο των 60 s</b> είναι δική μου επιλογή. Αλλάζει από τον Inspector (και θα μπει στις ρυθμίσεις της συνεδρίας στο Βήμα 8).</li>
+  <li><b>Μόνο στον simulator.</b> Τα αρχεία στο Quest γράφονται στο <code>persistentDataPath</code> της συσκευής και θα ελεγχθούν εκεί στο Βήμα 9.</li>
+  <li><b>Από προηγούμενα βήματα:</b> διόρθωση ετικέτας της δοκιμής αντοχής <code>20261201_134552_3863</code>, θέση της ταμπέλας του <code>exhibit_disintegration_memory</code> (προς τον Γ. Ράπτη), τηλεμεταφορά και διεπαφή στα γυαλιά.</li>
+</ul>
+</div>
+
+<h2>11. Επόμενο βήμα</h2>
+<div class="box info">
+<p><b>Βήμα 8: Παραμετροποίηση και δοκιμή εναλλακτικών λειτουργιών.</b></p>
+<ul>
+  <li>Η επιλογή Α / Β / Γ γίνεται ήδη από το <code>timing_config.json</code> χωρίς αλλαγή κώδικα (χρησιμοποιήθηκε στη δοκιμή 7.3). Μένει να αλλάζει <b>και στο Quest χωρίς νέο build</b> (αρχείο στο <code>persistentDataPath</code>).</li>
+  <li><b>Αποθήκευση των ρυθμίσεων με κάθε συνεδρία</b> (μηχανισμός, χαρακτηριστικά, καταγραφή), ώστε τα αρχεία του Βήματος 7 να ερμηνεύονται και να ελέγχονται χωρίς το project.</li>
+  <li><b>Debug mode:</b> ένδειξη μέσα στο μουσείο με τα χαρακτηριστικά, την κατηγορία, την πολιτική, την απόφαση και τον λόγο. Το γεγονός <code>Evaluated</code> του Βήματος 7 δίνει ήδη όλα αυτά.</li>
+</ul>
+</div>
+
+<h2 class="pb">Παράρτημα Α: DecisionLogger.cs</h2>
+<pre><code>{{FILE:Assets/Thesis/Scripts/DecisionLogger.cs}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: ML/check_logs.py</h2>
+<pre><code>{{FILE:ML/check_logs.py}}</code></pre>
+
+<h2 class="pb">Παράρτημα Γ: αλλαγή στον μηχανισμό (git diff 32f4b82 → 1f234f3, DecisionEngine.cs)</h2>
+<pre><code>{{DIFF_ENGINE}}</code></pre>
+
+</body>
+</html>
