@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<title>Αναφορά Βήματος 9</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7;
+    --accent: #1f5fa8; --accent-soft: #eaf1fa;
+    --ok: #1e7a46; --ok-soft: #e7f4ec;
+    --warn: #9a5b00; --warn-soft: #fdf3e2;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); background: #fff; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; color: var(--accent); line-height: 1.2; }
+  h2 { font-size: 13.5pt; color: var(--accent); border-bottom: 1.5px solid var(--line); padding-bottom: 3pt; margin: 20pt 0 8pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--code-bg); padding: 0.5pt 3pt; border-radius: 3px; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.8pt; line-height: 1.33; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre-wrap; word-break: break-word; margin: 4pt 0 10pt; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.3pt; }
+  th, td { border: 1px solid var(--line); padding: 3.5pt 6pt; text-align: left; vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { border-left: 5px solid var(--accent); padding: 4pt 0 4pt 12pt; margin-bottom: 14pt; }
+  .meta { color: var(--muted); font-size: 9.5pt; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .box { border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .box.ok { background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .box.info { background: var(--accent-soft); border: 1px solid #c6d8ee; }
+  .box.warn { background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0 6pt; border-radius: 9px; white-space: nowrap; }
+  .tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid #bfe0cb; }
+  .tag.warn { color: var(--warn); background: var(--warn-soft); border: 1px solid #efd6a8; }
+  .pb { break-before: page; }
+  .small { font-size: 9pt; color: var(--muted); }
+  figure { margin: 6pt 0 12pt; break-inside: avoid; text-align: center; }
+  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .flow { font-family: Consolas, monospace; font-size: 8.6pt; background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 8pt 10pt; white-space: pre; line-height: 1.4; break-inside: avoid; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink); break-after: avoid; }
+  img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  td.num, th.num { text-align: right; }
+  .cm td, .cm th { text-align: center; }
+  .cm td.diag { background: var(--ok-soft); font-weight: 600; }
+  .cm td.bad { background: var(--warn-soft); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Αναφορά προόδου: Βήμα 9</h1>
+  <div style="font-size:12.5pt; margin-bottom:6pt;">Τεχνικός έλεγχος και αξιολόγηση λειτουργίας</div>
+  <div class="meta">
+    <b>Πτυχιακή:</b> ΠΕ2604, «Σχεδίαση και ανάπτυξη μηχανισμού χρονισμού υποστηρικτικών παρεμβάσεων σε εικονικό μουσείο με αξιοποίηση μηχανικής μάθησης»<br>
+    <b>Επιβλέπων:</b> Γ. Ράπτης &nbsp;·&nbsp; Τμήμα Ψηφιακών Συστημάτων, Πανεπιστήμιο Πελοποννήσου<br>
+    <b>Φοιτητής:</b> Dan Paducel &nbsp;·&nbsp; <b>Περίοδος:</b> 17/12/2026 &nbsp;·&nbsp; <b>Ημερομηνία αναφοράς:</b> 17/12/2026<br>
+    <b>Project:</b> <code>C:\Projects\museplore_thesis</code> &nbsp;·&nbsp; <b>Προηγούμενο commit:</b> <code>a83e01a</code> (αναφορά Βήματος 8) &nbsp;·&nbsp; <b>Commit Βήματος 9:</b> εκκρεμεί
+  </div>
+</div>
+
+<div class="box ok">
+  <p><b>Σύνοψη.</b> Το Βήμα 9 έγινε σε πέντε φάσεις: <b>9α</b> συλλογή δεδομένων, <b>9β</b> μηχανική μάθηση, <b>9γ</b> μηχανισμός αποφάσεων, <b>9δ</b> απόδοση, <b>9ε</b> συγκέντρωση. Για τη συλλογή, το μοντέλο και τις αποφάσεις γράφτηκε από ένα εργαλείο Python. Καθένα ξαναϋπολογίζει ανεξάρτητα, από τα αρχεία, ό,τι έγραψε το Unity και το συγκρίνει. Κάθε εργαλείο δοκιμάστηκε και σε επίτηδες χαλασμένα αντίγραφα: πιάστηκαν <b>16 / 16</b>, <b>9 / 9</b> και <b>12 / 12</b> λάθη αντίστοιχα. Για την απόδοση φτιάχτηκε ένα component που μετρά κάθε καρέ, με και χωρίς τον μηχανισμό. Τελική εκτέλεση (17/12/2026), σε όλες τις συνεδρίες του δίσκου:</p>
+  <ul>
+    <li><b>Συλλογή:</b> 2445 / 2447 έλεγχοι. Τα 2 λάθη είναι γνωστά προβλήματα δύο συνεδριών (ενότητα 3).</li>
+    <li><b>Μοντέλο:</b> 98 / 98 έλεγχοι. Στο Play, 1431 / 1431 κατηγορίες της C# ίδιες με του scikit-learn.</li>
+    <li><b>Αποφάσεις:</b> 2168 / 2168 αξιολογήσεις ίδιες με τους κανόνες.</li>
+    <li><b>Απόδοση:</b> 6 / 6. Πέρασε μόνο αφού άλλαξαν τα όρια, <b>μετά</b> τις μετρήσεις (ενότητα 7).</li>
+  </ul>
+  <p>Στο δρόμο υπήρξαν αποτυχημένες δοκιμές και διορθώσεις. Καταγράφονται όλες, με τη σειρά που έγιναν.</p>
+</div>
+
+<h2>1. Τι ζητά η εκφώνηση και τι ελέγχθηκε πραγματικά</h2>
+<p>Η στήλη «Τι ακριβώς ελέγχθηκε» λέει <b>πώς</b> έγινε ο έλεγχος, και πού καλύπτει μόνο μέρος του ζητούμενου. Η στήλη «Αποτέλεσμα» δίνει ό,τι βγήκε στην τελική εκτέλεση.</p>
+<table>
+  <tr><th style="width:26%">Ζητούμενο (Βήμα 9)</th><th>Τι ακριβώς ελέγχθηκε</th><th style="width:24%">Αποτέλεσμα</th></tr>
+  <tr><th colspan="3">Έλεγχος συλλογής δεδομένων (9α, <code>ML/check_collection.py</code>)</th></tr>
+  <tr><td>Θέσεις, χρόνοι, αλληλεπιδράσεις καταγράφονται σωστά</td><td>Μορφή αρχείων, συχνότητα δειγμάτων 0,2 s, κενά μόνο σε απώλεια tracking, άλματα θέσης, περιοχή κάθε δείγματος, σειρά και ζεύγη γεγονότων, διάρκειες, θέση γεγονότων. Αρχεία από τον simulator, όχι από τα γυαλιά</td><td>77 συνεδρίες, 42.983 δείγματα, 1.049 γεγονότα. 2 λάθη (ενότητα 3)</td></tr>
+  <tr><td>Χαρακτηριστικά στο ορισμένο χρονικό παράθυρο</td><td>Επανυπολογισμός όλων των χαρακτηριστικών σε Python από τα δείγματα, με παράθυρο 20, 30 και 40 s</td><td>30 s: 99,5% των γραμμών (55 συνεδρίες) · 20 s: 0,3% · 40 s: 0,8%</td></tr>
+  <tr><td>Ενημέρωση κατά την πλοήγηση</td><td>Υπολογισμός κάθε 1 s, η περιοχή ακολουθεί το τελευταίο δείγμα, οι τιμές αλλάζουν</td><td>9.696 / 9.696 γραμμές ίδιες με τον επανυπολογισμό</td></tr>
+  <tr><td>Ανεπαρκή δεδομένα χωρίς σφάλματα</td><td>Πρώτα 15 s με <code>valid = 0</code>, απώλεια tracking, συνεδρία χωρίς κανένα δείγμα</td><td>418 / 418 γραμμές με <code>valid = 0</code> → <code>unknown</code>, καμία αυτόματη</td></tr>
+  <tr><th colspan="3">Έλεγχος μηχανικής μάθησης (9β, <code>ML/check_model.py</code> + μενού Unity)</th></tr>
+  <tr><td>Φόρτωση και πρόβλεψη στο Unity</td><td>Πρόβλεψη σε κάθε συνεδρία με μοντέλο. Νέο μήνυμα χρόνου στο Stop</td><td>Σε όλες τις συνεδρίες με <code>loaded: true</code></td></tr>
+  <tr><td>Ίδια μορφή εισόδου με την εκπαίδευση</td><td>Ίδια ονόματα και σειρά χαρακτηριστικών στο JSON, ίδια έκδοση scikit-learn, στρογγυλοποίηση όπως στο CSV (Βήμα 4)</td><td>OK</td></tr>
+  <tr><td>Συμφωνία Unity και αρχικού μοντέλου</td><td>Ξαναεκπαίδευση και σύγκριση κόμβο προς κόμβο · μενού συμφωνίας · κατηγορίες της C# στο Play έναντι scikit-learn</td><td>13 / 13 κόμβοι · 2225 / 2225 · 1431 / 1431 (28 συνεδρίες)</td></tr>
+  <tr><td>Δείκτες σε ξεχωριστά σενάρια ελέγχου</td><td>Οι 8 συνεδρίες ελέγχου του Βήματος 4. <b>Δεν</b> καταγράφηκαν νέες</td><td>Ακρίβεια 0,938, macro-F1 0,935</td></tr>
+  <tr><td>Χρόνοι πρόβλεψης</td><td>Μενού (Editor), Play (κάθε πρόβλεψη), Python</td><td>2,13 μs · διάμεσος 13–28 μs · 0,63 μs</td></tr>
+  <tr><td>Αν αποτύχει το μοντέλο, χωρίς τις αυτόματες που εξαρτώνται από αυτό</td><td>Μενού fallback (10 χαλασμένα μοντέλα). Δύο συνεδρίες στο Play με το πεδίο του μοντέλου κενό (Α και Β)</td><td>10 / 10 · Α: καμία αυτόματη · Β: κανονικά</td></tr>
+  <tr><th colspan="3">Έλεγχος μηχανισμού αποφάσεων (9γ, <code>ML/check_decisions.py</code> + μενού κανόνων)</th></tr>
+  <tr><td>Παρεμβάσεις μόνο όταν πληρούνται οι προϋποθέσεις</td><td>Οι κανόνες ξαναγραμμένοι σε Python, ξαναπαίζονται σε κάθε αξιολόγηση · μενού κανόνων</td><td>2168 / 2168 · 64 / 64</td></tr>
+  <tr><td>Όχι κατά τη διάρκεια ενεργής αλληλεπίδρασης</td><td>Πάνελ πληροφοριών ανοιχτό ενώ μια αυτόματη ήταν έτοιμη να βγει (<code>173427_5724</code>)</td><td><code>interacting</code> 15 φορές σε αυτή, 31 συνολικά, καμία αυτόματη με ανοιχτό πάνελ</td></tr>
+  <tr><td>Ελάχιστο διάστημα</td><td>Κανονικό αρχείο (60 s) και αρχείο δοκιμής (20 s)</td><td><code>min_interval</code> 864 φορές, όλες ίδιες με τους κανόνες</td></tr>
+  <tr><td>Μέγιστος αριθμός</td><td>Αρχείο δοκιμής με μέγιστο 3</td><td>3 αυτόματες, μετά <code>max_reached</code> 34 φορές</td></tr>
+  <tr><td>Όχι επανεμφάνιση όσων απορρίφθηκαν</td><td>«Όχι» στο OBS_GUERNICA με <code>noRepeat: false</code>. Ο μηχανισμός δεν τα ξαναδείχνει <b>ποτέ</b>, όχι μόνο «αμέσως»</td><td><code>already_shown</code>, δεν ξαναβγήκε</td></tr>
+  <tr><td>Βοήθεια ανεξάρτητη από την πολιτική</td><td>«?» στις Α, Β, Γ, χωρίς μοντέλο, μετά το μέγιστο, πάνω σε ανοιχτή πρόταση</td><td>Δούλεψε σε όλες</td></tr>
+  <tr><td>Αλλαγή πολιτικής χωρίς αλλαγή κώδικα</td><td>Εξωτερικό <code>timing_config.json</code> (Βήμα 8), στις δοκιμές του 9β και 9γ</td><td>OK (<code>timingSource: external</code>)</td></tr>
+  <tr><th colspan="3">Έλεγχος καταγραφής και απόδοσης (<code>ML/check_logs.py</code> · 9δ <code>PerfMonitor</code> + <code>ML/check_perf.py</code>)</th></tr>
+  <tr><td>Καταγράφονται εμφανίσεις και «καμία παρέμβαση»</td><td>Μία γραμμή στο <code>decisions.csv</code> για κάθε αξιολόγηση, ίδια χαρακτηριστικά με το <code>features.csv</code></td><td><code>check_logs</code> 306 / 306 στα 11 αντίγραφα</td></tr>
+  <tr><td>Αποδοχές και απορρίψεις στα αρχεία</td><td><code>interventions.csv</code> = <code>events.csv</code> (απόκριση και χρόνος). Και τα σπάνια: <code>superseded</code>, <code>open_at_end</code></td><td>OK</td></tr>
+  <tr><td>Πολιτική και βασικές παράμετροι με τα δεδομένα</td><td><code>session_config.json</code> σε κάθε συνεδρία από το Βήμα 8 · πολιτική σε κάθε γραμμή του <code>decisions.csv</code></td><td>OK</td></tr>
+  <tr><td>Ανάγνωση από ανεξάρτητο πρόγραμμα</td><td>Όλα τα εργαλεία του Βήματος 9 είναι Python (<code>csv</code>, <code>json</code>, <code>pandas</code>) και διαβάζουν τα αρχεία χωρίς μετατροπή</td><td>OK</td></tr>
+  <tr><td>Όχι σημαντική μείωση απόδοσης</td><td>2 + 2 μετρήσεις, ακίνητος στην αρχή, <b>μόνο στον Editor του laptop</b> (15–22 FPS και χωρίς τον μηχανισμό), όχι στο Quest</td><td>Scripts 1,221 έναντι 1,241 ms ανά καρέ. Για το 99% βλ. ενότητα 7</td></tr>
+</table>
+
+<h2>2. Τα εργαλεία ελέγχου</h2>
+<table>
+  <tr><th style="width:26%">Εργαλείο</th><th>Τι κάνει</th><th style="width:18%">Επίτηδες λάθη</th></tr>
+  <tr><td><code>ML/check_collection.py</code> (νέο, 610 γρ.)</td><td>Ελέγχει τα <code>samples</code> / <code>events</code> / <code>features</code> σε 5 ομάδες (Α–Ε). Ξαναϋπολογίζει τα χαρακτηριστικά σε Python με τον αλγόριθμο του <code>FeatureExtractor</code> και τις παραμέτρους του <code>session_config.json</code></td><td>16 / 16</td></tr>
+  <tr><td><code>ML/check_model.py</code> (νέο, 233 γρ.)</td><td>Ξαναεκπαιδεύει το δέντρο με τα ίδια δεδομένα και ρυθμίσεις με το <code>train.py</code> και το συγκρίνει με το JSON. Δείκτες, χρόνοι, κατηγορίες της C# στο Play</td><td>9 / 9</td></tr>
+  <tr><td><code>ML/check_decisions.py</code> (νέο, 299 γρ.)</td><td>Ξαναγράφει τους κανόνες του Βήματος 5 σε Python και τους ξαναπαίζει σε κάθε αξιολόγηση, με την κατάσταση από το <code>interventions.csv</code></td><td>12 / 12</td></tr>
+  <tr><td><code>ML/check_perf.py</code> (νέο, 200 γρ.)</td><td>Συγκρίνει τις μετρήσεις «με» και «χωρίς» του <code>PerfMonitor</code></td><td>2 τεχνητά σύνολα (5 λάθη)</td></tr>
+  <tr><td><code>PerfMonitor.cs</code> (νέο, 299 γρ.)</td><td>Component σε δικό του αντικείμενο <code>ThesisPerf</code>. Μετρά κάθε καρέ με τους μετρητές του Unity και σβήνει, αν ζητηθεί, τον μηχανισμό στο Play</td><td>Δοκιμή εκτός Unity 13 / 13</td></tr>
+  <tr><td><code>BehaviorClassifier.cs</code> (τροποποίηση)</td><td>Μετρά τον χρόνο κάθε πρόβλεψης στο Play και γράφει σύνοψη στο Stop</td><td>Δοκιμή εκτός Unity 5 / 5</td></tr>
+  <tr><td><code>ML/check_logs.py</code> (Βήματα 7–8, χωρίς αλλαγή)</td><td>Έλεγχος καταγραφής αποφάσεων, σε όλες τις νέες συνεδρίες</td><td>Βήμα 7: 8 / 8</td></tr>
+  <tr><td>Μενού Unity (Βήματα 4–6, χωρίς αλλαγή)</td><td>Συμφωνία C#/Python, fallback μοντέλου, κανόνες αποφάσεων</td><td>Βήμα 5: πιάνει χαλασμένο κανόνα</td></tr>
+</table>
+<p><b>Πώς έγιναν τα επίτηδες λάθη:</b> κάθε εργαλείο έτρεξε σε αντίγραφα πραγματικών συνεδριών (στο scratchpad), με ένα λάθος τη φορά. Για παράδειγμα, άλλη τιμή σε μία γραμμή ή άλλη ρύθμιση στο <code>session_config.json</code>. Τα πραγματικά αρχεία δεν άλλαξαν. Οι λίστες είναι στο Παράρτημα Δ.</p>
+<p><b>Τι <u>δεν</u> είναι ανεξάρτητο:</b> ο κώδικας Python γράφτηκε από τον ίδιο άνθρωπο και με βάση την ίδια περιγραφή με τον κώδικα C#. Ένα λάθος στην ίδια την περιγραφή (π.χ. στον ορισμό της «επιστροφής») θα υπήρχε και στα δύο και δεν θα πιανόταν.</p>
+
+<h2 class="pb">3. Συλλογή δεδομένων (9α)</h2>
+<h3>3.1 Πώς έφτασε το εργαλείο στη σημερινή μορφή</h3>
+<p>Οι πρώτες εκτελέσεις έβγαλαν πολλές διαφορές ανάμεσα στον επανυπολογισμό και στο <code>features.csv</code>. Η καθεμία εξετάστηκε μέχρι να βρεθεί η αιτία. Καμία δεν ήταν σφάλμα του Unity. Οι αιτίες, και τι άλλαξε στο εργαλείο:</p>
+<ul>
+  <li><b>Δείγματα στο όριο του παραθύρου.</b> Το αν ένα δείγμα στα ακριβώς 30 s μετρά, εξαρτάται από τη στρογγυλοποίηση του χρόνου στα 3 δεκαδικά. Το εργαλείο δοκιμάζει και μετατόπιση ±1,5 ms.</li>
+  <li><b>Τιμές πάνω στο όριο.</b> Απόσταση ακριβώς 4,00 m από έκθεμα, ταχύτητα ακριβώς 0,15 m/s, κάλυψη ακριβώς 15,00 s (στην πραγματικότητα 14,998). Γίνεται δεκτή η μία ή η άλλη πλευρά, σε στενή ζώνη.</li>
+  <li><b>Αλλαγές κατεύθυνσης.</b> Η θέση γράφεται με 3 δεκαδικά (mm). Μια γωνία που στον επανυπολογισμό βγαίνει 44,96° μπορεί στο Unity να ήταν πάνω από 45°. Για αυτές τις γραμμές το εργαλείο δοκιμάζει τυχαία μετατόπιση ±0,5 mm (200 δοκιμές). Όλες εξηγήθηκαν.</li>
+  <li><b>Παλιές συνεδρίες χωρίς <code>viewing_time</code></b> (πριν από το Βήμα 4): εξαιρούνται από το <code>--all</code>.</li>
+  <li><b>Περιοχή σε μεγάλη απώλεια tracking.</b> Είναι κενή, γιατί το παράθυρο αδειάζει. Το εργαλείο περίμενε αρχικά την τελευταία περιοχή και διορθώθηκε.</li>
+  <li><b>Συνεδρία χωρίς κανένα δείγμα</b> (tracking 0,35 s): νέος κανόνας «επιτρέπεται αν το tracking κράτησε &lt; 1 s».</li>
+  <li><b>«Άλματα» θέσης ανάμεσα σε δείγματα 0,03 s:</b> ψεύτικα, από καθυστέρηση ενός καρέ. Η ταχύτητα μετριέται πλέον σε διαστήματα ≥ 0,5 s.</li>
+  <li><b><code>info_close</code> στο Stop χωρίς <code>exhibit_select</code>:</b> εξαιρείται, γιατί το πάνελ κλείνει μόνο του όταν σταματά το Play.</li>
+  <li><b>Ένας έλεγχος που δεν έλεγχε τίποτα:</b> σύγκρινε μια τιμή με τον εαυτό της. Βρέθηκε στον κώδικα και αντικαταστάθηκε με πραγματικό έλεγχο απώλειας tracking.</li>
+</ul>
+<p>Κριτήριο του επανυπολογισμού: να εξηγούνται <b>όλες</b> οι γραμμές, και <b>≥ 85%</b> να βγαίνουν ίδιες χωρίς καμία μετατόπιση.</p>
+
+<h3>3.2 Αποτέλεσμα</h3>
+<ul>
+  <li><b>2445 / 2447</b> έλεγχοι σε 77 συνεδρίες: 42.983 δείγματα, 1.049 γεγονότα, 9.696 γραμμές χαρακτηριστικών.</li>
+  <li><b>Επανυπολογισμός: 9.696 / 9.696 γραμμές.</b> Το <b>99,15%</b> βγαίνει ίδιο χωρίς μετατόπιση. Υπάρχουν και 82 γραμμές με διαφορά στις αλλαγές κατεύθυνσης, που εξηγούνται από τη στρογγυλοποίηση mm.</li>
+  <li><b>Παράθυρο:</b> στις 55 συνεδρίες με αρκετή διάρκεια, το 30 s ταιριάζει κατά μέσο όρο στο 99,5% των γραμμών (ελάχιστο 93%). Το 20 s ταιριάζει στο 0,3% και το 40 s στο 0,8%.</li>
+</ul>
+<div class="box warn">
+  <p><b>Τα 2 λάθη είναι πραγματικά και δεν διορθώθηκαν</b> (είναι καταγεγραμμένα δεδομένα):</p>
+  <ul>
+    <li><code>20261202_190446_2962</code>: τρεμούλιασμα του simulator μετά το κλείσιμο του πάνελ, έως 7,65 m/s στα 201,6–203,2 s. Η συνεδρία είχε απορριφθεί από την εκπαίδευση στο Βήμα 4 για αυτόν ακριβώς τον λόγο.</li>
+    <li><code>20261216_201059_4818</code>: το <code>debug_on</code> γράφτηκε πριν από το <code>session_start</code>. Το σφάλμα βρέθηκε και διορθώθηκε στο Βήμα 8, και οι επόμενες συνεδρίες είναι σωστές.</li>
+  </ul>
+</div>
+<h4>Απόσπασμα: μία συνεδρία του 9β</h4>
+<pre><code>{{EX_COLL}}</code></pre>
+
+<h2 class="pb">4. Μηχανική μάθηση (9β)</h2>
+<h3>4.1 Το μοντέλο του Unity είναι το μοντέλο της εκπαίδευσης</h3>
+<p>Το <code>check_model.py</code> ξαναεκπαιδεύει το δέντρο από το <code>ML/data</code>, με την ίδια προετοιμασία δεδομένων με το <code>train.py</code>, και το συγκρίνει με το <code>behavior_tree.json</code> κόμβο προς κόμβο:</p>
+<pre><code>{{EX_MODEL}}</code></pre>
+<p>Οι δείκτες είναι αυτοί του Βήματος 4, γιατί το μοντέλο δεν άλλαξε. <b>Δεν</b> καταγράφηκαν νέες συνεδρίες ελέγχου στο Βήμα 9. Η αδυναμία παραμένει: F3 μέσα σε ένα δωμάτιο, χωρίς επιστροφές, 53,8%.</p>
+
+<h3>4.2 Χρόνοι πρόβλεψης: τι μετρήθηκε και τι άλλαξε στη μέτρηση</h3>
+<p>Στο <code>BehaviorClassifier</code> μπήκε μέτρηση του χρόνου κάθε πρόβλεψης. Η πρώτη εκδοχή έγραφε μέσο όρο και μέγιστο. Στην πρώτη δοκιμή στο Play (<code>151623_1737</code>) βγήκε <b>μέσος 201,56 μs</b> και <b>μέγιστος 16.105 μs</b>: μία μόνο πρόβλεψη ανέβαζε τον μέσο όρο. Η μέτρηση άλλαξε σε διάμεσο, 99% και μέσο. Η πρώτη πρόβλεψη μετριέται χωριστά, γιατί περιλαμβάνει τη μεταγλώττιση JIT.</p>
+<table>
+  <tr><th>Πού</th><th class="num">Χρόνος</th><th>Σχόλιο</th></tr>
+  <tr><td>Μενού συμφωνίας (Editor, 222.500 προβλέψεις στη σειρά)</td><td class="num">2,13 μs</td><td>Βήμα 4: 2,58 μs</td></tr>
+  <tr><td>Play, με μοντέλο (1 πρόβλεψη / s)</td><td class="num">διάμεσος 13–28 μs · 99% ≤ 41–290 μs</td><td>Μέγιστος συνήθως 2–4,4 ms (μία ή δύο φορές ανά συνεδρία). Σε δύο συνεδρίες ~16 ms (μία πρόβλεψη)</td></tr>
+  <tr><td>Play, χωρίς μοντέλο</td><td class="num">διάμεσος 0,6 μs</td><td>Επιστρέφει αμέσως <code>unknown</code></td></tr>
+  <tr><td>Python, scikit-learn όλες μαζί / μία-μία</td><td class="num">0,63 μs / 585 μs</td><td>Για σύγκριση</td></tr>
+  <tr><td>Python, το δέντρο του JSON</td><td class="num">1,04 μs</td><td></td></tr>
+</table>
+<p>Στο Play η πρόβλεψη είναι 10 φορές πιο αργή από το μενού. Πιθανή εξήγηση, που <b>δεν μετρήθηκε χωριστά</b>: μία κλήση το δευτερόλεπτο βρίσκει την κρυφή μνήμη «κρύα», και τον περισσότερο χρόνο τον παίρνει η στρογγυλοποίηση με strings που κάνει την είσοδο ίδια με το CSV. Ακόμα και τα ~16 ms συνέβησαν μία φορά, όχι σε κάθε καρέ.</p>
+
+<h3>4.3 Δοκιμές στο Play</h3>
+<table>
+  <tr><th style="width:21%">Συνεδρία</th><th>Τι έγινε</th><th style="width:24%">Αποτέλεσμα</th></tr>
+  <tr><td><code>20261217_151623_1737</code></td><td><b>Αποτυχημένη 1η δοκιμή «χωρίς μοντέλο».</b> Στο <code>ThesisSystems</code> είχε μπει με Add Component <b>δεύτερο</b> <code>BehaviorClassifier</code>, χωρίς συνδέσεις. Σε αυτό σβήστηκε το μοντέλο, ενώ ο μηχανισμός χρησιμοποιούσε το αρχικό. Φάνηκε από δύο μηνύματα φόρτωσης στο <code>Editor.log</code>. Η συνεδρία κρατήθηκε ως δοκιμή <b>με</b> μοντέλο</td><td>OBS_GUERNICA στα 60,4 s, βοήθεια «Ναι». Έλεγχοι OK</td></tr>
+  <tr><td><code>20261217_155018_5627</code></td><td>Η 1η δοκιμή ξανά: Α, πεδίο μοντέλου κενό, το δεύτερο component αφαιρέθηκε</td><td>115 / 115 <code>unknown</code>, καμία αυτόματη σε 117 s (<code>no_category</code> 53). «?» → Ναι → Κλείσιμο</td></tr>
+  <tr><td><code>20261217_160415_9102</code></td><td>Β (εξωτερικό αρχείο), χωρίς μοντέλο</td><td>OBS_GUERNICA στα 60,016 s κανονικά. 128 / 128 <code>unknown</code></td></tr>
+  <tr><td><code>20261217_171605_4441</code></td><td>Α, το μοντέλο ξανά στη θέση του. Lobby → Room1 → Room1Hall → Center → πίσω</td><td>HELP_GENERAL στα 60,3 s (<code>repeated_movement</code>). 99 / 99 ίδιες με το sklearn</td></tr>
+</table>
+<pre><code>{{EX_MODEL_PLAY}}</code></pre>
+<p><b>Μενού του Unity την ίδια μέρα:</b> συμφωνία 2225 / 2225 (100%), fallback 10 / 10. Σε όλες τις συνεδρίες του δίσκου: <b>1431 / 1431</b> κατηγορίες της C# ίδιες με του scikit-learn, σε 28 συνεδρίες.</p>
+<p class="small">Διόρθωση στο ίδιο το εργαλείο: η συνεδρία <code>185420_3921</code> (χωρίς <code>session_config.json</code> και χωρίς έγκυρες γραμμές) εμφανιζόταν αρχικά ως «μοντέλο ΟΧΙ». Σωστό είναι «άγνωστο».</p>
+
+<h2 class="pb">5. Μηχανισμός αποφάσεων (9γ)</h2>
+<h3>5.1 Το εργαλείο: πώς έφτασε στο 100%</h3>
+<p>Η πρώτη εκτέλεση του <code>check_decisions.py</code> σε 21 συνεδρίες έδωσε <b>21 / 42</b>. Οι αιτίες:</p>
+<ul>
+  <li><b>20 λάθη στον έλεγχο του χρόνου κατηγορίας:</b> το εργαλείο είχε ανοχή 0,01 s, ενώ το <code>decisions.csv</code> γράφει την ηλικία με <b>ένα</b> δεκαδικό. Λάθος του εργαλείου. Η ανοχή έγινε ±0,05 s.</li>
+  <li><b>7 / 116 διαφορές στη συνεδρία <code>175155_9543</code>:</b> είναι του Βήματος 7α και δεν έχει <code>interventions.csv</code>, οπότε το εργαλείο δεν ήξερε πότε ήταν ενεργή η παρέμβαση. Προστέθηκε ανάγνωση από το <code>events.csv</code>.</li>
+</ul>
+<p>Μετά τις διορθώσεις: <b>1615 / 1615</b>. Σε μία γραμμή, ένα γεγονός συνέβη στο ίδιο καρέ με την αξιολόγηση και η σειρά τους δεν φαίνεται στα αρχεία. Εκεί το εργαλείο δέχεται και τις δύο σειρές.</p>
+<p><b>Επίτηδες λάθη:</b> στην πρώτη δοκιμή πιάστηκαν 11 / 12. Το «χρόνος παραμονής 30 s αντί για 3» δεν πιάστηκε, γιατί στη συνεδρία που χρησιμοποιήθηκε ο επισκέπτης έμεινε πράγματι πάνω από 30 s. Με 60 s πιάστηκε: 12 / 12.</p>
+
+<h3>5.2 Αρχείο δοκιμής και σενάριο</h3>
+<p>Με το κανονικό αρχείο (διάστημα 60 s, μέγιστο 5), κανόνες όπως το μέγιστο θέλουν πάνω από 5 λεπτά για να φανούν. Φτιάχτηκε αρχείο δοκιμής <code>ML/test_configs/timing_config_9c.json</code> (δική μου επιλογή, Παράρτημα Ε):</p>
+<ul>
+  <li>Λειτουργία Β,</li>
+  <li>διάστημα <b>20 s</b>, μέγιστο <b>3</b>,</li>
+  <li><b><code>noRepeat: false</code></b>,</li>
+  <li><b>χωρίς Lobby</b> στις επιτρεπτές περιοχές,</li>
+  <li>debug ανοιχτό.</li>
+</ul>
+<p>Πριν από το Play, το σενάριο πέρασε από τους <b>πραγματικούς</b> <code>DecisionRules</code> (.NET, εκτός Unity) με τεχνητή διαδρομή. Η αναμενόμενη σειρά:</p>
+<ol>
+  <li><code>area_not_allowed</code> → <code>no_fixed_point</code> → <code>dwell_short</code></li>
+  <li>OBS_GUERNICA → «Όχι» → <code>already_shown</code></li>
+  <li>σύγκριση → <code>interacting</code> → 3η αυτόματη</li>
+  <li><code>superseded</code> → <code>max_reached</code> → <code>open_at_end</code></li>
+</ol>
+
+<h3>5.3 Τι έγινε στο Play</h3>
+<p><b>1η δοκιμή: <code>20261217_173427_5724</code></b> (253 s, με το αρχείο δοκιμής). Τα γεγονότα, αυτούσια:</p>
+<pre><code>{{EX_EVENTS}}</code></pre>
+<ul>
+  <li><b>Αργότερα από το αναμενόμενο:</b> ο επισκέπτης κοίταξε πρώτα άλλους πίνακες στο Room1 (<code>no_fixed_point</code> 57 φορές), γι' αυτό το OBS_GUERNICA βγήκε στα 91,3 s.</li>
+  <li><b>OBS_GUERNICA → «Όχι» σε 13,6 s → <code>already_shown</code>.</b> Δεν ξαναβγήκε. Η σύγκριση, που δεν απορρίφθηκε, βγήκε δεύτερη φορά.</li>
+  <li><b>CMP_OLD_GUITARIST → «Ναι» σε 5,7 s → ανάγνωση 11,1 s.</b> Ξανά στα 158,5 s (3η αυτόματη) → <code>no_response</code>.</li>
+  <li><b>Πάνελ πληροφοριών ανοιχτό 165,4–194,2 s</b> → <code>interacting</code> 15 φορές. Μετά την 3η αυτόματη: <code>max_reached</code> 34 φορές.</li>
+  <li><b>Δεν φάνηκαν:</b>
+    <ul>
+      <li>το <code>superseded</code>: η 3η αυτόματη έληξε μόνη της, δεν πατήθηκε «?» πάνω της,</li>
+      <li>το <code>open_at_end</code>: το Stop έγινε 3 s αφού είχε λήξει η τελευταία βοήθεια.</li>
+    </ul>
+  </li>
+</ul>
+<p><b>2η δοκιμή: <code>20261217_174133_4054</code></b>, συμπλήρωμα για τα δύο που έλειπαν. <b>Απέτυχε.</b> Το αρχείο δοκιμής είχε ήδη σβηστεί, οπότε έτρεξε η κανονική Λειτουργία Α. Το OBS_GUERNICA βγήκε στα 60,3 s και έληξε μόνο του, χωρίς «?». Οι έλεγχοι πέρασαν (86 / 86), αλλά η δοκιμή δεν κάλυψε αυτό για το οποίο έγινε.</p>
+<p><b>3η δοκιμή: <code>20261217_174518_6375</code></b>, με πιο απλό σενάριο, μόνο με το «?»:</p>
+<ol>
+  <li>«?» στα 38,9 s,</li>
+  <li>«?» ξανά στα 53,7 s: η πρώτη πρόταση κλείνει ως <b><code>superseded</code></b> (σε 14,8 s),</li>
+  <li>Stop στα 66,9 s με τη δεύτερη ανοιχτή: <b><code>open_at_end</code></b>.</li>
+</ol>
+<pre><code>{{EX_DECISIONS}}</code></pre>
+<pre><code>{{EX_LOGS2}}</code></pre>
+<p><b>Μενού κανόνων</b> (μετά την 1η δοκιμή): <b>64 / 64</b>.</p>
+
+<h3>5.4 Όλες οι συνεδρίες</h3>
+<p><b>2168 / 2168</b> αξιολογήσεις σε 28 συνεδρίες ίδιες με τους κανόνες. Οι λόγοι που εμφανίστηκαν στο Play:</p>
+<table>
+  <tr><th>Λόγος</th><th class="num">Φορές</th><th>Λόγος</th><th class="num">Φορές</th><th>Λόγος</th><th class="num">Φορές</th></tr>
+  <tr><td><code>min_interval</code></td><td class="num">864</td><td><code>no_fixed_point</code></td><td class="num">57</td><td><code>area_not_allowed</code></td><td class="num">27</td></tr>
+  <tr><td><code>features_invalid</code></td><td class="num">375</td><td><code>no_category</code></td><td class="num">53</td><td><code>help_request</code></td><td class="num">21</td></tr>
+  <tr><td><code>intervention_active</code></td><td class="num">346</td><td><code>category_no_types</code></td><td class="num">47</td><td><code>category_unstable</code></td><td class="num">16</td></tr>
+  <tr><td><code>policy_on_demand</code></td><td class="num">179</td><td><code>max_reached</code></td><td class="num">34</td><td><code>rules_passed</code></td><td class="num">13</td></tr>
+  <tr><td><code>already_shown</code></td><td class="num">98</td><td><code>interacting</code></td><td class="num">31</td><td><code>dwell_short</code></td><td class="num">7</td></tr>
+</table>
+<p><b>Δεν εμφανίστηκαν ποτέ στο Play</b> οι λόγοι:</p>
+<ul>
+  <li><code>no_candidate</code> (Α, κατηγορία F2 μπροστά σε πίνακα χωρίς παρέμβαση): ο επισκέπτης δεν βρέθηκε ποτέ σε τέτοια θέση με την F2 σταθερή για 5 s.</li>
+  <li><code>no_help_content</code>: δεν μπορεί να συμβεί με τον σημερινό κατάλογο, γιατί το HELP_GENERAL ταιριάζει παντού.</li>
+</ul>
+<p>Και οι δύο ελέγχονται μόνο στο εργαλείο κανόνων.</p>
+
+<h2 class="pb">6. Καταγραφή</h2>
+<p>Το <code>check_logs.py</code> (Βήματα 7–8) ξανάτρεξε σε όλες τις συνεδρίες του Βήματος 9 χωρίς αλλαγή: <b>306 / 306</b> στα 11 αντίγραφα. Ακολουθεί η 1η δοκιμή του 9γ, που έχει τα περισσότερα γεγονότα:</p>
+<pre><code>{{EX_LOGS}}</code></pre>
+
+<h2 class="pb">7. Απόδοση (9δ)</h2>
+<h3>7.1 Το <code>PerfMonitor</code></h3>
+<p>Το component μπαίνει σε δικό του αντικείμενο <code>ThesisPerf</code>, ώστε να μετρά και όταν ο μηχανισμός είναι σβηστός:</p>
+<ul>
+  <li><b>Checkbox «Without Thesis»:</b> στο Play (μόνο) απενεργοποιεί τα <code>ThesisSystems</code>, <code>ThesisUI</code>, <code>ThesisDebug</code>, <code>ThesisZones</code>.</li>
+  <li><b>Μέτρηση:</b> 10 s αναμονή, μετά 60 s με τους μετρητές του Unity: χρόνος καρέ, <code>PlayerLoop</code>, όλα τα scripts (<code>BehaviourUpdate</code>, <code>LateBehaviourUpdate</code>, <code>FixedBehaviourUpdate</code>), μνήμη (<code>GC Allocated In Frame</code>).</li>
+  <li><b>Εγγραφή:</b> μόνο στο τέλος.</li>
+  <li><b>Δοκιμή εκτός Unity:</b> 13 / 13.</li>
+</ul>
+<p><b>Στο Unity δεν μεταγλωττίστηκε την πρώτη φορά</b> (8 σφάλματα). Οι τύποι <code>ProfilerRecorderHandle</code> και <code>ProfilerRecorderDescription</code> βρίσκονται στο namespace <code>Unity.Profiling.LowLevel.Unsafe</code>, ενώ το «ψεύτικο» Unity της δοκιμής τούς είχε αλλού. Προστέθηκε η γραμμή <code>using</code>, και όλες οι κλήσεις ελέγχθηκαν στην τεκμηρίωση (XML) του Unity 6000.6.7f1.</p>
+
+<h3>7.2 Οι μετρήσεις</h3>
+<p>Πρωτόκολλο: 4 μετρήσεις εναλλάξ (χωρίς → με → χωρίς → με), ακίνητος στην αρχική θέση, χωρίς πλήκτρα, Stop μόνο μετά το μήνυμα «Μπορείς να πατήσεις Stop».</p>
+<ul>
+  <li><b>1ος γύρος (20:00–20:03):</b> και οι 4 σταμάτησαν πολύ νωρίς. Μετρήθηκαν 44, 21, 5 και 0 s από τα 60, οπότε δεν χρησιμοποιούνται. Φάνηκε ότι το Unity τρέχει στο laptop στα 15–35 FPS.</li>
+  <li><b>2ος γύρος (20:07–20:11):</b> σταμάτησαν κι αυτοί πριν από το μήνυμα, αλλά μετρήθηκαν <b>58, 56, 55 και 49 s</b>. Αυτές είναι οι μετρήσεις της σύγκρισης.</li>
+</ul>
+<div class="box warn">
+  <p><b>Τα όρια του <code>check_perf.py</code> άλλαξαν αφού είδαμε τα δεδομένα του 2ου γύρου.</b></p>
+  <ul>
+    <li><b>Πληρότητα.</b> Αρχικά απαιτούνταν πλήρεις μετρήσεις, χωρίς κανένα καρέ εκτός εστίασης. Με αυτόν τον κανόνα απορρίπτονταν και οι 8. Τώρα:
+      <ul>
+        <li>γίνεται δεκτή μέτρηση που κάλυψε ≥ 75% της διάρκειας (45 από 60 s),</li>
+        <li>αφαιρούνται <b>μόνο τα τελευταία</b> καρέ χωρίς εστίαση, που τα δημιουργεί το ίδιο το κλικ στο Stop.</li>
+      </ul>
+    </li>
+    <li><b>Όρια.</b> Αρχικά ήταν σταθερά: διάμεσος καρέ +1 ms, 99% +2 ms, FPS ≥ 95%. Στον Editor όμως δύο ίδιες μετρήσεις διέφεραν έως 20 ms στον διάμεσο και 40 ms στο 99%. Τώρα η διαφορά γίνεται δεκτή αν είναι κάτω από το σταθερό όριο <b>ή</b> κάτω από τον «θόρυβο», δηλαδή τη μεγαλύτερη διαφορά δύο ίδιων επαναλήψεων. Ο χρόνος των scripts κράτησε μόνο το σταθερό όριο (0,5 ms).</li>
+    <li><b>Με τα αρχικά σταθερά όρια, ο έλεγχος του 99% θα αποτύγχανε</b>: +16,41 ms, ενώ το όριο ήταν 2 ms. Ο διάμεσος (−8,35 ms), τα FPS (109,6%) και τα scripts (−0,02 ms) θα περνούσαν.</li>
+  </ul>
+</div>
+<pre><code>{{PERF}}</code></pre>
+
+<h3>7.3 Τι δείχνουν</h3>
+<ul>
+  <li><b>Χρόνος scripts:</b> 1,221 ms ανά καρέ με τον μηχανισμό, 1,241 ms χωρίς. Περιλαμβάνει όλα τα scripts: μουσείου, XR και δικά μας. Το κόστος του μηχανισμού δεν ξεχωρίζει από τη διακύμανση.</li>
+  <li><b>Χρόνος καρέ:</b> τον καθορίζουν ο Editor και τα γραφικά του laptop. Είναι ~60 ms (15–22 FPS) και χωρίς τον μηχανισμό. Από τις δύο μετρήσεις «με», η μία ήταν η πιο γρήγορη απ' όλες (22,2 FPS) και η άλλη η πιο αργή (15,7).</li>
+  <li><b>Μνήμη:</b> +22 KB/s με τον μηχανισμό (268 έναντι 245 KB/s).</li>
+  <li><b>Εύρημα που δεν επιβεβαιώθηκε.</b> Στις μετρήσεις «με» υπάρχουν καρέ 120–230 ms σχεδόν ακριβώς κάθε 5 s (14,5 · 19,6 · 24,8 · 29,9 · 34,9 … s).
+    <ul>
+      <li>Σε αυτά τα καρέ ο βρόχος του παιχνιδιού είναι κανονικός (~60 ms) και τα scripts 0,5–2 ms. Άρα ο χρόνος χάνεται <b>έξω</b> από το παιχνίδι, στον Editor.</li>
+      <li>Πιθανότερο αίτιο: το μήνυμα «Features: …» που γράφει ο <code>FeatureExtractor</code> στο Console κάθε 5 s. Το Console ξανασχεδιάζεται σε κάθε νέο μήνυμα.</li>
+      <li>Αυτά τα καρέ εξηγούν πιθανότατα τη διαφορά στο 99%.</li>
+      <li><b>Δεν έγινε</b> η μέτρηση που θα το επιβεβαίωνε: 2 μετρήσεις «με», με <code>consoleEvery = 0</code>. Αποφασίστηκε να μη γίνει τώρα.</li>
+    </ul>
+  </li>
+</ul>
+<h4>Χρόνοι καταγραφής στις συνεδρίες του Βήματος 9 (Console)</h4>
+<table>
+  <tr><th>Component</th><th class="num">Χρόνος</th><th>Σχόλιο</th></tr>
+  <tr><td><code>BehaviorLogger</code>, ανά δείγμα (κάθε 0,2 s)</td><td class="num">0,156–0,247 ms</td><td>Μία συνεδρία 5 δειγμάτων: 1,85 ms (μία μόνο εγγραφή)</td></tr>
+  <tr><td><code>DecisionLogger</code>, ανά αξιολόγηση (κάθε 1 s)</td><td class="num">0,056–0,131 ms</td><td>Πολύ σύντομες συνεδρίες (11–24 γραμμές): 0,21–0,83 ms</td></tr>
+  <tr><td><code>BehaviorClassifier</code>, ανά πρόβλεψη (κάθε 1 s)</td><td class="num">διάμεσος 13–28 μs</td><td>Ενότητα 4.2</td></tr>
+</table>
+
+<h2 class="pb">8. Αποκλίσεις και περιορισμοί</h2>
+<div class="box warn">
+<ul>
+  <li><b>Όλα στον Editor με τον XR Device Simulator.</b> Τίποτα δεν δοκιμάστηκε στα γυαλιά Quest: ούτε η απόδοση, ούτε το εξωτερικό αρχείο στο <code>Android/data/…</code>, ούτε η τηλεμεταφορά.</li>
+  <li><b>Απόδοση:</b>
+    <ul>
+      <li>μόνο 2 + 2 μετρήσεις, ακίνητος, 49–58 s αντί για 60,</li>
+      <li>τα κριτήρια άλλαξαν μετά τις μετρήσεις (ενότητα 7.2),</li>
+      <li>η αιτία των καρέ κάθε 5 s δεν επιβεβαιώθηκε,</li>
+      <li>δεν μετρήθηκε χωριστά το κόστος του δικού μας κώδικα, μόνο η διαφορά με και χωρίς.</li>
+    </ul>
+  </li>
+  <li><b>ML:</b> δεν καταγράφηκαν νέα σενάρια ελέγχου. Οι δείκτες είναι των 8 συνεδριών του Βήματος 4 (ένας άνθρωπος, simulator). Η F3 μέσα σε ένα δωμάτιο μένει στο 53,8%.</li>
+  <li><b>Αποφάσεις:</b>
+    <ul>
+      <li><code>no_candidate</code> και <code>no_help_content</code> ελέγχθηκαν μόνο εκτός Play,</li>
+      <li>το «όχι επανεμφάνιση αμέσως» υλοποιείται ως «ποτέ ξανά στην ίδια επίσκεψη».</li>
+    </ul>
+  </li>
+  <li><b>Λάθη στη διάρκεια των δοκιμών</b> (όλα διορθώθηκαν και περιγράφονται παραπάνω):
+    <ul>
+      <li>δεύτερο <code>BehaviorClassifier</code> στην 1η δοκιμή του 9β,</li>
+      <li>σβησμένο αρχείο δοκιμής στη 2η δοκιμή του 9γ,</li>
+      <li>σφάλμα μεταγλώττισης στο <code>PerfMonitor</code>,</li>
+      <li>Stop πριν από το τέλος σε όλες τις μετρήσεις απόδοσης,</li>
+      <li>τρία λάθη στα ίδια τα εργαλεία: ανοχή ηλικίας, παλιά συνεδρία χωρίς <code>interventions.csv</code>, «μοντέλο ΟΧΙ» αντί για «άγνωστο».</li>
+    </ul>
+  </li>
+  <li><b>Γνωστά λάθη δεδομένων που μένουν:</b> <code>190446_2962</code> (τρεμούλιασμα) και <code>201059_4818</code> (σειρά γεγονότων).</li>
+  <li><b>Από προηγούμενα βήματα:</b> διόρθωση ετικέτας της <code>20261201_134552_3863</code> · ταμπέλα του <code>exhibit_disintegration_memory</code> και αντικείμενα Tobii (προς τον Γ. Ράπτη).</li>
+</ul>
+</div>
+
+<h2>9. Ενδεικτικά δεδομένα δοκιμών και επανάληψη των ελέγχων</h2>
+<p>Στο <code>ML/test_sessions/</code> υπάρχουν αντίγραφα 11 συνεδριών και όλων των μετρήσεων απόδοσης, ίδια byte προς byte με του Unity (έλεγχος με <code>diff</code>). Το <code>README.md</code> εξηγεί τι δείχνει η καθεμία. Τα εργαλεία πάνω στα αντίγραφα:</p>
+<table>
+  <tr><th>Εντολή (από τον φάκελο του project, με <code>ML\.venv\Scripts\python</code>)</th><th class="num">Αποτέλεσμα</th></tr>
+  <tr><td><code>ML\check_collection.py ML\test_sessions\ThesisData\*</code></td><td class="num">362 / 363 (το γνωστό λάθος της <code>201059_4818</code>)</td></tr>
+  <tr><td><code>ML\check_model.py ML\test_sessions\ThesisData\*</code></td><td class="num">43 / 43</td></tr>
+  <tr><td><code>ML\check_decisions.py ML\test_sessions\ThesisData\*</code></td><td class="num">22 / 22</td></tr>
+  <tr><td><code>ML\check_logs.py ML\test_sessions\ThesisData\*</code></td><td class="num">306 / 306</td></tr>
+  <tr><td><code>ML\check_perf.py --dir ML\test_sessions\ThesisPerf</code></td><td class="num">6 / 6</td></tr>
+</table>
+<p>Οι πλήρεις έξοδοι όλων των εκτελέσεων είναι στο <code>Docs/Αναφορές/source/step9/</code>.</p>
+
+<h2>10. Αρχεία που άλλαξαν (δεν έχει γίνει commit)</h2>
+<table>
+  <tr><th style="width:38%">Αρχείο</th><th style="width:14%">Αλλαγή</th><th>Τι κάνει</th></tr>
+  <tr><td><code>ML/check_collection.py</code></td><td>Νέο</td><td>9α</td></tr>
+  <tr><td><code>ML/check_model.py</code></td><td>Νέο</td><td>9β</td></tr>
+  <tr><td><code>ML/check_decisions.py</code></td><td>Νέο</td><td>9γ</td></tr>
+  <tr><td><code>ML/check_perf.py</code></td><td>Νέο</td><td>9δ</td></tr>
+  <tr><td><code>ML/test_configs/timing_config_9c.json</code></td><td>Νέο</td><td>Αρχείο δοκιμής του 9γ</td></tr>
+  <tr><td><code>ML/test_sessions/</code></td><td>Νέο (1,6 MB)</td><td>Ενδεικτικά δεδομένα + README</td></tr>
+  <tr><td><code>Thesis/Scripts/PerfMonitor.cs</code></td><td>Νέο</td><td>Μέτρηση απόδοσης</td></tr>
+  <tr><td><code>Thesis/Scripts/BehaviorClassifier.cs</code></td><td>Τροποποίηση</td><td>Χρόνος κάθε πρόβλεψης, σύνοψη στο Stop. Τα <code>Debug</code> έγιναν <code>UnityEngine.Debug</code>, λόγω του <code>System.Diagnostics</code></td></tr>
+  <tr><td><code>GameScene.unity</code></td><td>Τροποποίηση</td><td>Νέο αντικείμενο <code>ThesisPerf</code> (<code>Without Thesis</code> = false). Το <code>ThesisDebug</code> άλλαξε θέση μέσα στο αρχείο (το ξαναέγραψε το Unity)</td></tr>
+  <tr><td><code>CLAUDE.md</code>, <code>Docs/Αναφορές/source/step9/</code></td><td>Τεκμηρίωση</td><td>Φάση 9, έξοδοι ελέγχων, γραμμές Console</td></tr>
+</table>
+
+<h2>11. Επόμενο βήμα</h2>
+<div class="box info">
+<p>Με το Βήμα 9 κλείνουν από τεχνική πλευρά τα 9 βήματα της εκφώνησης. Μένουν τα παραδοτέα:</p>
+<ul>
+  <li>τεχνική τεκμηρίωση (εγκατάσταση, εκτέλεση, έλεγχοι),</li>
+  <li>κείμενο της πτυχιακής,</li>
+  <li>παρουσίαση.</li>
+</ul>
+<p>Προαιρετικά: δοκιμή στο Quest (απόδοση στα γυαλιά, εξωτερικό αρχείο, τηλεμεταφορά) και οι 2 μετρήσεις με <code>consoleEvery = 0</code>.</p>
+</div>
+
+<h2 class="pb">Παράρτημα Α: PerfMonitor.cs</h2>
+<pre><code>{{FILE:Assets/Thesis/Scripts/PerfMonitor.cs}}</code></pre>
+
+<h2 class="pb">Παράρτημα Β: αλλαγή στο BehaviorClassifier.cs (git diff)</h2>
+<pre><code>{{DIFF}}</code></pre>
+
+<h2 class="pb">Παράρτημα Γ: γραμμές του Console (Editor.log, 17/12/2026)</h2>
+<pre><code>{{CONSOLE}}</code></pre>
+
+<h2 class="pb">Παράρτημα Δ: επίτηδες λάθη</h2>
+<h4>check_collection.py</h4>
+<pre><code>{{BROKEN_COLL}}</code></pre>
+<h4>check_model.py</h4>
+<pre><code>{{BROKEN_MODEL}}</code></pre>
+<h4>check_decisions.py</h4>
+<pre><code>{{BROKEN_DEC}}</code></pre>
+<h4>check_perf.py</h4>
+<pre><code>{{BROKEN_PERF}}</code></pre>
+
+<h2 class="pb">Παράρτημα Ε: αρχείο δοκιμής του 9γ</h2>
+<pre><code>{{FILE:ML/test_configs/timing_config_9c.json}}</code></pre>
+
+<h2 class="pb">Παράρτημα ΣΤ: check_decisions.py</h2>
+<pre><code>{{FILE:ML/check_decisions.py}}</code></pre>
+
+<h2 class="pb">Παράρτημα Ζ: check_perf.py</h2>
+<pre><code>{{FILE:ML/check_perf.py}}</code></pre>
+
+<h2 class="pb">Παράρτημα Η: check_model.py</h2>
+<pre><code>{{FILE:ML/check_model.py}}</code></pre>
+
+<h2 class="pb">Παράρτημα Θ: check_collection.py</h2>
+<pre><code>{{FILE:ML/check_collection.py}}</code></pre>
+
+</body>
+</html>

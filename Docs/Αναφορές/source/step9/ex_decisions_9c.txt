@@ -1,0 +1,15 @@
+
+Συνεδρία 20261217_173427_5724  (fixed_points, διάστημα 20 s, μέγιστο 3, noRepeat False; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [250 / 250]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: intervention_active 73, no_fixed_point 57, max_reached 34, area_not_allowed 27, interacting 15, features_invalid 14, min_interval 14, dwell_short 7, already_shown 4, rules_passed 3, help_request 2
+
+Συνεδρία 20261217_174518_6375  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [67 / 67]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: intervention_active 27, min_interval 24, features_invalid 14, help_request 2
+
+Αξιολογήσεις: 317 / 317 ίδιες με τους κανόνες
+Λόγοι συνολικά: intervention_active 100, no_fixed_point 57, min_interval 38, max_reached 34, features_invalid 28, area_not_allowed 27, interacting 15, dwell_short 7, already_shown 4, help_request 4, rules_passed 3
+
+ΣΥΝΟΛΟ: 4 / 4 έλεγχοι σε 2 συνεδρίες

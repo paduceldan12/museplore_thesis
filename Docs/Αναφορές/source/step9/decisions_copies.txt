@@ -1,0 +1,60 @@
+
+Συνεδρία 20261216_182822_6731  (fixed_points, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από timing_config.json του project, πολιτική από το decisions.csv)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [197 / 197]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0490 s]
+  Λόγοι: already_shown 77, min_interval 70, intervention_active 29, features_invalid 14, interacting 5, rules_passed 1, help_request 1
+
+Συνεδρία 20261216_201059_4818  (fixed_points, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [105 / 105]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0480 s]
+  Λόγοι: min_interval 65, intervention_active 23, features_invalid 14, help_request 2, rules_passed 1
+
+Συνεδρία 20261216_201558_4239  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [111 / 111]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: min_interval 71, intervention_active 23, features_invalid 14, help_request 2, rules_passed 1
+
+Συνεδρία 20261216_202013_2852  (on_demand, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [121 / 121]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: policy_on_demand 118, help_request 3
+
+Συνεδρία 20261217_155018_5627  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [116 / 116]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0490 s]
+  Λόγοι: no_category 53, min_interval 44, features_invalid 14, intervention_active 4, help_request 1
+
+Συνεδρία 20261217_160415_9102  (fixed_points, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [129 / 129]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: min_interval 70, intervention_active 38, features_invalid 14, already_shown 5, rules_passed 1, help_request 1
+
+Συνεδρία 20261217_171605_4441  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [114 / 114]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: min_interval 82, intervention_active 16, features_invalid 15, rules_passed 1
+
+Συνεδρία 20261217_173427_5724  (fixed_points, διάστημα 20 s, μέγιστο 3, noRepeat False; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [250 / 250]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: intervention_active 73, no_fixed_point 57, max_reached 34, area_not_allowed 27, interacting 15, features_invalid 14, min_interval 14, dwell_short 7, already_shown 4, rules_passed 3, help_request 2
+
+Συνεδρία 20261217_174518_6375  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [67 / 67]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: intervention_active 27, min_interval 24, features_invalid 14, help_request 2
+
+Συνεδρία 20261217_200735_6812  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [60 / 60]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: min_interval 44, features_invalid 14, rules_passed 1, intervention_active 1
+
+Συνεδρία 20261217_201025_7873  (adaptive, διάστημα 60 s, μέγιστο 5, noRepeat True; ρυθμίσεις από session_config.json)
+  OK   ίδιος λόγος και ίδια παρέμβαση με τους κανόνες σε κάθε αξιολόγηση  [55 / 55]
+  OK   χρόνος σταθερής κατηγορίας ίδιος με του decisions.csv (γράφεται με 1 δεκαδικό: ±0,05 s)  [μέγιστη διαφορά 0.0500 s]
+  Λόγοι: min_interval 41, features_invalid 14
+
+Αξιολογήσεις: 1325 / 1325 ίδιες με τους κανόνες
+Λόγοι συνολικά: min_interval 525, intervention_active 234, features_invalid 141, policy_on_demand 118, already_shown 86, no_fixed_point 57, no_category 53, max_reached 34, area_not_allowed 27, interacting 20, help_request 14, rules_passed 9, dwell_short 7
+
+ΣΥΝΟΛΟ: 22 / 22 έλεγχοι σε 11 συνεδρίες

@@ -1,0 +1,8 @@
+  OK   ΣΤ Καμία επανάληψη αυτόματης (ούτε όσων απορρίφθηκαν)
+  Αξιολογήσεις 67 (65 αυτόματες, 2 βοήθεια) · παρεμβάσεις 2 (0 αυτόματες) · πολιτική adaptive
+  Λόγοι: intervention_active 27, min_interval 24, features_invalid 14, help_request 2
+      38.934 help HELP_GENERAL       superseded    14.781 s
+      53.715 help HELP_GENERAL       open_at_end          s
+  Αποτέλεσμα: 28 / 28
+
+ΣΥΝΟΛΟ: 28 / 28 έλεγχοι σε 1 συνεδρίες

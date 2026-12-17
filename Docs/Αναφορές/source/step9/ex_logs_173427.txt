@@ -1,0 +1,41 @@
+
+Συνεδρία 20261217_173427_5724
+  OK   Α decisions.csv: επικεφαλίδα και 19 στήλες σε όλες τις 250 γραμμές
+  OK   Α decisions.csv: ίδιος κωδικός συνεδρίας
+  OK   Α interventions.csv: επικεφαλίδα και 19 στήλες σε όλες τις 5 γραμμές
+  OK   Α interventions.csv: ίδιος κωδικός συνεδρίας
+  OK   Α events.csv: επικεφαλίδα και 9 στήλες σε όλες τις 24 γραμμές
+  OK   Α events.csv: ίδιος κωδικός συνεδρίας
+  OK   Α features.csv: επικεφαλίδα και 17 στήλες σε όλες τις 248 γραμμές
+  OK   Α features.csv: ίδιος κωδικός συνεδρίας
+  Ρυθμίσεις της συνεδρίας: πολιτική fixed_points, από external
+  OK   Α session_config.json: ίδιος κωδικός συνεδρίας και ίδια πολιτική με το decisions.csv  [fixed_points, από external]
+  OK   Β Μία αυτόματη αξιολόγηση για κάθε γραμμή του features.csv  [248 / 248]
+  OK   Β Ίδια χαρακτηριστικά με το features.csv (6 χαρακτηριστικά και valid)  [248 / 248]
+  OK   Β Ο χρόνος δεν πάει ποτέ πίσω
+  OK   Β Χωρίς κενά στις αυτόματες αξιολογήσεις (≤ 1,5 s)  [μέγιστο 1.092 s]
+  OK   Β Μία πολιτική σε όλη τη συνεδρία  [fixed_points]
+  OK   Β Γνωστοί λόγοι, «show» ⇔ κωδικός παρέμβασης
+  OK   Γ Εμφανίσεις: decisions = events = interventions  [5 / 5 / 5]
+  OK   Γ interventions.csv σε σειρά εμφάνισης
+  OK   Γ Ίδιοι χρόνοι και κωδικοί εμφάνισης
+  OK   Γ Κάθε αίτηση βοήθειας στο decisions.csv  [2 αιτήσεις]
+  OK   Δ Κάθε απόκριση και χρόνος ίδια με το events.csv
+  OK   Δ Καμία απόκριση στο events.csv χωρίς γραμμή  [5 αποκρίσεις]
+  OK   Δ «Καμία απόκριση» μετά από 20.0 s  [2 περιπτώσεις]
+  OK   Ε Επόμενη αλληλεπίδραση = η πρώτη με το σχετικό έκθεμα μέσα σε 60 s  [2 με αλληλεπίδραση]
+  OK   ΣΤ Ποτέ δύο παρεμβάσεις μαζί (η βοήθεια κλείνει την προηγούμενη)
+  OK   ΣΤ Καμία αυτόματη όσο υπάρχει αλληλεπίδραση
+  OK   ΣΤ Το πολύ 3 αυτόματες  [3]
+  OK   ΣΤ Τουλάχιστον 20.0 s από την αρχή και μεταξύ αυτόματων
+  OK   ΣΤ Καμία επανάληψη αυτόματης (ούτε όσων απορρίφθηκαν)
+  Αξιολογήσεις 250 (248 αυτόματες, 2 βοήθεια) · παρεμβάσεις 5 (3 αυτόματες) · πολιτική fixed_points
+  Λόγοι: intervention_active 73, no_fixed_point 57, max_reached 34, area_not_allowed 27, interacting 15, features_invalid 14, min_interval 14, dwell_short 7, already_shown 4, rules_passed 3, help_request 2
+      91.330 auto OBS_GUERNICA       dismissed     13.552 s
+     138.242 auto CMP_OLD_GUITARIST  accepted       5.696 s · ανάγνωση 11.071 s · exhibit_select exhibit_old_guitarist σε 27.114 s
+     158.524 auto CMP_OLD_GUITARIST  no_response   20.007 s · exhibit_select exhibit_old_guitarist σε 6.832 s
+     207.371 help HELP_GENERAL       dismissed      4.527 s
+     230.446 help HELP_GENERAL       no_response   20.015 s
+  Αποτέλεσμα: 28 / 28
+
+ΣΥΝΟΛΟ: 28 / 28 έλεγχοι σε 1 συνεδρίες
