@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using UnityEngine;
 
@@ -24,7 +26,14 @@ public class BehaviorClassifier : MonoBehaviour
     // Τα στοιχεία του φορτωμένου μοντέλου (Βήμα 8: αποθηκεύονται με τη συνεδρία). null χωρίς μοντέλο.
     public DecisionTreeModel Model { get { return IsLoaded ? model : null; } }
 
-        private void Awake()
+    // Βήμα 9: χρόνος των προβλέψεων στο Play (μήνυμα στο Stop).
+    public int PredictionCount { get; private set; }
+    public int ModelPredictionCount { get; private set; }
+    private readonly List<long> ticksList = new List<long>();   // όλες εκτός από την πρώτη
+    private long totalTicks, maxTicks;
+    private long firstTicks;   // η πρώτη περιλαμβάνει τη μεταγλώττιση (JIT)
+
+    private void Awake()
     {
         LoadModel(modelFile);
     }
@@ -35,10 +44,10 @@ public class BehaviorClassifier : MonoBehaviour
         IsLoaded = Load();
 
         if (IsLoaded)
-            Debug.Log("BehaviorClassifier: Δέντρο με " + model.nodes.Length + " κόμβους, " +
+            UnityEngine.Debug.Log("BehaviorClassifier: Δέντρο με " + model.nodes.Length + " κόμβους, " +
                       model.features.Length + " χαρακτηριστικά (εκπαίδευση " + model.created + ").");
         else
-            Debug.LogWarning("BehaviorClassifier: Χωρίς μοντέλο. Η κατηγορία θα είναι πάντα «" + Unknown + "».");
+            UnityEngine.Debug.LogWarning("BehaviorClassifier: Χωρίς μοντέλο. Η κατηγορία θα είναι πάντα «" + Unknown + "».");
 
         return IsLoaded;
     }
@@ -46,7 +55,7 @@ public class BehaviorClassifier : MonoBehaviour
     {
         if (features == null)
         {
-            Debug.LogError("BehaviorClassifier: Συμπλήρωσε το πεδίο Features.");
+            UnityEngine.Debug.LogError("BehaviorClassifier: Συμπλήρωσε το πεδίο Features.");
             enabled = false;
             return;
         }
@@ -58,14 +67,41 @@ public class BehaviorClassifier : MonoBehaviour
     {
         if (features != null)
             features.FeaturesComputed -= OnFeatures;
+
+        if (ticksList.Count > 0)
+        {
+            // Ο διάμεσος και το 99% δεν επηρεάζονται από μία-δύο παύσεις του Editor ή του garbage collector.
+            ticksList.Sort();
+            UnityEngine.Debug.Log("BehaviorClassifier: " + PredictionCount + " προβλέψεις (" + ModelPredictionCount +
+                                  " με το δέντρο). Διάμεσος " + Micro(ticksList[ticksList.Count / 2]) +
+                                  " μs, 99% ≤ " + Micro(ticksList[(int)((ticksList.Count - 1) * 0.99)]) +
+                                  " μs, μέσος " + Micro(totalTicks / (double)ticksList.Count) +
+                                  " μs, μέγιστος " + Micro(maxTicks) + " μs (η πρώτη " + Micro(firstTicks) +
+                                  " μs, με τη μεταγλώττιση).");
+        }
     }
 
     private void OnFeatures(FeatureVector f)
     {
+        long start = Stopwatch.GetTimestamp();
         string category = Predict(f);
+        long ticks = Stopwatch.GetTimestamp() - start;
+        if (PredictionCount == 0)
+        {
+            firstTicks = ticks;
+        }
+        else
+        {
+            ticksList.Add(ticks);
+            totalTicks += ticks;
+            maxTicks = System.Math.Max(maxTicks, ticks);
+        }
+        PredictionCount++;
+        if (IsLoaded && f.valid)
+            ModelPredictionCount++;
 
         if (category != CurrentCategory)
-            Debug.Log("Κατηγορία: " + CurrentCategory + " → " + category + " (t=" + f.t.ToString("F1", inv) + ")");
+            UnityEngine.Debug.Log("Κατηγορία: " + CurrentCategory + " → " + category + " (t=" + f.t.ToString("F1", inv) + ")");
 
         CurrentCategory = category;
     }
@@ -90,7 +126,7 @@ public class BehaviorClassifier : MonoBehaviour
     {
         if (modelFile == null)
         {
-            Debug.LogWarning("BehaviorClassifier: Δεν έχει οριστεί αρχείο μοντέλου (Model File).");
+            UnityEngine.Debug.LogWarning("BehaviorClassifier: Δεν έχει οριστεί αρχείο μοντέλου (Model File).");
             return false;
         }
 
@@ -100,13 +136,13 @@ public class BehaviorClassifier : MonoBehaviour
         }
         catch (System.Exception e)
         {
-            Debug.LogWarning("BehaviorClassifier: Το JSON δεν διαβάστηκε: " + e.Message);
+            UnityEngine.Debug.LogWarning("BehaviorClassifier: Το JSON δεν διαβάστηκε: " + e.Message);
             return false;
         }
 
         if (model == null || model.features == null || model.nodes == null || model.nodes.Length == 0)
         {
-            Debug.LogWarning("BehaviorClassifier: Λείπουν τα features ή τα nodes.");
+            UnityEngine.Debug.LogWarning("BehaviorClassifier: Λείπουν τα features ή τα nodes.");
             return false;
         }
 
@@ -114,7 +150,7 @@ public class BehaviorClassifier : MonoBehaviour
         {
             if (System.Array.IndexOf(KnownFeatures, name) < 0)
             {
-                Debug.LogWarning("BehaviorClassifier: Άγνωστο χαρακτηριστικό: " + name);
+                UnityEngine.Debug.LogWarning("BehaviorClassifier: Άγνωστο χαρακτηριστικό: " + name);
                 return false;
             }
         }
@@ -127,7 +163,7 @@ public class BehaviorClassifier : MonoBehaviour
             {
                 if (System.Array.IndexOf(KnownLabels, node.label) < 0)
                 {
-                    Debug.LogWarning("BehaviorClassifier: Άγνωστη κατηγορία στον κόμβο " + i + ": " + node.label);
+                    UnityEngine.Debug.LogWarning("BehaviorClassifier: Άγνωστη κατηγορία στον κόμβο " + i + ": " + node.label);
                     return false;
                 }
             }
@@ -135,7 +171,7 @@ public class BehaviorClassifier : MonoBehaviour
                      node.left <= i || node.left >= model.nodes.Length ||
                      node.right <= i || node.right >= model.nodes.Length)
             {
-                Debug.LogWarning("BehaviorClassifier: Λάθος κόμβος " + i + ".");
+                UnityEngine.Debug.LogWarning("BehaviorClassifier: Λάθος κόμβος " + i + ".");
                 return false;
             }
         }
@@ -156,6 +192,11 @@ public class BehaviorClassifier : MonoBehaviour
             case "returns":           return f.returns;
             default:                  return double.NaN;
         }
+    }
+
+    private static string Micro(double ticks)
+    {
+        return (ticks * 1000000.0 / Stopwatch.Frequency).ToString("F2", inv);
     }
 
     private static float AsInCsv(float value, string format)

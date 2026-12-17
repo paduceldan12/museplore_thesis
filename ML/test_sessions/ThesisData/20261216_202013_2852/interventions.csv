@@ -1,0 +1,4 @@
+session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay
+20261216_202013_2852,HELP_GENERAL,help_offer,help,on_demand,Room1,exhibit_guernica,prolonged_observation,,109.419,accepted,110.850,1.431,111.971,1.121,,,,
+20261216_202013_2852,HELP_GENERAL,help_offer,help,on_demand,Room1,exhibit_guernica,prolonged_observation,,111.971,closed,114.656,2.685,,,,,,
+20261216_202013_2852,HELP_GENERAL,help_offer,help,on_demand,Room1,exhibit_guernica,prolonged_observation,,116.339,dismissed,117.671,1.332,,,,,,

@@ -1,0 +1,23 @@
+{
+  "policy": "fixed_points",
+  "minSecondsBetweenAuto": 20,
+  "maxAutoPerVisit": 3,
+  "noRepeat": false,
+  "suspendWhileInteracting": true,
+  "categoryMinSeconds": 5,
+  "fixedPointDwellSeconds": 3,
+  "contextMaxDistance": 4,
+  "promptTimeoutSeconds": 20,
+  "debugMode": true,
+  "allowedAreas": [
+    "Room1", "Room2", "Room3", "Room4",
+    "Room1Hall", "Room2Hall", "Room3Hall",
+    "Room1Stairs", "Room2Stairs", "Center", "Curve"
+  ],
+  "categoryRules": [
+    { "category": "continuous_movement",   "types": [] },
+    { "category": "prolonged_observation", "types": ["observation", "comparison"] },
+    { "category": "repeated_movement",     "types": ["help_offer"] },
+    { "category": "limited_activity",      "types": ["help_offer"] }
+  ]
+}

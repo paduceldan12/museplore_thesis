@@ -1,0 +1,32 @@
+{
+  "run": "20261217_200219_without",
+  "mode": "without",
+  "sessionId": "",
+  "complete": false,
+  "thesisRanEarly": false,
+  "thesisObjects": "ThesisSystems ανενεργό, ThesisUI ανενεργό, ThesisDebug ανενεργό, ThesisZones ανενεργό",
+  "startedLocal": "2026-12-17 20:02:35",
+  "platform": "WindowsEditor",
+  "device": "HP Envy x360 2-in-1 Laptop 15-fh0xxx (HP)",
+  "cpu": "AMD Ryzen 7 7730U with Radeon Graphics ",
+  "gpu": "AMD Radeon (TM) Graphics",
+  "unityVersion": "6000.6.7f1",
+  "isEditor": true,
+  "targetFrameRate": 120,
+  "vSyncCount": 1,
+  "quality": "Ultra",
+  "warmupSeconds": 10,
+  "measureSeconds": 60,
+  "frames": 85,
+  "focusLostFrames": 3,
+  "fps": 15.05,
+  "gcTotalBytes": 1317699,
+  "gcFramesWithAlloc": 85,
+  "stats": {
+    "dt_ms": { "mean": 66.4618, "median": 56.8154, "p95": 69.7400, "p99": 756.7623, "max": 756.7623 },
+    "playerloop_ms": { "mean": 52.0392, "median": 51.1974, "p95": 63.4017, "p99": 70.2948, "max": 70.2948 },
+    "behaviourupdate_ms": { "mean": 1.5415, "median": 1.8446, "p95": 2.8850, "p99": 3.3325, "max": 3.3325 },
+    "latebehaviourupdate_ms": { "mean": 0.0225, "median": 0.0214, "p95": 0.0352, "p99": 0.0486, "max": 0.0486 },
+    "fixedbehaviourupdate_ms": { "mean": 0.0944, "median": 0.0905, "p95": 0.1324, "p99": 0.1724, "max": 0.1724 }
+  }
+}

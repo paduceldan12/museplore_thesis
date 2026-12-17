@@ -1,0 +1,4 @@
+session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay
+20261216_201558_4239,OBS_GUERNICA,observation,auto,adaptive,Room1,exhibit_guernica,prolonged_observation,exhibit_guernica,60.297,no_response,80.317,20.021,,,,,,
+20261216_201558_4239,HELP_GENERAL,help_offer,help,adaptive,Room1,exhibit_guernica,prolonged_observation,,99.664,accepted,101.082,1.418,102.251,1.169,,,,
+20261216_201558_4239,HELP_GENERAL,help_offer,help,adaptive,Room1,exhibit_guernica,prolonged_observation,,103.471,dismissed,104.801,1.330,,,,,,

@@ -1,0 +1,2 @@
+session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay
+20261217_171605_4441,HELP_GENERAL,help_offer,auto,adaptive,Room1Hall,,repeated_movement,,60.311,accepted,77.067,16.756,77.688,0.621,,,,

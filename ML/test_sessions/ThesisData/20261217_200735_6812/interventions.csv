@@ -1,0 +1,2 @@
+session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay
+20261217_200735_6812,HELP_GENERAL,help_offer,auto,adaptive,Lobby,,limited_activity,,60.781,open_at_end,,,,,,,,

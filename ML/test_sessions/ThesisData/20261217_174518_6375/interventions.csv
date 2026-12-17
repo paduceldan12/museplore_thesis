@@ -1,0 +1,3 @@
+session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay
+20261217_174518_6375,HELP_GENERAL,help_offer,help,adaptive,Room1,exhibit_guernica,repeated_movement,,38.934,superseded,53.715,14.781,,,,,,
+20261217_174518_6375,HELP_GENERAL,help_offer,help,adaptive,Room1,exhibit_guernica,prolonged_observation,,53.715,open_at_end,,,,,,,,

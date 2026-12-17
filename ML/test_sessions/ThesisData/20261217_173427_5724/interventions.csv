@@ -1,0 +1,6 @@
+session_id,intervention_id,type,trigger,policy,area_id,exhibit_id,category,target_exhibits,shown_t,response,response_t,response_time,content_closed_t,read_time,followup_exhibit,followup_event,followup_t,followup_delay
+20261217_173427_5724,OBS_GUERNICA,observation,auto,fixed_points,Room1,exhibit_guernica,prolonged_observation,exhibit_guernica,91.330,dismissed,104.883,13.552,,,,,,
+20261217_173427_5724,CMP_OLD_GUITARIST,comparison,auto,fixed_points,Room1,exhibit_old_guitarist,continuous_movement,exhibit_old_guitarist|exhibit_la_vie,138.242,accepted,143.938,5.696,155.009,11.071,exhibit_old_guitarist,exhibit_select,165.356,27.114
+20261217_173427_5724,CMP_OLD_GUITARIST,comparison,auto,fixed_points,Room1,exhibit_old_guitarist,prolonged_observation,exhibit_old_guitarist|exhibit_la_vie,158.524,no_response,178.531,20.007,,,exhibit_old_guitarist,exhibit_select,165.356,6.832
+20261217_173427_5724,HELP_GENERAL,help_offer,help,fixed_points,Room1,exhibit_old_guitarist,prolonged_observation,,207.371,dismissed,211.898,4.527,,,,,,
+20261217_173427_5724,HELP_GENERAL,help_offer,help,fixed_points,Room1,exhibit_old_guitarist,prolonged_observation,,230.446,no_response,250.461,20.015,,,,,,

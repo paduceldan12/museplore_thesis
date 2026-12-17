@@ -1,0 +1,99 @@
+{
+    "sessionId": "20261217_174518_6375",
+    "startedLocal": "2026-12-17T17:45:22",
+    "platform": "WindowsEditor",
+    "device": "HP Envy x360 2-in-1 Laptop 15-fh0xxx (HP)",
+    "unityVersion": "6000.6.7f1",
+    "appVersion": "2.2",
+    "timingSource": "built_in",
+    "timingPath": "timing_config (build)",
+    "timingError": "",
+    "timing": {
+        "policy": "adaptive",
+        "minSecondsBetweenAuto": 60.0,
+        "maxAutoPerVisit": 5,
+        "noRepeat": true,
+        "suspendWhileInteracting": true,
+        "categoryMinSeconds": 5.0,
+        "fixedPointDwellSeconds": 3.0,
+        "contextMaxDistance": 4.0,
+        "promptTimeoutSeconds": 20.0,
+        "debugMode": false,
+        "allowedAreas": [
+            "Lobby",
+            "Room1",
+            "Room2",
+            "Room3",
+            "Room4",
+            "Room1Hall",
+            "Room2Hall",
+            "Room3Hall",
+            "Room1Stairs",
+            "Room2Stairs",
+            "Center",
+            "Curve"
+        ],
+        "categoryRules": [
+            {
+                "category": "continuous_movement",
+                "types": []
+            },
+            {
+                "category": "prolonged_observation",
+                "types": [
+                    "observation",
+                    "comparison"
+                ]
+            },
+            {
+                "category": "repeated_movement",
+                "types": [
+                    "help_offer"
+                ]
+            },
+            {
+                "category": "limited_activity",
+                "types": [
+                    "help_offer"
+                ]
+            }
+        ]
+    },
+    "features": {
+        "windowSeconds": 30.0,
+        "computeInterval": 1.0,
+        "minCoverage": 0.5,
+        "stillSpeed": 0.15000000596046448,
+        "segmentLength": 1.0,
+        "directionChangeAngle": 45.0,
+        "nearDistance": 4.0,
+        "maxGap": 1.0
+    },
+    "sampling": {
+        "sampleInterval": 0.20000000298023224,
+        "areaCheckInterval": 0.20000000298023224,
+        "gazeMarginAngle": 15.0,
+        "gazeMaxDistance": 10.0,
+        "checkLineOfSight": true,
+        "sightMargin": 0.05000000074505806,
+        "followupWindow": 60.0
+    },
+    "model": {
+        "loaded": true,
+        "file": "behavior_tree",
+        "created": "2026-12-15 20:30:09",
+        "sklearnVersion": "1.9.1",
+        "maxDepth": 3,
+        "trainSessions": 12,
+        "testAccuracy": 0.9377999901771545,
+        "features": [
+            "avg_speed",
+            "still_time",
+            "dir_changes",
+            "viewing_time",
+            "interactions",
+            "returns"
+        ]
+    },
+    "interventionCount": 5
+}
